@@ -193,6 +193,9 @@ class MainActivity : PadActivity() {
         }
 
         // The sidebar's home tab and the about entry (activity_main.xml).
+        // The home tab starts out as the chosen one; select() moves the one
+        // crimson block from it to whatever is tapped next.
+        select(findViewById(R.id.tab_home))
         findViewById<Button>(R.id.tab_home).setOnClickListener {
             select(it as Button)
             showDetail(getString(R.string.tab_home), getString(R.string.detail_default_text))
@@ -466,6 +469,14 @@ class MainActivity : PadActivity() {
     override fun onResume() {
         super.onResume()
         applyImmersive()
+        // Back on the home screen: the sidebar's home tab is the chosen one
+        // again, and the panel shows the game's own note rather than the page
+        // that was just left.
+        val home = findViewById<Button>(R.id.tab_home)
+        if (selectedEntry !== home) {
+            select(home)
+            showDetail(getString(R.string.about_game), getString(R.string.detail_default_text))
+        }
         // The game code this version of the app expects, built by itself when
         // the code on the device is not it; and a build the system ended
         // carries on (GameUpdate.kt). What it does is shown as it goes.
