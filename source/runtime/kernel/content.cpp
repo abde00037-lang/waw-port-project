@@ -534,7 +534,34 @@ namespace
         static const std::vector<Listed> listed = []
         {
             std::vector<Listed> all;
-            for (const Downloaded& package : DownloadedContent()) all.push_back({ &package });
+            for (const Downloaded& package : DownloadedContent())
+            {
+                Listed one;
+                one.package = &package;
+#if defined(WAW_TITLE)
+                // World at War's disc executable asks a mounted pack's drive for
+                // "mappack<n>.id" (the marker Call of Duty 4's packs had), while
+                // the game's own map packs carry "dlcmappack<n>.id", the name
+                // its title update knows. The probe is answered with the
+                // package's own file so the title sees the pack; the packs'
+                // fastfiles are found on D: through the joined volumes (files.cpp).
+                for (const std::string& name : package.volume->RootFiles())
+                {
+                    std::string lower = name;
+                    for (char& c : lower) c = char(std::tolower(uint8_t(c)));
+                    if (lower.rfind("dlcmappack", 0) != 0 || lower.size() < 14 ||
+                        lower.compare(lower.size() - 3, 3, ".id") != 0)
+                        continue;
+                    const std::string digits = lower.substr(10, lower.size() - 13);
+                    if (digits.empty() || digits.size() > 2 ||
+                        !std::all_of(digits.begin(), digits.end(), [](char c) { return std::isdigit(uint8_t(c)); }))
+                        continue;
+                    one.marker = "mappack" + digits + ".id";
+                    one.markerIs = name;
+                }
+#endif
+                all.push_back(one);
+            }
 #if defined(BO3_TITLE)
             ReportRequiredPacks(all);
 #endif

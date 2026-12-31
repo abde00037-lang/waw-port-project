@@ -346,14 +346,15 @@ namespace
 
     Mount DeviceOf(const std::string& device)
     {
-#ifdef COD4_TITLE
+#if defined(COD4_TITLE) || defined(WAW_TITLE)
         // Call of Duty 4's disc executable lists a map pack, mounts it and
         // closes it again at once: it only notes that the player has one.
         // It asks for every fastfile on the disc alone ("D:\%s.ff"); the
         // pack's drive in that name came with the title update the pack was
         // sold after. So a file the disc has not is looked for in the
         // player's packages. (Found before the lock: looking for them reads
-        // folders, and may mount.)
+        // folders, and may mount.) World at War's disc executable does the
+        // same, and asks for its map packs' fastfiles on D: as well.
         static const std::vector<std::shared_ptr<ReadVolume>> packs = DownloadedContentVolumes();
 #endif
 #ifdef AW_TITLE
@@ -375,7 +376,7 @@ namespace
         auto it = g_mounts.find(device);
         if (it != g_mounts.end()) return it->second;
         Mount disc{ GameRoot(), Disc(), false };
-#ifdef COD4_TITLE
+#if defined(COD4_TITLE) || defined(WAW_TITLE)
         disc.joined = packs;
 #endif
 #ifdef AW_TITLE

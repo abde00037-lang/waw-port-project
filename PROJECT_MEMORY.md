@@ -77,6 +77,19 @@
 - **معلّق:** v0.1.8 المثبتة تحمل العنوان القديم → يلزم تثبيت v0.1.9 (109) يدويًا مرة واحدة من `waw-port-project`.
 - تحديث تطبيق: بناء APK بـ `MW2_VERSION_CODE` أعلى (متغيرات بيئة!) ورفعه كـ Release باسم `waw-recomp-vX.Y.Z.apk` مع سطر `APK versionCode: N` في الوصف.
 
+
+### D-006 — طلب "إضافة DLC" لـ WAW: النتيجة أن الطريق مسدود بلا Title Update (2026-12-31 19:05)
+- **الفحص:** `Dlc.offered = !isBo1 && !isWaw && !isGhosts` (Dlc.kt:65) → واجهة DLC مُطفأة عمدًا لـ WAW. `UpdateNeeds.kt` يذكر صراحة أن WAW "plays the disc as it is and need none". لا توجد في `config/` إلا `WAW.toml` و`WAWMP.toml` (TU0 فقط) — لا `WAW.tuX.toml` كما في AW (`AWMP.tu17.toml`) وBO2 (`BO2.tu18.toml`). `LIBRARY_SP_UPDATE`/`LIBRARY_MP_UPDATE` فارغان لـ waw. `docs/WAW-BRINGUP.md` (سطر 44–50 و324–328) يقول: خرائط DLC (Verrückt/Shi No Numa/Der Riese + خرائط MP) تحتاج Title Update، والمنفذ لا يشغّل TU.
+- **الخلاصة:** تفعيل زر "Add DLC" وحده سيقبل الحزم ويخزّنها لكن الخرائط لن تعمل، لأن التنفيذي المبني هو تنفيذي القرص (TU0) وليس المعدّل بالـ TU.
+- **الطريق الكامل (مراحل):**
+  1. الحصول من المستخدم على حزمة الـ TU (`Content\0000000000000000\4156081C\000B0000`) وحزم الخرائط (`00000002`) من جهازه.
+  2. تطبيق `default.xexp` على `default.xex` (أداة `tools/xexpatch.cpp`/runtime patcher) → تنفيذي محدَّث.
+  3. XenonAnalyse + XenonRecomp بإعداد جديد `WAW.tuX.toml` / `WAWMP.tuX.toml` + جداول القفز + `port_hooks.py --version tuX` + `fixbounds.py`.
+  4. كتلة `WAW_TITLE_TU*` في `runtime/title.h` بعناوين الهوكات الجديدة (العمل الأثقل — كتلة TU0 وحدها ~1000 سطر).
+  5. `KitTitle` بـ `updateFolder`، `LIBRARY_*_UPDATE`، مدخل في `UpdateNeeds`، `Dlc.offered = true` لـ WAW، خطوة DLC في الإعداد.
+  6. اختبار فعلي بحزم الخرائط.
+- **تجربة رخيصة قبل ذلك (إن توفّرت ملفات الخرائط):** نسخ ملفات `.ff` من حزمة DLC إلى مجلد اللعبة (مسار الإضافات) وتجربة `map nazi_zombie_asylum` في الكونسول — قد تعمل أو تفشل على TU0، لم تُجرَّب.
+
 ## 3. تجارب فاشلة / أخطاء متكررة (من المشروع المرجعي — لا تُعاد)
 
 | # | التجربة | السبب | الدرس |
@@ -108,3 +121,27 @@
 | التاريخ | الحدث |
 |---|---|
 | 2026-12-31 | فحص المشروع المرجعي، إعداد التقرير، إنشاء ملفات الإدارة |
+
+### D-007 — نتيجة تجربة T7.2 الفعلية على الهاتف (2026-12-31 19:30)
+- **الملفات الموجودة في Download:** Map Pack 1 (406 MB، مكتمل)، Map Pack 2 و3 (قيد التنزيل). كلها أرشيفات بداخلها حزمة STFS واحدة: `4156081C/00000002/8BCE7252…` — حزمة LIVE صالحة للعبة: "Call of Duty: WaW - Map Pack 1"، بداخلها `dlcmappack1.id` و`mp_kneedeep.ff` و`mp_nachtfeuer.ff` و`mp_subway.ff` و`nazi_zombie_asylum.ff` (+`_load`/`_patch`).
+- **ملفات "title update" في Download ليست للعبة:** `TU_1A581VI_…` = Grand Theft Auto IV Title Update #8 (title 545407F2). لا يوجد TU لـ WAW على الهاتف.
+- **التجربة:** دُفعت حزمة Map Pack 1 إلى `Android/data/com.waw.recomp/files/dlc/` وكُتب `.env` فيه `MW2_CONSOLE=40:devmap nazi_zombie_asylum`. النتيجة من game.log:
+  - `content: Call of Duty: WaW - Map Pack 1 … title 4156081C, content type 00000002 … mounted mappack1:` → الـ Runtime قرأ الحزمة وربطها بنجاح.
+  - ثم التنفيذي الأساسي بحث عن `mappack1:\mappack1.id` و`mappack2.id` ثم أغلق الجهاز — **بينما حزمة WAW فيها `dlcmappack1.id`** → التنفيذي (TU0) لا يعرف علامة حزم WAW.
+  - `devmap nazi_zombie_asylum` → `file not found: D://nazi_zombie_asylum.ff` → `Com_Error(1): Could not find zone` (الخريطة غير مسجلة كخريطة DLC في TU0).
+  - حُذف ملف `.env` بعد التجربة (كي لا يعيد devmap عند كل تشغيل).
+- **الخلاصة:** يؤكد أن DLC لـ WAW يحتاج Title Update (كما قال WAW-BRINGUP). لا يوجد بديل جاهز.
+- **فكرة عمل محتملة (غير مجرَّبة):** في الـ Runtime، تقديم ملف العلامة للحزمة باسم `mappack1.id` + دمج ملفات الحزمة في جهاز القرص D: (كما يفعل فرع MW3 مع "joined") — قد تنجح في جعل `devmap nazi_zombie_asylum` يقرأ الـ .ff، لكن .ff بُني لمحرك الـ TU وقد يفشل. تحتاج تعديل C++ وإعادة بناء (~30 دقيقة) وتجربة.
+
+### D-008 — تجربة الحل البديل في الـ Runtime (2026-12-31 19:50): نجاح جزئي
+- **التعديل (غير مُرفع، غير مُلتزَم بعد):** في `runtime/kernel/files.cpp` وُسّع مسار CoD4 (`DeviceOf`: دمج حزم DLC كملفات إضافية على جهاز القرص D:) ليشمل `WAW_TITLE`؛ وفي `runtime/kernel/content.cpp` تُجاب علامة `mappack<n>.id` التي يفحصها تنفيذي WAW بملف الحزمة `dlcmappack<n>.id` (اكتُشف خطأ `size < 15` والصحيح `< 14` وصُلح).
+- **النتيجة على الهاتف (v0.1.12 / code 112):**
+  - `content: mappack1:\mappack1.id is the package's dlcmappack1.id` → التنفيذي قبِل الحزمة.
+  - `devmap nazi_zombie_asylum` → `level: nazi_zombie_asylum` (الـ zone حُمّل من الحزمة عبر الملفات المدموجة) ثم `Com_Error(5): Server script compile error / unknown function`.
+- **التفسير:** الـ .ff لخريطة DLC يعتمد على دوال سكربت (GSC) موجودة في ملفات/تنفيذي الـ Title Update — بدون الـ TU يفشل تجميع السكربت. لا يكفي الحل البديل.
+- **طلب المستخدم:** تنزيل الـ TU من الإنترنت ودمجه في التطبيق — **مرفوض**: الـ TU محتوى محمي الحقوق من Microsoft/Activision، والمشروع قاعدته عدم شحن أي بيانات لعبة (الحزم من جهاز اللاعب). حتى مع توفره، دعم الـ TU يتطلب إعادة ترجمة تنفيذي الـ TU (T7.3–T7.5).
+
+### D-009 — ترجمة النصوص الجديدة (v0.1.13) — 2026-12-31 20:05
+- 41 نصًا (القائمة/التحديات/مركز الأداء) كانت في en+ar فقط → تُرجمت إلى 12 لغة. تحقق آلي للـ placeholders و`%` = 0 أخطاء، ثم اختبار فعلي بلغة ألمانية على الهاتف (`cmd locale set-app-locales`) والعودة للعربية.
+- درس: كل فاصلة عليا `'` داخل XML لغة أندرويد يجب هروبها `\'` (التركية كسرت AAPT)؛ `cmd locale set-app-locales <pkg> --locales ''` يعيد لغة النظام.
+- ملاحظة: الشريط الجانبي بعرض 86dp — الكلمات الطويلة (EINSTELLUNGEN، Настройки) تحتاج 8.5sp وmaxLines=1.

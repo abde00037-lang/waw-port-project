@@ -136,10 +136,11 @@
     <style name="SideItem" parent="MenuEntry">
         <item name="android:background">@drawable/bg_row_soft</item>
         <item name="android:gravity">center</item>
-        <item name="android:textSize">9.5sp</item>
-        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textSize">8.5sp</item>
+        <item name="android:letterSpacing">0.01</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:textColor">#9A948A</item>
+        <item name="android:maxLines">1</item>
         <item name="android:drawablePadding">5dp</item>
         <item name="android:paddingTop">8dp</item>
         <item name="android:paddingBottom">6dp</item>
