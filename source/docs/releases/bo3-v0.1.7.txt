@@ -1,0 +1,21 @@
+Call of Duty: Black Ops III for Android v0.1.7
+
+Nothing is rebuilt: update the app and play. Game code, saves and settings stay.
+
+New
+- Friends & Parties (in-game menu): one 8-character friend code for all nine games, live presence, one-tap join, parties that follow their leader.
+- Private lobby codes: 8 characters bring a friend into your lobby, by relay or Wi-Fi. No account.
+- Setup names the title update it needs by size (116,740,096 bytes) and says when you picked an older one.
+- One Screen setting for 16:9 or 4:3, fit or fill. Anti-aliasing: off (default), FXAA, 2x or 4x, as the chip allows; not tried in this game.
+- Off at first: A/B and X/Y swap, double-tap sprint, gyroscope invert.
+- Fixed: settings could reset at the first start after an update.
+
+Known issues
+- Friends and lobby codes were tried on two devices only in Call of Duty 4, not over Wi-Fi.
+- Full speed only on the AYN Thor and Retroid Flip 2; a Mali-G57 runs 10 to 11 FPS in a Combine match.
+- Flickering lines and broken models were reported on Mali-G610 and G615 phones; none was tried here.
+- The zombies were played only to round 1 or 2, by a script.
+- Not yet tried: Adreno 8xx or 615 to 619, Android 10 with an Adreno 6xx.
+- No network at the start: Xbox LIVE needs a restart once it is back.
+
+Download only from GitHub Releases. Never share the game code you build. Unofficial fan project, not affiliated with Activision, Treyarch or Microsoft.

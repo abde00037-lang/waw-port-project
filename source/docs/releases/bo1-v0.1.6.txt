@@ -1,0 +1,21 @@
+Call of Duty: Black Ops for Android v0.1.6
+
+Nothing is rebuilt: update the app and play. Game code, saves and settings stay.
+
+New
+- Friends & Parties (in-game menu): one 8-character friend code for all nine games, live presence, one-tap join, parties that follow their leader.
+- Private lobby codes: 8 characters bring a friend into your lobby, by relay or Wi-Fi. No account.
+- Bot matches ask for the map first; Cancel goes back. Bots stop at 11, the most a match takes.
+- Skyth K56 (Mali-G57): Operation 40 went from 9.2 to 11.6 FPS with the graphics clock held low.
+- When the 3D picture is drawn smaller, much less of its bottom edge is cut off.
+- One Screen setting for 16:9 or 4:3, fit or fill. Anti-aliasing: off (default), FXAA, 2x or 4x, as the chip allows.
+- Off at first: A/B and X/Y swap, double-tap sprint, gyroscope invert. Sound that fails to start is retried.
+- Fixed: settings could reset at the first start after an update.
+
+Known issues
+- Friends and lobby codes were tried on two devices only in Call of Duty 4, not over Wi-Fi.
+- Operation 40 runs at about 12 to 23 FPS on a Skyth K56; with 6 GB, Android can close it on the first visit.
+- No level was played to its end; sound was not judged by ear.
+- No network at the start: Xbox LIVE needs a restart once it is back.
+
+Download only from GitHub Releases. Never share the game code you build. Unofficial fan project, not affiliated with Activision, Treyarch or Microsoft.

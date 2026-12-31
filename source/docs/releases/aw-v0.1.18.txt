@@ -1,0 +1,22 @@
+Call of Duty: Advanced Warfare for Android v0.1.18
+
+Nothing is rebuilt: update the app and play. Game code, saves and settings stay.
+
+New
+- Friends & Parties (in-game menu): one 8-character friend code for all nine games, live presence, one-tap join, parties that follow their leader.
+- Private lobby codes: 8 characters bring a friend into your lobby, by relay or Wi-Fi. No account.
+- The outline round tagged and highlighted figures is drawn again (checked on a recording, not in play).
+- Skyth K56 (Mali-G57): the Seoul drop went from 20.3 to 23.4 FPS; the resolution setting shrinks the scene too.
+- One Screen setting for 16:9 or 4:3, fit or fill. Anti-aliasing: off (default), FXAA, 2x or 4x.
+- Off at first: A/B and X/Y swap, double-tap sprint, gyroscope invert.
+- Fixed: settings could reset at the first start after an update.
+
+Known issues
+- Friends and lobby codes were tried on two devices only in Call of Duty 4, not over Wi-Fi.
+- Traffic: players reported that tagging a target does nothing; not yet checked in play.
+- On a Skyth K56 it runs at about 17 to 26 FPS.
+- No level was played to its end; sound was not judged by ear.
+- Not yet tried: Adreno 8xx or 615 to 619, Android 10 with an Adreno 6xx.
+- No network at the start: Xbox LIVE needs a restart once it is back.
+
+Download only from GitHub Releases. Never share the game code you build. Unofficial fan project, not affiliated with Activision, Sledgehammer Games or Microsoft.

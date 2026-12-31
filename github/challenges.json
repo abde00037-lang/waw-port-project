@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "updated": "2026-12-31",
+  "challenges": [
+    {
+      "id": "nacht-round-10",
+      "title_ar": "الجولة 10 في Nacht der Untoten",
+      "title_en": "Round 10 on Nacht der Untoten",
+      "desc_ar": "انجُّ حتى الجولة العاشرة في Nacht der Untoten.",
+      "desc_en": "Survive to round 10 on Nacht der Untoten.",
+      "reward_ar": "شارة النجاة",
+      "reward_en": "Survivor badge"
+    },
+    {
+      "id": "nacht-no-door",
+      "title_ar": "بلا أبواب",
+      "title_en": "No doors",
+      "desc_ar": "انجُّ 5 جولات دون فتح أي باب جديد.",
+      "desc_en": "Survive 5 rounds without opening a single door.",
+      "reward_ar": "حارس القاعة",
+      "reward_en": "Hall keeper"
+    },
+    {
+      "id": "points-10000",
+      "title_ar": "10000 نقطة قبل الجولة 5",
+      "title_en": "10000 points before round 5",
+      "desc_ar": "اجمع 10000 نقطة إجمالية قبل نهاية الجولة الخامسة.",
+      "desc_en": "Reach 10000 total points before round 5 ends.",
+      "reward_ar": "جامع النقاط",
+      "reward_en": "Point collector"
+    },
+    {
+      "id": "knife-only",
+      "title_ar": "سكين فقط",
+      "title_en": "Knife only",
+      "desc_ar": "انجُّ 3 جولات بالسكين فقط دون إطلاق رصاصة واحدة.",
+      "desc_en": "Survive 3 rounds using only the knife, no shots fired.",
+      "reward_ar": "الصامت",
+      "reward_en": "The silent one"
+    },
+    {
+      "id": "semper-fi-no-hit",
+      "title_ar": "Semper Fi بلا إصابة",
+      "title_en": "Semper Fi without a hit",
+      "desc_ar": "أكمل مستوى Semper Fi من الإنقاذ حتى نهاية القرية دون تلقي أي إصابة.",
+      "desc_en": "Finish Semper Fi from the rescue to the village end without taking damage.",
+      "reward_ar": "مارينز نقي",
+      "reward_en": "Clean Marine"
+    },
+    {
+      "id": "bots-10-kills",
+      "title_ar": "10 قتل على البوتات",
+      "title_en": "10 kills against bots",
+      "desc_ar": "احصل على 10 قتل في مباراة واحدة ضد 6 بوتات على Dome أو Airfield.",
+      "desc_en": "Get 10 kills in one match against 6 bots on Dome or Airfield.",
+      "reward_ar": "صياد البوتات",
+      "reward_en": "Bot hunter"
+    }
+  ]
+}

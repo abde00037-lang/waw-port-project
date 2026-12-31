@@ -1,0 +1,21 @@
+Modern Warfare 3 for Android v0.1.23
+
+Nothing is rebuilt: update the app and play. Game code, saves and settings stay.
+
+New
+- Friends & Parties (in-game menu): one 8-character friend code for all nine games, live presence, one-tap join, parties that follow their leader.
+- Private lobby codes: 8 characters bring a friend into your lobby, by relay or Wi-Fi. No account.
+- Adreno 650: a lighter recorder thread. Native memory copies.
+- Small Mali (Skyth K56): 26.4 to 27.9 FPS in a campaign run; the resolution setting shrinks the scene too. Back on the Grid: 1.71 GB, was 2.42.
+- One Screen setting for 16:9 or 4:3, fit or fill. Anti-aliasing: off (default), FXAA, 2x or 4x, as the chip allows.
+- Off at first: A/B and X/Y swap, double-tap sprint, gyroscope invert.
+- Fixed: settings could reset at the first start after an update.
+
+Known issues
+- Friends and lobby codes were tried on two devices only in Call of Duty 4, not over Wi-Fi.
+- Reported, cause unknown: early closes; a garbled picture on Snapdragon 8 Gen 2.
+- Not yet tried: Adreno 8xx or 615 to 619, Adreno 6xx on Android 10, Mali beyond G57.
+- No network at the start: Xbox LIVE needs a restart once it is back.
+- Map packs are experimental; on Parish, buildings can vanish after a respawn.
+
+Download only from GitHub Releases. Never share the game code you build. Unofficial fan project, not affiliated with Activision or Microsoft.

@@ -1,0 +1,25 @@
+# game data: never commit
+*.iso
+*.xex
+*.ff
+*.ffm
+*.pak
+*.bik
+*.apk
+*.aab
+*.so
+
+# build output / caches
+build/
+.gradle/
+.cxx/
+.toolchain/
+XenonRecomp/
+out/
+*.log
+
+# secrets
+token.txt
+*.pem
+*.keystore
+*.jks

@@ -1,0 +1,22 @@
+Call of Duty: Ghosts for Android v0.1.4
+
+Nothing is rebuilt: update the app and play. Game code, saves and settings stay.
+
+New
+- Friends & Parties (in-game menu): one 8-character friend code for all nine games, live presence, one-tap join, parties that follow their leader.
+- Private lobby codes: 8 characters bring a friend into your lobby, by relay or Wi-Fi. No account.
+- Skyth K56 (Mali-G57): 6 to 7 seconds of stalls on the first visit to the first two levels are gone; their first load is about 8 seconds longer.
+- Screen: one setting for shape and fit (16:9 or 4:3, fit or fill).
+- Off at first: A/B and X/Y swap, double-tap sprint, gyroscope invert. Sound that fails to start is retried.
+- Fixed: settings could reset at the first start after an update.
+
+Known issues
+- Friends and lobby codes were tried on two devices only in Call of Duty 4, not over Wi-Fi.
+- A freeze in Struck Down was reported; not reproduced.
+- Squads (Safeguard): no round with enemies was survived in tests.
+- No level was played to its end; sound was not judged by ear. No title update or map packs.
+- On a Skyth K56 it runs at about 17 to 21 FPS.
+- Not yet tried: Adreno 8xx or 615 to 619, Android 10 with an Adreno 6xx.
+- No network at the start: Xbox LIVE needs a restart once it is back.
+
+Download only from GitHub Releases. Never share the game code you build. Unofficial fan project, not affiliated with Activision, Infinity Ward or Microsoft.

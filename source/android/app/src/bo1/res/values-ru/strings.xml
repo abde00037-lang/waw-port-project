@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian, translated from values/strings.xml: the same names, format placeholders and escapes (LocaleResourcesTest checks them). -->
+<resources>
+    <string name="title_campaign">КАМПАНИЯ</string>
+    <string name="game_code_refused">Код игры на этом устройстве не соответствует этой версии приложения: %1$s.\n\nСоберите его заново: на ПК обновите папку проекта (git pull) и запустите setup\\setup.cmd -Game bo1 -GameOnly, подключив это устройство по USB. Файлы игры и сохранения останутся на месте.</string>
+    <string name="entry_zombies">ZOMBIES</string>
+    <string name="zombies_detail">Зомби с вашего диска: Kino der Toten, «Five» и Dead Ops Arcade. На консоли они находятся в пункте «Зомби» главного меню, два последних после разблокировки; здесь вы выбираете один через этот пункт. Прогресс кампании не меняется.</string>
+    <string name="disclaimer">НЕОФИЦИАЛЬНОЕ ПРИЛОЖЕНИЕ. НЕ СВЯЗАНО С ACTIVISION, TREYARCH ИЛИ MICROSOFT.</string>
+    <string name="bots_detail">Компьютерные игроки для сетевой игры: боты «Тренировки» самой Black Ops. С ботами сетевая игра спрашивает карту и сразу начинает на ней командный бой с ними; без ботов — обычные меню игры. Выберите здесь их количество и уровень, затем запустите сетевую игру.</string>
+    <string name="bot_count_hint">Боты «Тренировки» самой Black Ops. С ботами сетевая игра спрашивает карту и сразу начинает на ней командный бой с ними, ещё до меню игры; без ботов меню работают как обычно. Каждый бот немного замедляет игру, поэтому начните с нескольких. Пункт «Боты» в лаунчере задаёт то же самое.</string>
+</resources>
