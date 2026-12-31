@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="#0B1220"
+    android:background="#0A0B0D"
     android:orientation="vertical">
 
     <LinearLayout
@@ -101,7 +101,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginTop="4dp"
-        android:background="#26324D" />
+        android:background="#23262C" />
 
     <View
         android:id="@+id/tab_rule"

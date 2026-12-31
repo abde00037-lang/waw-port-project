@@ -74,14 +74,14 @@ class BackdropView @JvmOverloads constructor(
         }
         val t = phase * Math.PI.toFloat() * 2f
 
-        canvas.drawColor(Color.rgb(0x0B, 0x12, 0x20))
+        canvas.drawColor(Color.rgb(0x0A, 0x0B, 0x0D))
 
         // Grey smoke, top right, breathing slowly.
         paint.shader = RadialGradient(
             w * (0.86f + 0.03f * sin(t).toFloat()),
             h * (0.10f + 0.02f * sin((t * 1.3f).toFloat())),
             w.coerceAtLeast(h) * 0.75f,
-            Color.argb(60, 0x4A, 0x5A, 0x80),
+            Color.argb(52, 0x4A, 0x3A, 0x3A),
             Color.TRANSPARENT,
             Shader.TileMode.CLAMP,
         )
@@ -92,7 +92,7 @@ class BackdropView @JvmOverloads constructor(
             w * (0.45f + 0.04f * sin((t * 0.7f + 2f).toFloat())),
             h * 0.28f,
             w.coerceAtLeast(h) * 0.55f,
-            Color.argb(40, 0x2E, 0x3B, 0x5C),
+            Color.argb(26, 0x2A, 0x2D, 0x33),
             Color.TRANSPARENT,
             Shader.TileMode.CLAMP,
         )
@@ -103,7 +103,7 @@ class BackdropView @JvmOverloads constructor(
             w * (0.06f + 0.02f * sin((t * 0.5f + 4f).toFloat())),
             h * (0.98f - 0.02f * sin((t * 0.6f).toFloat())),
             w.coerceAtLeast(h) * 0.65f,
-            Color.argb(70, 0xFF, 0x7A, 0x1A),
+            Color.argb(72, 0xD8, 0x4B, 0x3F),
             Color.TRANSPARENT,
             Shader.TileMode.CLAMP,
         )
@@ -129,16 +129,16 @@ class BackdropView @JvmOverloads constructor(
         artMatrix.postTranslate((w - art.width * scale) / 2f, (h - art.height * scale) / 2f)
         canvas.drawBitmap(art, artMatrix, artPaint)
 
-        val navy = { alpha: Int -> Color.argb(alpha, 0x0B, 0x12, 0x20) }
+        val navy = { alpha: Int -> Color.argb(alpha, 0x0A, 0x0B, 0x0D) }
         // The haze leaves its vignette's alpha in the paint, which a shader is drawn through.
         paint.color = Color.BLACK
-        paint.shader = LinearGradient(0f, 0f, w * 0.6f, 0f, navy(190), navy(30), Shader.TileMode.CLAMP)
+        paint.shader = LinearGradient(0f, 0f, w * 0.6f, 0f, navy(150), navy(20), Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, w, h, paint)
         val band = { alphas: IntArray -> IntArray(alphas.size) { navy(alphas[it]) } }
         // Each band holds its darkness as far as the text in it goes, then fades.
-        paint.shader = LinearGradient(0f, 0f, 0f, h * 0.2f, band(intArrayOf(240, 215, 0)), null, Shader.TileMode.CLAMP)
+        paint.shader = LinearGradient(0f, 0f, 0f, h * 0.2f, band(intArrayOf(200, 165, 0)), null, Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, w, h * 0.2f, paint)
-        paint.shader = LinearGradient(0f, h * 0.7f, 0f, h, band(intArrayOf(0, 225, 245)), null, Shader.TileMode.CLAMP)
+        paint.shader = LinearGradient(0f, h * 0.7f, 0f, h, band(intArrayOf(0, 195, 225)), null, Shader.TileMode.CLAMP)
         canvas.drawRect(0f, h * 0.7f, w, h, paint)
         paint.shader = null
     }

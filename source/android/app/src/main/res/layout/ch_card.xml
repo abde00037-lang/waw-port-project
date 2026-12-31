@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#1B2129"
+    android:background="#17191D"
     android:paddingStart="12dp"
     android:paddingEnd="12dp"
     android:paddingTop="8dp"
@@ -51,7 +51,7 @@
         android:layout_height="wrap_content"
         android:paddingStart="8dp"
         android:layout_marginTop="4dp"
-        android:textColor="#FF7A1A"
+        android:textColor="#E04B3F"
         android:textSize="11sp"
         android:textStyle="bold"
         android:textDirection="locale" />

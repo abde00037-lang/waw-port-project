@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The chosen row: a crimson block with bone text, the one saturated thing
+     on the screen. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#FF7A1A" />
-    <corners android:radius="20dp" />
+    <solid android:color="#E04B3F" />
+    <corners android:radius="8dp" />
 </shape>

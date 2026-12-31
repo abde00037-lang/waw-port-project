@@ -192,6 +192,26 @@ class MainActivity : PadActivity() {
             prefs.autoLaunch = isChecked
         }
 
+        // The sidebar's home tab and the about entry (activity_main.xml).
+        findViewById<Button>(R.id.tab_home).setOnClickListener {
+            select(it as Button)
+            showDetail(getString(R.string.tab_home), getString(R.string.detail_default_text))
+        }
+        findViewById<Button>(R.id.about_btn).setOnClickListener {
+            select(it as Button)
+            showDetail(getString(R.string.about_game), getString(R.string.star_ask))
+            About.show(this)
+        }
+        // Quick settings: the launcher hides the system bars when this is on.
+        val quickFull = findViewById<androidx.appcompat.widget.SwitchCompat>(R.id.quick_full_switch)
+        quickFull.isChecked = prefs.immersive
+        quickFull.setOnCheckedChangeListener { _, isChecked ->
+            prefs.immersive = isChecked
+            applyImmersive()
+        }
+        findViewById<TextView>(R.id.info_lang_value).text =
+            java.util.Locale.getDefault().getDisplayLanguage(java.util.Locale.getDefault())
+
         play.setOnClickListener {
             select(play)
             // Until the game is set up the large button is the guided setup.
@@ -339,12 +359,6 @@ class MainActivity : PadActivity() {
             showDetail(getString(R.string.report_problem_title), getString(R.string.report_problem_detail))
             LogShare.report(this) { wholeLog() }
         }
-        // Help, news and requests on the project's Discord; bugs go through the form above.
-        findViewById<Button>(R.id.entry_discord).setOnClickListener {
-            select(it as Button)
-            showDetail(getString(R.string.entry_discord), getString(R.string.discord_detail))
-            Discord.open(this)
-        }
         modsButton.setOnClickListener {
             select(modsButton)
             showDetail(getString(R.string.entry_mods), getString(R.string.mods_detail_phone))
@@ -451,6 +465,7 @@ class MainActivity : PadActivity() {
 
     override fun onResume() {
         super.onResume()
+        applyImmersive()
         // The game code this version of the app expects, built by itself when
         // the code on the device is not it; and a build the system ended
         // carries on (GameUpdate.kt). What it does is shown as it goes.
@@ -971,7 +986,6 @@ class MainActivity : PadActivity() {
         // disc's menus have no entries for (docs/dlc.md).
         val packLevels = installed && Title.CAMPAIGN.carried && Title.CAMPAIGN.installed(gameDirectory) && Dlc.levels(this).isNotEmpty()
         packLevelsButton.visibility = if (packLevels) android.view.View.VISIBLE else android.view.View.GONE
-        sizeLeftColumn()
 
         val ready = if (Setup.guided) refreshGuided() else refreshOneTitle(installed)
         directLaunchSwitch.visibility = if (ready) android.view.View.VISIBLE else android.view.View.GONE
@@ -1016,7 +1030,7 @@ class MainActivity : PadActivity() {
             // step for the map packs is a first setup's (Prefs.setupFinished).
             if (!prefs.setupFinished) prefs.setupFinished = true
             play.isEnabled = true
-            largeButton("▶  " + getString(R.string.play_large), getString(R.string.title_campaign))
+            largeButton(getString(R.string.play_large), getString(R.string.title_campaign))
             status.text = getString(R.string.status_ready)
             return true
         }
@@ -1053,7 +1067,7 @@ class MainActivity : PadActivity() {
         val playRows = rows(groupPlay)
         val extraRows = rows(groupExtras)
         val spare = (ENTRY_ROWS - playRows - extraRows).coerceAtLeast(0).toFloat()
-        val gap = (spare - 1f).coerceAtLeast(0f) / 2f
+        val gap = (spare - 1f).coerceAtLeast(0f) / 4f
         weigh(play, PLAY_ROWS + spare.coerceAtMost(1f))
         weigh(groupPlay, group(playRows))
         weigh(findViewById(R.id.gap_groups), gap)
@@ -1476,12 +1490,24 @@ class MainActivity : PadActivity() {
     private var selectedEntry: Button? = null
 
     /** The PC launcher's black-bar highlight on the chosen entry. */
+    /** The launcher's quick setting: hide the system bars, or show them again. */
+    private fun applyImmersive() {
+        val layoutFlags = (android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            or android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            or android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN)
+        val hideFlags = (layoutFlags
+            or android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
+            or android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+            or android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
+        window.decorView.systemUiVisibility = if (prefs.immersive) hideFlags else 0
+    }
+
     private fun select(entry: Button) {
-        selectedEntry?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
-        selectedEntry?.setTextColor(0xFFE8EAED.toInt())
+        selectedEntry?.setBackgroundResource(R.drawable.bg_row_soft)
+        selectedEntry?.setTextColor(0xFFDAD5CB.toInt())
         selectedEntry = entry
         entry.setBackgroundResource(R.drawable.bg_entry_selected)
-        entry.setTextColor(0xFF101828.toInt())
+        entry.setTextColor(0xFFF7F4EC.toInt())
     }
 
     /** TU-aware asset match: TU0 never takes a TU6 APK and vice versa.
@@ -1822,13 +1848,13 @@ class MainActivity : PadActivity() {
         private const val BUILD_TICK_MS = 2000L
 
         /** The large button's height, in rows of the left column's entries. */
-        private const val PLAY_ROWS = 2.4f
+        private const val PLAY_ROWS = 2.2f
 
         /** The entries the left column is laid out for; more than these and its rows are shorter. */
         private const val ENTRY_ROWS = 6
 
         /** A group's heading, in rows. */
-        private const val HEADING_ROWS = 0.4f
+        private const val HEADING_ROWS = 0.9f
     }
 }
 

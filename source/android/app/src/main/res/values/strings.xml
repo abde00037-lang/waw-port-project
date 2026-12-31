@@ -9,6 +9,7 @@
     <string name="credit_line" translatable="false">Built on mw2-recompiled · mw2-android · XenonRecomp</string>
     <string name="disclaimer">UNOFFICIAL. NOT AFFILIATED WITH ACTIVISION, INFINITY WARD OR MICROSOFT.</string>
     <string name="hint_choose">TAP TO CHOOSE</string>
+    <string name="hero_sub" translatable="false">XBOX 360 · STATIC RECOMPILE · ARM64</string>
     <string name="entry_settings">SETTINGS</string>
     <string name="entry_mods">MODS</string>
     <string name="entry_tu6">GET TU6 BUILD</string>
@@ -968,8 +969,6 @@
     <string name="share_log_copy">Copy the end of the log (for a chat)</string>
     <string name="share_log_copied">Copied.</string>
     <string name="entry_report">REPORT A PROBLEM</string>
-    <string name="entry_discord">JOIN OUR DISCORD</string>
-    <string name="discord_detail">Opens our Discord server: help, news and requests. For a bug, use Report a problem and attach your log.</string>
     <string name="about_title">About</string>
     <string name="star_ask">If it runs well for you, a star on GitHub helps others find it.</string>
     <string name="about_open_github">OPEN ON GITHUB</string>
@@ -1076,4 +1075,19 @@
     <string name="ch_offline_saved">GitHub could not be reached; showing the saved list.</string>
     <string name="ch_empty">No challenges on the feed yet.</string>
     <string name="ch_done_of">%1$d of %2$d done</string>
+    <!-- the launcher's mockup layout (activity_main.xml) -->
+    <string name="brand_top" translatable="false">CALL OF DUTY</string>
+    <string name="play_sub">Start the game now</string>
+    <string name="tab_home">Play</string>
+    <string name="about_game">About the game</string>
+    <string name="tab_stats">Statistics</string>
+    <string name="card_extras">Extra options</string>
+    <string name="card_info">Game info</string>
+    <string name="card_quick">Quick settings</string>
+    <string name="info_lang">Language</string>
+    <string name="info_players">Players</string>
+    <string name="info_modes">Modes</string>
+    <string name="info_extras">Extras</string>
+    <string name="info_extras_value">Many maps</string>
+    <string name="quick_full">Fullscreen mode</string>
 </resources>

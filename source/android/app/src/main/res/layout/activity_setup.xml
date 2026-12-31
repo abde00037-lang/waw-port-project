@@ -8,7 +8,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#0B1220">
+    android:background="#0A0B0D">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -25,7 +25,7 @@
             android:id="@+id/setup_step"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#FF7A1A"
+            android:textColor="#E04B3F"
             android:textSize="11sp"
             android:textStyle="bold"
             android:letterSpacing="0.15" />
@@ -67,8 +67,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:max="100"
-            android:progressTint="#FF7A1A"
-            android:indeterminateTint="#FF7A1A"
+            android:progressTint="#E04B3F"
+            android:indeterminateTint="#E04B3F"
             android:visibility="gone" />
 
         <TextView

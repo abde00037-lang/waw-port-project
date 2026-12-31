@@ -2,10 +2,10 @@
 <resources>
     <style name="Theme.MW2" parent="Theme.AppCompat.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:windowBackground">#0B0E12</item>
-        <item name="colorPrimary">#1B2129</item>
-        <item name="colorPrimaryDark">#0B0E12</item>
-        <item name="colorAccent">#FF7A1A</item>
+        <item name="android:windowBackground">#0A0B0D</item>
+        <item name="colorPrimary">#17191D</item>
+        <item name="colorPrimaryDark">#0A0B0D</item>
+        <item name="colorAccent">#E04B3F</item>
         <item name="android:textColorPrimary">#F0F3F6</item>
         <item name="android:textColorSecondary">#9AA5B1</item>
         <item name="android:textViewStyle">@style/LocaleText</item>
@@ -34,7 +34,7 @@
         <item name="android:textDirection">locale</item>
         <item name="android:paddingTop">18dp</item>
         <item name="android:paddingBottom">4dp</item>
-        <item name="android:textColor">#FF7A1A</item>
+        <item name="android:textColor">#E04B3F</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
@@ -82,7 +82,7 @@
         <item name="android:textDirection">locale</item>
         <item name="android:paddingStart">4dp</item>
         <item name="android:paddingTop">3dp</item>
-        <item name="android:textColor">#FF7A1A</item>
+        <item name="android:textColor">#E04B3F</item>
         <item name="android:textSize">9sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0.15</item>
@@ -90,8 +90,105 @@
     </style>
 
     <style name="SettingSeek">
-        <item name="android:progressTint">#FF7A1A</item>
-        <item name="android:progressBackgroundTint">#2B3550</item>
-        <item name="android:thumbTint">#FF7A1A</item>
+        <item name="android:progressTint">#E04B3F</item>
+        <item name="android:progressBackgroundTint">#262A31</item>
+        <item name="android:thumbTint">#E04B3F</item>
+    </style>
+
+    <!-- A row of the launcher's menus (activity_main.xml): a line of text
+         with a ripple, no box. The chosen row is bg_entry_selected (crimson,
+         bone text). -->
+    <style name="LauncherRow" parent="MenuEntry">
+        <item name="android:background">@drawable/bg_row_soft</item>
+        <item name="android:textSize">13.5sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">#DAD5CB</item>
+    </style>
+
+    <!-- The launcher's one large action: bone block, ink text. -->
+    <style name="LauncherPlay">
+        <item name="android:textColor">#0B0B0C</item>
+        <item name="android:textSize">27sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">0dp</item>
+    </style>
+
+    <!-- The small heading over a group of the launcher's rows. -->
+    <style name="LauncherHeading" parent="MenuHeading">
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.14</item>
+        <item name="android:textColor">#8A857B</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">2dp</item>
+    </style>
+
+    <!-- The sidebar item of the launcher: icon over label, stacked. -->
+    <style name="SideItem" parent="MenuEntry">
+        <item name="android:background">@drawable/bg_row_soft</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">9.5sp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">#9A948A</item>
+        <item name="android:drawablePadding">5dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- A small chip under the play button (multiplayer, bots, zombies). -->
+    <style name="PlayChip" parent="MenuEntry">
+        <item name="android:background">@drawable/bg_row_soft</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">#B4AEA2</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- A row inside one of the launcher's cards: small icon, then text. -->
+    <style name="CardRow" parent="MenuEntry">
+        <item name="android:background">@drawable/bg_row_soft</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">#DAD5CB</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- A card's title in the launcher. -->
+    <style name="CardTitle">
+        <item name="android:textColor">#E8E4DB</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- A label / value of the game info card. -->
+    <style name="InfoLabel">
+        <item name="android:textColor">#8A857B</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="InfoValue">
+        <item name="android:textColor">#E8E4DB</item>
+        <item name="android:textSize">10.5sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 </resources>

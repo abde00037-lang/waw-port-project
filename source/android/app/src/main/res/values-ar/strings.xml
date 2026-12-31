@@ -873,8 +873,6 @@
     <string name="share_log_copy">نسخ نهاية السجل (للدردشة)</string>
     <string name="share_log_copied">تم النسخ.</string>
     <string name="entry_report">الإبلاغ عن مشكلة</string>
-    <string name="entry_discord">انضم إلى DISCORD</string>
-    <string name="discord_detail">يفتح خادم Discord الخاص بنا: مساعدة وأخبار وطلبات. للإبلاغ عن خطأ، استخدم الإبلاغ عن مشكلة وأرفق السجل.</string>
     <string name="about_title">حول التطبيق</string>
     <string name="star_ask">إذا كانت اللعبة تعمل جيدًا معك، فإن نجمة على GitHub تساعد الآخرين على العثور عليها.</string>
     <string name="about_open_github">افتح على GITHUB</string>
@@ -990,4 +988,18 @@
     <string name="ch_offline_saved">تعذر الوصول إلى GitHub؛ تُعرض القائمة المحفوظة.</string>
     <string name="ch_empty">لا تحديات على القائمة بعد.</string>
     <string name="ch_done_of">منجز %1$d من %2$d</string>
+    <!-- the launcher's mockup layout (activity_main.xml) -->
+    <string name="play_sub">بدء اللعبة الآن</string>
+    <string name="tab_home">الألعاب</string>
+    <string name="about_game">حول اللعبة</string>
+    <string name="tab_stats">إحصائيات</string>
+    <string name="card_extras">خيارات إضافية</string>
+    <string name="card_info">معلومات اللعبة</string>
+    <string name="card_quick">إعدادات سريعة</string>
+    <string name="info_lang">اللغة</string>
+    <string name="info_players">عدد اللاعبين</string>
+    <string name="info_modes">الأوضاع</string>
+    <string name="info_extras">الإضافات</string>
+    <string name="info_extras_value">العديد من الخرائط</string>
+    <string name="quick_full">وضع ملء الشاشة</string>
 </resources>

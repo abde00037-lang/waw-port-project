@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one large action: crimson, lighter at the start, with a thin bright
+     rim that reads as the glow the design asks for. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:startColor="#8E2A24"
+                android:endColor="#D8453A" />
+            <corners android:radius="14dp" />
+            <stroke
+                android:width="1dp"
+                android:color="#FF7A6E" />
+        </shape>
+    </item>
+</ripple>

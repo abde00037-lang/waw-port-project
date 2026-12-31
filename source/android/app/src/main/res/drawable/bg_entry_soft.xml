@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A quiet menu tile: charcoal, one hairline, a ripple. The selected tile
+     is bg_entry_selected (gold, dark text). -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#1FFFFFFF">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#121419" />
+            <corners android:radius="12dp" />
+            <stroke
+                android:width="1dp"
+                android:color="#1E2229" />
+        </shape>
+    </item>
+</ripple>

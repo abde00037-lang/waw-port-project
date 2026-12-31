@@ -1111,6 +1111,11 @@ class Prefs(context: Context) {
         get() = store.getBoolean(KEY_AUTO_LAUNCH, true)
         set(value) = store.edit().putBoolean(KEY_AUTO_LAUNCH, value).apply()
 
+    /** The launcher's quick setting: hide the system bars (MainActivity.applyImmersive). */
+    var immersive: Boolean
+        get() = store.getBoolean(KEY_IMMERSIVE, false)
+        set(value) = store.edit().putBoolean(KEY_IMMERSIVE, value).apply()
+
     /**
      * The split-screen heat warning, shown once when starting the game with a
      * physical controller attached (player 2). Extra viewports cost frames
@@ -1477,6 +1482,7 @@ class Prefs(context: Context) {
         private const val KEY_LAST_BROWSED = "lastBrowsed"
         private const val KEY_WELCOME = "seenWelcome"
         private const val KEY_AUTO_LAUNCH = "autoLaunch"
+        private const val KEY_IMMERSIVE = "launcherImmersive"
         private const val KEY_UPDATE_TAG = "seenUpdateTag"
         private const val KEY_UPDATE_PENDING = "pendingUpdate"
         private const val KEY_PAD_WARNING = "seenPadWarning"
