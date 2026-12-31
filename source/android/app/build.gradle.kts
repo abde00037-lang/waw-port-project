@@ -414,7 +414,11 @@ android {
             names("WaW", "CoD: World at War")
             // Its own repository's releases carry this app, without the
             // recompiled code (.github/workflows/android-release-waw.yml).
-            buildConfigField("String", "UPDATE_REPO", "\"yassinsolim/waw-recomp\"")
+            // The project's own repository: the app checks its Releases for a
+            // newer APK (waw-recomp-<tag>.apk, with "APK versionCode: N" in the
+            // notes), and an older release there is the way back if a build
+            // goes wrong. The challenges feed stays on waw-port.
+            buildConfigField("String", "UPDATE_REPO", "\"abde00037-lang/waw-port-project\"")
             if (gameSplit) buildConfigField("String", "GAME_PACKAGE", "\"$wawApplicationId.game\"")
             manifestPlaceholders["gamePackage"] = "$wawApplicationId.game"
             buildConfigField("String", "LIBRARY_SP", "\"waw\"")

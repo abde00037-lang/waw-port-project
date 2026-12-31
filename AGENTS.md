@@ -545,8 +545,11 @@ ISO (يملكه المستخدم) → XenonRecomp (AOT) → C++ → clang/lld ar
   (المخرج: `android/app/build/outputs/apk/wawTu0/debug/app-waw-tu0-debug.apk`)
 - **الإصدار:** `assembleWawTu0Release -PwithoutBundledDriver=true` مع متغيرات البيئة `MW2_VERSION_CODE` و`MW2_VERSION_NAME` (الدالة `setting()` تقرأ env لا `-P`).
 - **الاختبارات:** `cmake -S . -B build-tests -G Ninja -DMW2_TESTS_ONLY=ON && cmake --build build-tests && ctest --test-dir build-tests`.
-- **نشر تحديث:** رفع APK باسم `waw-recomp-<tag>.apk` في Release بمستودع `abde00037-lang/waw-port` مع سطر `APK versionCode: N` في الوصف.
-- **التحديات:** `https://raw.githubusercontent.com/abde00037-lang/waw-port/main/challenges.json`.
+- **المستودع الرسمي (قرار المستخدم 2026-12-31):** `https://github.com/abde00037-lang/waw-port-project`
+  - التطبيق يتلقى التحديثات من **Releases** هذا المستودع (أصل `waw-recomp-<tag>.apk` + سطر `APK versionCode: N` في الوصف).
+  - هنا تُرفع المشاريع/الإصدارات، وهنا يبقى **الإصدار الأقدم للرجوع** إن حدث خطأ كبير وطلب المستخدم الرجوع.
+  - **التحديات:** `https://raw.githubusercontent.com/abde00037-lang/waw-port-project/main/github/challenges.json`.
+  - مستودع `waw-port` القديم حُذف — لا يُشار إليه.
 
 ## طريقة الاختبار
 - البناء الناجح ليس اختبارًا.

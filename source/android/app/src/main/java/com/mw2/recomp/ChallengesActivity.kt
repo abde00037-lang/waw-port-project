@@ -137,5 +137,5 @@ class ChallengesActivity : PadActivity() {
 
 /** Where the feed lives; one constant so the URL stays in one place. */
 object ChallengesFeed {
-    const val url: String = "https://raw.githubusercontent.com/abde00037-lang/waw-port/main/challenges.json"
+    const val url: String = "https://raw.githubusercontent.com/abde00037-lang/waw-port-project/main/github/challenges.json"
 }
