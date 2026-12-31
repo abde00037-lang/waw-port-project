@@ -1090,4 +1090,15 @@
     <string name="info_extras">Extras</string>
     <string name="info_extras_value">Many maps</string>
     <string name="quick_full">Fullscreen mode</string>
+    <string name="dlc_installed_heading">Installed content</string>
+    <string name="dlc_kind_update">Title update</string>
+    <string name="dlc_kind_pack">Map pack</string>
+    <string name="dlc_empty_list">Nothing here yet. Choose a folder or files from your console\'s disk to add your own map packs.</string>
+    <string name="dlc_badge_update" translatable="false">TU</string>
+    <string name="dlc_badge_pack" translatable="false">MAP</string>
+    <string name="dlc_ready_waw">%1$d map packs and the title update are here. The campaign and the multiplayer now start as the updated game, with the new maps in the game\'s own lists. Remove the title update here to play the disc\'s version again.</string>
+    <string name="dlc_code_missing_waw">%1$d map packs and the title update are here, but not yet the game code of the updated game, which is built from your disc and your update: on this device with \"Build it now\" below (some minutes, in the background), or on a PC with %2$s -Dlc and the folder. Until then the game plays the disc\'s version, without the map packs.</string>
+    <string name="dlc_building_waw">%1$d map packs and the title update are here, and the game code of the updated game is being built on this device: %2$s. You can leave this screen and play the disc\'s version meanwhile; the map packs are in the game once it is done.</string>
+    <string name="dlc_build_failed_waw">%1$d map packs and the title update are here, but the game code of the updated game could not be built: %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d map packs are here, but not the game\'s title update, which they need: it is the file in Content\\0000000000000000\\4156081C\\000B0000 on the console\'s hard disk. Until it is added the game plays the disc\'s version, without the map packs.</string>
 </resources>

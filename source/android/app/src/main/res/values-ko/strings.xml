@@ -994,4 +994,13 @@
     <string name="quick_full">전체 화면 모드</string>
     <string name="tab_home">플레이</string>
     <string name="tab_stats">통계</string>
+    <string name="dlc_installed_heading">설치된 콘텐츠</string>
+    <string name="dlc_kind_update">타이틀 업데이트</string>
+    <string name="dlc_kind_pack">맵 팩</string>
+    <string name="dlc_empty_list">아직 아무것도 없습니다. 콘솔 디스크에서 폴더나 파일을 선택해 직접 맵 팩을 추가하세요.</string>
+    <string name="dlc_ready_waw">%1$d개의 맵 팩과 타이틀 업데이트가 있습니다. 이제 캠페인과 멀티플레이어가 업데이트된 게임으로 시작되며, 새 맵은 게임 자체 목록에 있습니다. 디스크 버전으로 다시 플레이하려면 여기서 타이틀 업데이트를 제거하세요.</string>
+    <string name="dlc_code_missing_waw">%1$d개의 맵 팩과 타이틀 업데이트가 있지만 업데이트된 게임의 코드는 아직 없습니다. 이 코드는 디스크와 업데이트로 빌드됩니다: 이 기기에서는 아래의 \"지금 빌드\"(몇 분, 백그라운드)로, PC에서는 %2$s -Dlc와 폴더로 하세요. 그때까지는 맵 팩 없이 디스크 버전으로 플레이합니다.</string>
+    <string name="dlc_building_waw">%1$d개의 맵 팩과 타이틀 업데이트가 있고, 업데이트된 게임 코드를 이 기기에서 빌드하고 있습니다: %2$s. 이 화면을 떠나 그동안 디스크 버전으로 플레이할 수 있습니다. 완료되면 맵 팩이 게임에 들어갑니다.</string>
+    <string name="dlc_build_failed_waw">%1$d개의 맵 팩과 타이틀 업데이트가 있지만 업데이트된 게임 코드를 빌드하지 못했습니다: %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d개의 맵 팩이 있지만 맵 팩에 필요한 게임 타이틀 업데이트가 없습니다: 콘솔 디스크의 Content\\0000000000000000\\4156081C\\000B0000에 있는 파일입니다. 추가할 때까지 맵 팩 없이 디스크 버전으로 플레이합니다.</string>
 </resources>

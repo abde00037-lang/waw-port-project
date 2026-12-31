@@ -996,4 +996,13 @@
     <string name="quick_full">Mode plein écran</string>
     <string name="tab_home">Jouer</string>
     <string name="tab_stats">Statistiques</string>
+    <string name="dlc_installed_heading">Contenu installé</string>
+    <string name="dlc_kind_update">Mise à jour du titre</string>
+    <string name="dlc_kind_pack">Pack de cartes</string>
+    <string name="dlc_empty_list">Rien ici pour l\'instant. Choisissez un dossier ou des fichiers du disque de votre console pour ajouter vos propres packs de cartes.</string>
+    <string name="dlc_ready_waw">%1$d packs de cartes et la mise à jour du titre sont ici. La campagne et le multijoueur démarrent maintenant comme le jeu mis à jour, avec les nouvelles cartes dans les listes du jeu. Retirez la mise à jour du titre ici pour rejouer la version du disque.</string>
+    <string name="dlc_code_missing_waw">%1$d packs de cartes et la mise à jour du titre sont ici, mais pas encore le code du jeu mis à jour, construit à partir de votre disque et de votre mise à jour : sur cet appareil avec « Construire maintenant » ci-dessous (quelques minutes, en arrière-plan), ou sur un PC avec %2$s -Dlc et le dossier. D\'ici là, le jeu utilise la version du disque, sans les packs de cartes.</string>
+    <string name="dlc_building_waw">%1$d packs de cartes et la mise à jour du titre sont ici, et le code du jeu mis à jour est en cours de construction sur cet appareil : %2$s. Vous pouvez quitter cet écran et jouer la version du disque en attendant ; les packs de cartes seront dans le jeu une fois terminé.</string>
+    <string name="dlc_build_failed_waw">%1$d packs de cartes et la mise à jour du titre sont ici, mais le code du jeu mis à jour n\'a pas pu être construit : %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d packs de cartes sont ici, mais pas la mise à jour du titre du jeu, dont ils ont besoin : c\'est le fichier dans Content\\0000000000000000\\4156081C\\000B0000 sur le disque de la console. Tant qu\'elle n\'est pas ajoutée, le jeu utilise la version du disque, sans les packs de cartes.</string>
 </resources>

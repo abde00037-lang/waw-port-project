@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One package in the DLC list: the badge of its kind, its name, what it is
+     and how big, and for a map pack the marker file that names it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_card"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/dlc_row_badge"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:gravity="center"
+        android:background="@drawable/bg_badge_pack"
+        android:fontFamily="sans-serif-condensed"
+        android:letterSpacing="0.06"
+        android:textColor="#C8D0D8"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textDirection="ltr"
+        tools:text="MAP" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/dlc_row_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textColor="#F0EDE6"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textDirection="locale"
+            tools:text="Call of Duty: WaW - Map Pack 1" />
+
+        <TextView
+            android:id="@+id/dlc_row_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="#9AA5B1"
+            android:textSize="11sp"
+            android:textDirection="locale"
+            tools:text="Map pack  ·  444 MB" />
+
+        <TextView
+            android:id="@+id/dlc_row_marker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:textColor="#6F7884"
+            android:textSize="10sp"
+            android:textDirection="ltr"
+            android:visibility="gone"
+            tools:text="dlcmappack1.id" />
+    </LinearLayout>
+</LinearLayout>

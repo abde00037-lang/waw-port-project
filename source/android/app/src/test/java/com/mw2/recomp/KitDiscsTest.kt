@@ -83,6 +83,31 @@ class KitDiscsTest {
     @Test
     fun blackOpsIIITakesTheDiscsTwoExecutables() = assertEquals(bo3, accepted("bo3"))
 
+    private val waw = mapOf(
+        "default.xex" to listOf("a2ab3112c97c6e41203e557cef8f30fe4e58aeee3dc77e6804a7426013a53954"),
+        "default_mp.xex" to listOf("d0559721e86aabb9ca38720504719d36b4873827960a7efb0e87cc562d6abce9"),
+    )
+
+    @Test
+    fun worldAtWarTakesTheDiscsTwoExecutablesAndMakesTheUpdatesFromThem() {
+        assertEquals(waw, accepted("waw"))
+        // Title update 7's two: made on the device from the executables above and the update's patches, so none is
+        // taken from a disc under its own name, and each is checked by the image its patch makes (install.cpp).
+        val titles = kit("waw").titles
+        for ((library, executable) in listOf("wawtu7" to "default.xex", "wawmptu7" to "default_mp.xex")) {
+            val title = titles.single { it.library == library }
+            assertTrue(library, title.fromUpdate)
+            assertEquals(executable, title.executable)
+            assertEquals("waw/tu7", title.folder)
+            assertTrue(title.sha256.isEmpty())
+            assertTrue(title.discSha256.isEmpty())
+            val recorded = File("../../config/abi/$library/generated_code.sha256").readText().trim()
+            assertTrue(title.expectedAbi, title.expectedAbi.startsWith("title $library\ngenerated-code $recorded\n"))
+            assertTrue(title.defines.contains("WAW_TITLE_TU7=1"))
+        }
+        assertEquals(setOf("waw", "wawmp", "wawtu7", "wawmptu7"), titles.map { it.library }.toSet())
+    }
+
     @Test
     fun blackOpsIITakesTheDiscsTwoExecutablesAndMakesTheUpdatesFromThem() {
         assertEquals(bo2, accepted("bo2"))

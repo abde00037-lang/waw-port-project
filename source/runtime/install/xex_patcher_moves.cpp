@@ -28,6 +28,11 @@
 #include <mspack.h>
 #include <TinySHA1.hpp>
 
+// The copy in this folder is the same patcher with one change: a patch that
+// shrinks the image (World at War's title update 7 does, for the
+// multiplayer) resizes to the base's length before the base is copied in and
+// to the update's after. XenonRecomp's own is left as it is, so the
+// recompiler's patch and every game's code stay what config/abi records.
 #define memcpy memmove
-#include <xex_patcher.cpp>
+#include "xex_patcher_impl.inc"
 #endif

@@ -34,7 +34,7 @@ object Dlc {
      * which is nothing else (TitleUpdate.required). The others play the
      * disc's executables, which read the packs themselves.
      */
-    val takesUpdate: Boolean = (Title.isAw && !Title.isGhosts) || Title.isBo3 || Title.isBo2
+    val takesUpdate: Boolean = (Title.isAw && !Title.isGhosts) || Title.isBo3 || Title.isBo2 || Title.isWaw
 
     /**
      * How many Compatibility Packs the updated game asks for: Advanced
@@ -46,7 +46,7 @@ object Dlc {
      * (docs/dlc.md); the name the console shows is another in another
      * language.
      */
-    private val COMPATIBILITY_PACKS = if (Title.isBo3) 2 else if (Title.isBo2) 0 else 6
+    private val COMPATIBILITY_PACKS = if (Title.isBo3) 2 else if (Title.isBo2 || Title.isWaw) 0 else 6
 
     /** A content package of this game: its name as the console shows it, and whether it is the title update. */
     class Header(val name: String, val update: Boolean)
@@ -59,10 +59,10 @@ object Dlc {
      * neither the setup nor the main screen asks for them (Setup.afterBuild).
      */
     // Black Ops' port plays the disc alone (docs/BO1-BRINGUP.md), and so does
-    // Ghosts' (docs/GHOSTS-BRINGUP.md), and World at War's until its map packs
-    // and title update are proven (docs/WAW-BRINGUP.md): its packs need the
-    // update, which it does not run.
-    val offered: Boolean = !Title.isBo1 && !Title.isWaw && !Title.isGhosts
+    // Ghosts' (docs/GHOSTS-BRINGUP.md). World at War's map packs need its
+    // title update 7, which the app builds on the phone from the player's own
+    // update package (TitleUpdate, docs/WAW-BRINGUP.md).
+    val offered: Boolean = !Title.isBo1 && !Title.isGhosts
 
     /** The dlc folder: beside the game folder, wherever that is. */
     fun folder(context: Context): File {

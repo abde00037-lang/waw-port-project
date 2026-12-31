@@ -176,3 +176,73 @@
 - **السبب:** خلفية `bg_entry_selected` ثابتة على `tab_home` في XML + `select()` لا يزيلها.
 - **الإصلاح:** إزالة التظليل الثابت، اختيار `tab_home` برمجيًا عند الإنشاء، وإعادة اختياره في `onResume` مع إرجاع لوحة «حول اللعبة».
 - **التحقق:** بُني، ثُبّت، لقطة قبل التنقل (تظليل واحد)، فتح الإعدادات ثم الرجوع (تظليل واحد على «الألعاب» + لوحة «حول اللعبة»).
+
+
+## Title Update 7 لـ WAW — T7.4–T7.6 مكتملة (2026-12-31 22:10)
+
+**الحالة:** الكود والإعدادات والبناء والاختبارات على الحاسوب **مُتحقَّق منها**؛ اختبار الهاتف (T7.7) **متوقف: الهاتف غير متصل بـ adb حاليًا** (`adb devices` فارغ، ولا جهاز Android ظاهر في PnP).
+
+### ما أُنجز
+1. **T7.4 — الإعدادات:**
+   - `config/WAW.tu7.toml` و`config/WAWMP.tu7.toml`: نُسخا من WAW/WAWMP وأُعيد اشتقاق كل العناوين بواسطة `tools/map_waw_tu7.py` (جديد، على نمط `map_bo2_tu18.py`): 37 دالة/بيانات لـ SP و54 لـ MP، مع تجاوزات يدوية مؤكَّدة بالتعليمات والمستدعين (T_Com_Error، دوال UI، T_DATA_ScrVmFrame = 0x85AF2F98+0xC، …). المعاملات: `restgprlr_*`/`savegprlr_*`/`restfpr_*`/`savefpr_*`/`restvmx_*`/`savevmx_*`/`setjmp`/`longjmp`، معالجات الاستثناء `8246FE68`/`8248F52C` (SP) و`82444458`/`824637E4` (MP).
+   - `XenonAnalyse` على `default_tu7.xex` (273 جدول) و`default_mp_tu7.xex` (250 جدول) → `config/waw_switch_tables.tu7.toml` و`config/wawmp_switch_tables.tu7.toml` (مُولَّدة، مُتجاهَلة في git).
+   - `tools/fixbounds.py` اشتقّ 38 دالة ورقة (SP) و37 (MP) من سجل XenonRecomp → أُضيفت إلى الإعدادين. **إعادة الترجمة: 0 تعليمات مجهولة و0 أخطاء جداول قفز للملفين.**
+   - `config/abi/wawtu7` و`config/abi/wawmptu7`: `generated_code.sha256` (a0dedf99… / 9134a0ca…)، `ppc_config.h`، `kernel_imports.list` (238/237 استدعاء نظام).
+2. **T7.5 — `runtime/title.h`:** كتلتا `WAW_TITLE_TU7` (MP ثم SP) قبل كتلتَي القرص، بكل العناوين المربوطة (T_ وT_DATA_) وT_ENTRY_POINT ‏0x82398D80 (MP) / 0x823A0198 (SP).
+3. **T7.6 — التطبيق والبناء:**
+   - `runtime/install/install.cpp`: بصمتا صورة TU7 (SP `ce74b2f5…`، MP `9463e1e3…`)، `default.xexp`/`default_mp.xexp`، رسائل TU7، `MakeUpdatedExecutable`؛ `runtime/install/xex_patcher_impl.inc`: نسخة من patcher تقبل صورة تنكمش (صورة MP في TU7 تنكمش 0x40B0000→0x4030000).
+   - `runtime/kernel/content.cpp` + `kernel.cpp`: حزمة TU7 تُقبل كتحديث، وتُركَّب كقرص `update:` (التنفيذي يطلب `update://patch*.ff`).
+   - `CMakeLists.txt` + `cmake/android.cmake`: عنوانا `wawtu7`/`wawmptu7` ومكتبتا runtime إضافيتان.
+   - `android/app/build.gradle.kts`: `LIBRARY_SP_UPDATE=wawtu7` و`LIBRARY_MP_UPDATE=wawmptu7`، و`KitTitle` لـ wawtu7/wawmptu7 (`updateFolder="waw/tu7"`).
+   - Kotlin: `Dlc.offered=true` لـ WAW، `Dlc.takesUpdate` تشمل WAW، `UpdateNeeds.WORLD_AT_WAR` (رقم 7، versionIsNumber=false لأن ترويسة الحزمة تحمل إصدار القرص: 8 لقرصنا، 2/3/4/6 لطبعات أخرى).
+4. **الاختبار على الحاسوب:**
+   - بناء `assembleWawTu0Release` (v0.1.15، versionCode 115): **BUILD SUCCESSFUL**، APK 10.5 MB يحوي `libwaw.so`، `libwawmp.so`، `libwawtu7.so`، `libwawmptu7.so`.
+   - اختبارات Kotlin (`testWawTu0ReleaseUnitTest`): 965 اختبارًا، **2 فشل قديمان غير مرتبطين** (DeviceLostTest — تخطيط القائمة المخصص، وPadButtonSwapTest — GameActivity)؛ اختباراتنا الجديدة كلها ناجحة: UpdateNeedsTest 11/11 (1 متخطى)، SetupStepsTest 6/6، KitDiscsTest 9/9.
+
+### المتبقي (T7.7 — يحتاج الهاتف)
+- توصيل الهاتف بـ adb ثم: تثبيت APK، دفع حزمة TU7 (`dlc_in/tu7/Title Update 7 - Media ID 17723718/TU_10LC20S_0000010000000.00000000001O8`) إلى `files/dlc/` (بجانب MP1 الموجود)، فتح شاشة DLC → زر البناء (GameBuild يبني libwawtu7game.so/libwawmptu7game.so على الهاتف، ~9 دقائق لكل ملف)، ثم تشغيل خريطة `nazi_zombie_asylum` ومراقبة game.log (غياب unknown function).
+- ملاحظة: يجب أن يطابق hash الشجرة على الهاتف `a0dedf99…`/`9134a0ca…`؛ إن اختلف فسيُرفض البناء برسالة ABI (غير مُختبَر بعد على الهاتف).
+
+
+## T7.7 — اختبار Title Update 7 على الهاتف: **نجح** (2026-12-31 23:55)
+
+**الجهاز:** Infinix X6885 (MT6789 / Mali-G57 MC2 / Android 16)، APK v0.1.15 (code 115) المبني أعلاه.
+
+### ما جرى
+1. **تثبيت APK** v0.1.15 ودفع حزمة TU7 (`TU_10LC20S_0000010000000.00000000001O8`) إلى `files/dlc/` بجانب Map Pack 1.
+2. **شاشة DLC:** الحزمة ظهرت باسم «Call of Duty: World at War Title Update #7 · تحديث اللعبة»، وزر «أنشئه الآن» بنى كود اللعبة المحدَّث على الهاتف: `done, started by the player, 558.5 s` — recompile wawtu7 35.4s، wawmptu7 33.5s، compile 174 ملفًا (245.6s + 243.0s)، link 0.8s. **مطابقة ABI ناجحة** بعد إعادة إنتاج الشجرة بنفس مسار الهاتف (انظر الأخطاء أدناه).
+3. **Zombies — `nazi_zombie_asylum` (Map Pack 1) مع تنفيذي الحملة المحدَّث `wawtu7`:**
+   - `content: mounted update: on the title update's package` ثم `file not found: mappack1:\mappack1.id` ثم `Mounted drive mappack1: as mappack 2` (تنفيذي TU7 يعرف العلامة الصحيحة `dlcmappack1.id`).
+   - `level: nazi_zombie_asylum` → `Loading fastfile nazi_zombie_asylum_load / _patch / nazi_zombie_asylum` → `Server: nazi_zombie_asylum` → `CLIENT SPAWN 0` → `G_WriteGame 'autosave\nazi_zombie_asylum-zombie_start'`.
+   - **لا يوجد `unknown function` ولا `Server script compile error`.** صورة الشاشة: الخريطة تُرسم (غرفة المصح/السرير، الحواجز، HUD 500 نقطة، مسدس) مع أزرار اللمس؛ إطارات ~17–22 FPS. استمرت بلا انهيار (تحقّق بعد > 90 ثانية، العملية حيّة).
+   - ملاحظات غير مانعة في السجل: طلبات `mappack1:\highmip\...` و`mappack1:\stream\music\...\mx_wave_1.xma` غير موجودة (الحزمة لا تحوي highmip/stream؛ الخريطة تعمل بجودة نسيج أدنى)، و`Com_Error(7)` برسالة فارغة بعد `sv_saveOnStartMap is read only` (اللعبة تابعت وعملت)، و`Could not find script 'clientscripts/_zombie_mode'`.
+4. **Multiplayer — `mp_subway` (Map Pack 1) مع `wawmptu7`:** من زر «متعدد اللاعبين» في المشغّل: `--- WaW multiplayer (title update 7) ---`، `mounted update:`، `Mounted drive mappack1: as mappack 2`، `level: mp_subway`، `Server: mp_subway`، `Loading fastfile mp_subway_load/_patch/mp_subway`، ثم شاشة اختيار الفريق «Station» وخريطة المخطط — **0 أخطاء** في السجل.
+
+### أخطاء اكتُشفت وأُصلحت أثناء الاختبار
+| # | الخطأ | السبب | الإصلاح |
+|---|---|---|---|
+| 1 | شاشة DLC تعرض «6 حزم مفقودة» لـ WAW | `Dlc.COMPATIBILITY_PACKS` تُرجع 6 لغير BO3/BO2 | `if (Title.isBo3) 2 else if (Title.isBo2 \|\| Title.isWaw) 0 else 6` |
+| 2 | بناء كود TU7 على الهاتف يفشل: `generated-code` مختلف | (أ) أدوات الهاتف تُضيف جداول `intext_switch_tables` قبل الترجمة، (ب) أداة XenonRecomp على الحاسوب كانت مبنية بدون `XENON_RECOMP_USE_ALIAS` (لا تُصدر سطر `alias`)، (ج) ملف قديم `ppc_recomp.87.cpp` بقي من محاولة سابقة فدخل البصمة | أُعيد بناء XenonRecomp بـ `-DXENON_RECOMP_USE_ALIAS` (MinGW + ترقيع مؤقت لـ xbox.h/xdbf.h ثم أُعيدا)، وأُعيد توليد الشجرة من صفر بنفس ترتيب الهاتف (XenonAnalyse → intext → XenonRecomp → genshared) فطابقت ملفات الهاتف 100% (90/90 بصمة) والبصمة النهائية: wawtu7 `d95b7c0c…`، wawmptu7 `d2e01247…` |
+| 3 | `Com_Error(1): PATCH_360ONLY_MISSINGMAP` عند devmap لخريطة DLC | جواب الـ Runtime القديم (`mappack1.id` → `dlcmappack1.id`) كان لتنفيذي القرص فقط؛ تنفيذي TU7 عرفه فسلك مسار «mappack 1» القديم ولم يسجّل الحزمة كـ `dlcmappack1` | حُصر الجواب في `content.cpp` على `#if defined(WAW_TITLE) && !defined(WAW_TITLE_TU7)` — تنفيذي TU7 الآن يفحص `mappack1.id` (غير موجود) ثم `dlcmappack1.id` فيركّب الحزمة كـ mappack 2 ويسجّل `dlcmappack1` |
+
+### القيود/الملاحظات المفتوحة
+- خرائط Map Pack 2 و3 لم تُختبر بعد (أرشيفاهما في `Download` على الهاتف ولم يُستخرجا).
+- `highmip`/`stream` الخاصة بحزم DLC غير موجودة في الحزمة → جودة نسيج أدنى وصوت موسيقى مفقود (تحسين محتمل: إرجاعها إلى قرص اللعبة عند غيابها من الحزمة).
+- `Com_Error(7)` فارغة بعد بدء الخريطة — غير ضارة (اللعبة تكمل)، لم يُحدَّد مصدرها بعد.
+
+
+## v0.1.16 (code 116) — اكتمال T7.7 لبقية الحزم + إعادة تصميم شاشة DLC (2027-01-01 01:00)
+
+### اختبار بقية حزم الخرائط (T7.7 مكتمل)
+- سُحبت `Map Pack 2` و`Map Pack 3` من `Download` على الهاتف واستُخرجت حزمتاهما (`2CF93973…` بحجم 479.76 MB، `EB02D36E…` بحجم 585.83 MB، كلتاهما title `4156081C` type `00000002`)، ودُفعتا إلى `files/dlc/` (صار المجلد يحوي 3 حزم + حزمة TU7).
+- **Shi No Numa (`nazi_zombie_sumpf`، Map Pack 2) مع `wawtu7`:** الحزم الثلاث رُكّبت (`mappack1→mappack 2`, `mappack2→mappack 3`, `mappack3→mappack 4`)، `level: nazi_zombie_sumpf`، `Server: nazi_zombie_sumpf`، `CLIENT SPAWN 0`، حفظ تلقائي، **بلا `unknown function`**، والخريطة تُرسم (~22 FPS).
+- **Der Riese (`nazi_zombie_factory`، Map Pack 3) مع `wawtu7`:** `level: nazi_zombie_factory`، `CLIENT SPAWN 0`، حفظ تلقائي، بلا أخطاء سكربت، والخريطة تُرسم (منصّة الانتقال و«Near Breslau, Germany»، ~23 FPS).
+- **`mp_drum` (Map Pack 3) مع `wawmptu7`:** `level: mp_drum`، `Server: mp_drum`، تحميل fastfiles بلا أخطاء.
+- **الخلاصة:** خرائط Map Packs 1–3 (زومبي + لاعبين) تعمل مع تنفيذيي TU7؛ T7.7 مكتمل.
+
+### إعادة تصميم شاشة «إضافة محتوى DLC» (v0.1.16)
+- **`activity_dlc.xml`:** رأس بالعنوان + شريحة مسار مجلد الجهاز (`Content\0000000000000000\4156081C`)؛ عمودان: (الحالة والأزرار: بطاقة حالة بحد قرمزي، زر «اختر مجلدًا» قرمزي أساسي + «اختر الملفات» محايد، زر «أنشئه الآن» قرمزي، شريط تقدّم قرمزي) | (قائمة الحزم: عنوان «المحتوى المثبّت · العدد» + بطاقات + حالة فارغة بأيقونة)؛ تلميح أسفل بعرض كامل. `fitsSystemWindows` يمنع تداخل العنوان مع شريط الحالة.
+- **`item_dlc.xml` + `PackageAdapter`:** بطاقة لكل حزمة: وسام (`TU` بحد قرمزي / `MAP` محايد)، الاسم بخط عريض، سطر «النوع · الحجم» (`Formatter.formatShortFileSize`)، وملف العلامة بخط أحادي (`dlcmappack1.id` …) مقروء مرة واحدة ومخزَّن مؤقتًا.
+- **نصوص:** 9 نصوص جديدة بـ 14 لغة (عنوان القائمة، نوعا الحزمة، الحالة الفارغة، و5 جمل حالة خاصة بـ WAW لا تذكر «Exo Zombies» ولا «اللاعبين فقط»)، ووسامان `translatable="false"`.
+- **الاختبار:** بُني APK v0.1.16 (116) وثُبّت على الهاتف؛ الشاشة تظهر بالعمودين والبطاقات الأربع (TU7 + MP1/2/3) والأوسمة والعلامات. اختبارات Kotlin: `LocaleResourcesTest` ناجح بعد إزالة الوسمين من الترجمات؛ 965 اختبارًا (الفشلان القديمان فقط: DeviceLostTest/PadButtonSwapTest).
+- **نُشر:** v0.1.16 في `abde00037-lang/waw-port-project` (مزامنة `source/` + التوثيق + اللقطات + Release بأصل `waw-recomp-v0.1.16.apk` وسطر `APK versionCode: 116`).

@@ -28,11 +28,12 @@ import java.util.Locale
  * #217 #336 #375 #471 #490 #510). So the setup names that update by its size,
  * exactly, and knows the sizes of the older ones it has seen.
  *
- * Only two games play an update's executables (Dlc.takesUpdate): Advanced
- * Warfare (title update 17) and Black Ops III (the newest of its updates).
- * Modern Warfare 2 and 3, Call of Duty 4, World at War, Black Ops and Ghosts
- * play the disc as it is and need none; Modern Warfare 2's title update 6
- * apps download theirs. A package of the other six is "needed by no game here".
+ * Only a few games play an update's executables (Dlc.takesUpdate): Advanced
+ * Warfare (title update 17), Black Ops III (the newest of its updates), Black
+ * Ops II (title update 18) and World at War (title update 7). Modern Warfare
+ * 2 and 3, Call of Duty 4, Black Ops and Ghosts play the disc as it is and
+ * need none; Modern Warfare 2's title update 6 apps download theirs. A
+ * package of the other five is "needed by no game here".
  */
 object UpdateNeeds {
     /**
@@ -85,12 +86,21 @@ object UpdateNeeds {
     // tu00000002_00000000 and says version 2 and base version 2 in its header: the disc's version, which says
     // nothing of the update, so the patch decides (its executables' SHA-256, runtime/install/install.cpp).
     private val BLACK_OPS_II = Need(18, "tu00000002_00000000", versionIsNumber = false)
+    // World at War plays the disc's executables or, with this package, title update 7's (docs/WAW-BRINGUP.md). The
+    // update's package says the disc's version in its header (8 for the pressing this port was brought up on; the
+    // update's other pressings say 2, 3, 4 and 6), which is not the update's number, so the patch decides (its
+    // executables' SHA-256, runtime/install/install.cpp). The console names the package by that version:
+    // tu00000008_00000000 for this disc, tu0000000{2,3,4,6}_00000000 for the others.
+    private val WORLD_AT_WAR = Need(
+        7, "tu00000008_00000000 / tu00000002_00000000 / tu00000003_00000000 / tu00000004_00000000 / tu00000006_00000000",
+        versionIsNumber = false)
 
     /** The update the game with this title number needs; null for a game that plays its disc as it is. */
     fun need(titleId: Long): Need? = when (titleId) {
         0x4156091DL -> BLACK_OPS_III
         0x41560914L -> ADVANCED_WARFARE
         0x415608C3L -> BLACK_OPS_II
+        0x4156081CL -> WORLD_AT_WAR
         else -> null
     }
 

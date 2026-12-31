@@ -997,4 +997,13 @@
     <string name="quick_full">Tryb pełnoekranowy</string>
     <string name="tab_home">Graj</string>
     <string name="tab_stats">Statystyki</string>
+    <string name="dlc_installed_heading">Zainstalowana zawartość</string>
+    <string name="dlc_kind_update">Aktualizacja tytułu</string>
+    <string name="dlc_kind_pack">Pakiet map</string>
+    <string name="dlc_empty_list">Jeszcze nic tu nie ma. Wybierz folder lub pliki z dysku konsoli, aby dodać własne pakiety map.</string>
+    <string name="dlc_ready_waw">%1$d pakiety map i aktualizacja tytułu są tutaj. Kampania i tryb wieloosobowy uruchamiają się teraz jako zaktualizowana gra, z nowymi mapami na listach samej gry. Usuń tutaj aktualizację tytułu, aby znowu grać w wersję z płyty.</string>
+    <string name="dlc_code_missing_waw">%1$d pakiety map i aktualizacja tytułu są tutaj, ale nie ma jeszcze kodu zaktualizowanej gry, który jest budowany z Twojej płyty i aktualizacji: na tym urządzeniu przyciskiem „Zbuduj teraz” poniżej (kilka minut, w tle) lub na PC za pomocą %2$s -Dlc i folderu. Do tego czasu gra działa w wersji z płyty, bez pakietów map.</string>
+    <string name="dlc_building_waw">%1$d pakiety map i aktualizacja tytułu są tutaj, a kod zaktualizowanej gry jest budowany na tym urządzeniu: %2$s. Możesz opuścić ten ekran i grać w wersję z płyty; po zakończeniu pakiety map będą w grze.</string>
+    <string name="dlc_build_failed_waw">%1$d pakiety map i aktualizacja tytułu są tutaj, ale nie udało się zbudować kodu zaktualizowanej gry: %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d pakiety map są tutaj, ale brakuje aktualizacji tytułu gry, której potrzebują: to plik w Content\\0000000000000000\\4156081C\\000B0000 na dysku konsoli. Dopóki jej nie dodasz, gra działa w wersji z płyty, bez pakietów map.</string>
 </resources>

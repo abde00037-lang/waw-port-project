@@ -25,7 +25,7 @@
 #ifdef MW2_HAVE_XEX_PATCHER
 #include <xex_patcher.h>
 #endif
-#if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18)
+#if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18) || defined(WAW_TITLE_TU7)
 #include "../kernel/kernel.h"
 #endif
 #ifdef MW2_ANDROID
@@ -155,13 +155,29 @@ namespace
     constexpr const char* kUpdateImageSha256 = "edc4b04b2eb536718af3bf6e25704527e8971be8ac5252bd4881bc146c90d609";
 #elif defined(BO2_TITLE_TU18)
     constexpr const char* kUpdateImageSha256 = "a87f13b196f5170e48b925a9fa0ed707de488a143a625e04860e4d70ebf70813";
+#elif defined(WAW_TITLE_TU7) && defined(WAW_TITLE_MP)
+    // World at War's two executables as title update 7 makes them (the update's default_mp.xexp on the disc's).
+    constexpr const char* kUpdateImageSha256 = "9463e1e3b4f36e67044e3ec51c98ce2d64f67405f3167385384d194a9940d9e8";
+#elif defined(WAW_TITLE_TU7)
+    constexpr const char* kUpdateImageSha256 = "ce74b2f5970ed1ed1c0a0021e880436d38c8ebbb6f1a7a3d1d8ab3c360fe6371";
 #endif
 
-#if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18)
+#if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18) || defined(WAW_TITLE_TU7)
 #define MW2_UPDATE_MADE_EXECUTABLE 1
     // The patch the update's package is asked for, and what the player is
     // told of it, by title.
-#if defined(BO2_TITLE_TU18)
+#if defined(WAW_TITLE_TU7)
+#if defined(WAW_TITLE_MP)
+    constexpr const char* kUpdatePatch = "default_mp.xexp";
+#else
+    constexpr const char* kUpdatePatch = "default.xexp";
+#endif
+    constexpr const char* kUpdateName = "title update 7";
+    constexpr const char* kUpdateMissing = "World at War's map packs need its title update 7, and no update package is in the dlc folder.";
+    constexpr const char* kUpdateUnfit =
+        "No title update in the dlc folder fits this disc: World at War needs title update 7 as it was made"
+        " for your disc (copy Content\\0000000000000000\\4156081C\\000B0000 from the console the disc was played on).";
+#elif defined(BO2_TITLE_TU18)
 #if defined(BO2_TITLE_MP)
     constexpr const char* kUpdatePatch = "default_mp.xexp";
 #else
@@ -913,7 +929,7 @@ namespace install
 #endif
     }
 
-#if (defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO2_TITLE)) && defined(MW2_HAVE_XEX_PATCHER)
+#if (defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO2_TITLE) || defined(WAW_TITLE)) && defined(MW2_HAVE_XEX_PATCHER)
     // The patcher's own word for what it returned, for the log.
     const char* PatcherResultName(XexPatcher::Result result)
     {
@@ -943,7 +959,13 @@ namespace install
     {
         const std::string name = Utf8(to.filename());
         const std::string patchName = name + "p";
-#if defined(BO2_TITLE)
+#if defined(WAW_TITLE)
+        // The images title update 7's two patches make of the disc's executables (kUpdateImageSha256's, above).
+        const char* expected = name == "default_mp.xex"
+            ? "9463e1e3b4f36e67044e3ec51c98ce2d64f67405f3167385384d194a9940d9e8"
+            : "ce74b2f5970ed1ed1c0a0021e880436d38c8ebbb6f1a7a3d1d8ab3c360fe6371";
+        const char* update = "title update 7";
+#elif defined(BO2_TITLE)
         // The images title update 18's two patches make of the disc's executables
         // (kUpdateImageSha256's, above, for each of the update's own builds).
         const char* expected = name == "default_mp.xex"

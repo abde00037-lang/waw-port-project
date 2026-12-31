@@ -113,7 +113,7 @@ T5.1 → T5.2
 | T7.1 | الحصول على حزمة TU + خرائط DLC من جهاز المستخدم وفحص بنيتها | المستخدم | ملفات `000B0000` و`000002` مقروءة |
 | T7.2 | تجربة سريعة: ملفات `.ff` من حزمة DLC في مجلد اللعبة + `map nazi_zombie_asylum` | T7.1 | تعمل أو تفشل بوضوح (نتيجة موثقة) |
 | T7.3 | توليد التنفيذي المعدّل (xexp → xex) وتشغيل XenonAnalyse عليه | T7.1 | تنفيذي صالح + جداول قفز |
-| T7.4 | إعداد `WAW.tuX.toml`/`WAWMP.tuX.toml` + port_hooks + fixbounds | T7.3 | 0 أخطاء switch/تعليمات مجهولة |
-| T7.5 | كتلة `WAW_TITLE_TU*` في `runtime/title.h` | T7.4 | الروابط كلها تُحلّ وتعمل |
-| T7.6 | تفعيل `Dlc.offered` + `UpdateNeeds` + `KitTitle` + `LIBRARY_*_UPDATE` | T7.5 | واجهة Add DLC تظهر وتقبل الحزم |
-| T7.7 | اختبار الخرائط والزومبي الجديدة على الجهاز | T7.6 | Nacht/Asylum/Shi No Numa/Der Riese تعمل |
+| T7.4 | إعداد `WAW.tu7.toml`/`WAWMP.tu7.toml` + map_waw_tu7 + fixbounds | T7.3 | ✅ 0 أخطاء switch/تعليمات مجهولة (38/37 دالة ورقة) |
+| T7.5 | كتلة `WAW_TITLE_TU7` في `runtime/title.h` | T7.4 | ✅ كل الروابط مُربَطة ومُصرَّفة (تحتاج تحققًا على الجهاز) |
+| T7.6 | تفعيل `Dlc.offered` + `UpdateNeeds` + `KitTitle` + `LIBRARY_*_UPDATE` + install.cpp + `update:` | T7.5 | ✅ بُني APK v0.1.15 واختبارات Kotlin ناجحة |
+| T7.7 | اختبار الخرائط والزومبي الجديدة على الجهاز | T7.6 | ✅ `nazi_zombie_asylum` (wawtu7) و`mp_subway` (wawmptu7) تعملان بلا أخطاء سكربت |

@@ -994,4 +994,13 @@
     <string name="quick_full">フルスクリーンモード</string>
     <string name="tab_home">プレイ</string>
     <string name="tab_stats">統計</string>
+    <string name="dlc_installed_heading">インストール済みコンテンツ</string>
+    <string name="dlc_kind_update">タイトル更新</string>
+    <string name="dlc_kind_pack">マップパック</string>
+    <string name="dlc_empty_list">まだ何もありません。ご自身のマップパックを追加するには、コンソールのディスクからフォルダーまたはファイルを選択してください。</string>
+    <string name="dlc_ready_waw">%1$d 個のマップパックとタイトル更新があります。キャンペーンとマルチプレイヤーは更新版のゲームとして起動し、新しいマップはゲーム自体のリストに表示されます。ディスク版で遊ぶには、ここでタイトル更新を削除してください。</string>
+    <string name="dlc_code_missing_waw">%1$d 個のマップパックとタイトル更新がありますが、更新版ゲームのコードはまだありません。お使いのディスクと更新からビルドされます: この端末では下の「今すぐビルド」（数分、バックグラウンド）、または PC で %2$s -Dlc とフォルダーを使ってください。それまではマップパックなしのディスク版で遊びます。</string>
+    <string name="dlc_building_waw">%1$d 個のマップパックとタイトル更新があり、更新版ゲームのコードをこの端末でビルドしています: %2$s。この画面を離れてディスク版で遊んでもかまいません。完了するとマップパックがゲームに加わります。</string>
+    <string name="dlc_build_failed_waw">%1$d 個のマップパックとタイトル更新がありますが、更新版ゲームのコードをビルドできませんでした: %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d 個のマップパックがありますが、それらに必要なゲームのタイトル更新がありません: コンソールのディスクの Content\\0000000000000000\\4156081C\\000B0000 にあるファイルです。追加するまではマップパックなしのディスク版で遊びます。</string>
 </resources>

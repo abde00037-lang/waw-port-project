@@ -995,4 +995,13 @@
     <string name="quick_full">Vollbildmodus</string>
     <string name="tab_home">Spielen</string>
     <string name="tab_stats">Statistik</string>
+    <string name="dlc_installed_heading">Installierter Inhalt</string>
+    <string name="dlc_kind_update">Titel-Update</string>
+    <string name="dlc_kind_pack">Kartenpaket</string>
+    <string name="dlc_empty_list">Noch nichts hier. Wähle einen Ordner oder Dateien von der Festplatte deiner Konsole, um deine eigenen Kartenpakete hinzuzufügen.</string>
+    <string name="dlc_ready_waw">%1$d Kartenpakete und das Titel-Update sind hier. Kampagne und Mehrspieler starten jetzt als aktualisiertes Spiel, mit den neuen Karten in den eigenen Listen des Spiels. Entferne das Titel-Update hier, um wieder die Disc-Version zu spielen.</string>
+    <string name="dlc_code_missing_waw">%1$d Kartenpakete und das Titel-Update sind hier, aber noch nicht der Spielcode des aktualisierten Spiels, der aus deiner Disc und deinem Update gebaut wird: auf diesem Gerät mit „Jetzt bauen“ unten (einige Minuten, im Hintergrund) oder auf einem PC mit %2$s -Dlc und dem Ordner. Bis dahin spielt das Spiel die Disc-Version, ohne die Kartenpakete.</string>
+    <string name="dlc_building_waw">%1$d Kartenpakete und das Titel-Update sind hier, und der Spielcode des aktualisierten Spiels wird auf diesem Gerät gebaut: %2$s. Du kannst diesen Bildschirm verlassen und in der Zwischenzeit die Disc-Version spielen; die Kartenpakete sind im Spiel, sobald es fertig ist.</string>
+    <string name="dlc_build_failed_waw">%1$d Kartenpakete und das Titel-Update sind hier, aber der Spielcode des aktualisierten Spiels konnte nicht gebaut werden: %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d Kartenpakete sind hier, aber nicht das Titel-Update des Spiels, das sie brauchen: es ist die Datei in Content\\0000000000000000\\4156081C\\000B0000 auf der Festplatte der Konsole. Bis es hinzugefügt ist, spielt das Spiel die Disc-Version, ohne die Kartenpakete.</string>
 </resources>

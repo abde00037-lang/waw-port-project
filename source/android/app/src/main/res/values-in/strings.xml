@@ -994,4 +994,13 @@
     <string name="quick_full">Mode layar penuh</string>
     <string name="tab_home">Main</string>
     <string name="tab_stats">Statistik</string>
+    <string name="dlc_installed_heading">Konten terpasang</string>
+    <string name="dlc_kind_update">Pembaruan judul</string>
+    <string name="dlc_kind_pack">Paket peta</string>
+    <string name="dlc_empty_list">Belum ada apa pun di sini. Pilih folder atau file dari disk konsol Anda untuk menambahkan paket peta Anda sendiri.</string>
+    <string name="dlc_ready_waw">%1$d paket peta dan pembaruan judul ada di sini. Kampanye dan multipemain kini dimulai sebagai game yang diperbarui, dengan peta baru di daftar game itu sendiri. Hapus pembaruan judul di sini untuk bermain versi disk lagi.</string>
+    <string name="dlc_code_missing_waw">%1$d paket peta dan pembaruan judul ada di sini, tetapi kode game yang diperbarui belum ada, yang dibangun dari disk dan pembaruan Anda: di perangkat ini dengan \"Bangun sekarang\" di bawah (beberapa menit, di latar belakang), atau di PC dengan %2$s -Dlc dan foldernya. Sampai saat itu game memainkan versi disk, tanpa paket peta.</string>
+    <string name="dlc_building_waw">%1$d paket peta dan pembaruan judul ada di sini, dan kode game yang diperbarui sedang dibangun di perangkat ini: %2$s. Anda dapat meninggalkan layar ini dan bermain versi disk sementara itu; paket peta ada di game setelah selesai.</string>
+    <string name="dlc_build_failed_waw">%1$d paket peta dan pembaruan judul ada di sini, tetapi kode game yang diperbarui tidak dapat dibangun: %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d paket peta ada di sini, tetapi pembaruan judul game tidak ada, yang mereka butuhkan: itu adalah file di Content\\0000000000000000\\4156081C\\000B0000 di disk konsol. Sampai ditambahkan game memainkan versi disk, tanpa paket peta.</string>
 </resources>

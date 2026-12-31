@@ -406,8 +406,8 @@ android {
         // Call of Duty: World at War, the same shape: the campaign's library
         // with Nazi Zombies (libwaw.so) and the multiplayer's (libwawmp.so),
         // without the recompiled code, which is in the player's own game
-        // package (com.waw.recomp.game). The disc's version only
-        // (docs/WAW-BRINGUP.md).
+        // package (com.waw.recomp.game). The disc's version, or title update
+        // 7's with the player's own update package (docs/WAW-BRINGUP.md).
         create("waw") {
             dimension = "title"
             applicationId = wawApplicationId
@@ -423,6 +423,12 @@ android {
             manifestPlaceholders["gamePackage"] = "$wawApplicationId.game"
             buildConfigField("String", "LIBRARY_SP", "\"waw\"")
             buildConfigField("String", "LIBRARY_MP", "\"wawmp\"")
+            // Both executables as title update 7 makes them, which the
+            // player's own update package is for: two more libraries
+            // (cmake/android.cmake), started in place of the disc's while the
+            // package is in the dlc folder (Title.kt, TitleUpdate).
+            buildConfigField("String", "LIBRARY_SP_UPDATE", "\"wawtu7\"")
+            buildConfigField("String", "LIBRARY_MP_UPDATE", "\"wawmptu7\"")
             externalNativeBuild {
                 cmake {
                     arguments += listOf(
@@ -894,6 +900,14 @@ val kitGames = mapOf(
                 "WAW.toml", "waw_switch_tables.toml", "ppc_waw", listOf("WAW_TITLE=1", "MW3_TITLE=1"), versions = listOf(8)),
             KitTitle("wawmp", "default_mp.xex", listOf("d0559721e86aabb9ca38720504719d36b4873827960a7efb0e87cc562d6abce9"),
                 "WAWMP.toml", "wawmp_switch_tables.toml", "ppc_waw_mp", listOf("WAW_TITLE=1", "WAW_TITLE_MP=1", "MW3_TITLE=1"), versions = listOf(8)),
+            // Title update 7's two: made on the device from the executables above and the update's patches, so none is
+            // taken from a disc under its own name, and each is checked by the image its patch makes (install.cpp).
+            KitTitle("wawtu7", "default.xex", emptyList(),
+                "WAW.tu7.toml", "waw_switch_tables.tu7.toml", "ppc_waw_tu7",
+                listOf("WAW_TITLE=1", "WAW_TITLE_TU7=1", "MW3_TITLE=1"), updateFolder = "waw/tu7"),
+            KitTitle("wawmptu7", "default_mp.xex", emptyList(),
+                "WAWMP.tu7.toml", "wawmp_switch_tables.tu7.toml", "ppc_waw_mp_tu7",
+                listOf("WAW_TITLE=1", "WAW_TITLE_MP=1", "WAW_TITLE_TU7=1", "MW3_TITLE=1"), updateFolder = "waw/tu7"),
         ),
         inTextTables = true,
     ),

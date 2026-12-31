@@ -231,7 +231,7 @@ namespace
         }
         if (header.contentType == kTitleUpdate)
         {
-#if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18)
+#if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18) || defined(WAW_TITLE_TU7)
             packages.updates.push_back(volume);
 #else
             LOGI("content: %s is a title update, whose files are for the executable it makes; this is the disc's",
@@ -538,13 +538,19 @@ namespace
             {
                 Listed one;
                 one.package = &package;
-#if defined(WAW_TITLE)
+#if defined(WAW_TITLE) && !defined(WAW_TITLE_TU7)
                 // World at War's disc executable asks a mounted pack's drive for
                 // "mappack<n>.id" (the marker Call of Duty 4's packs had), while
                 // the game's own map packs carry "dlcmappack<n>.id", the name
                 // its title update knows. The probe is answered with the
                 // package's own file so the title sees the pack; the packs'
                 // fastfiles are found on D: through the joined volumes (files.cpp).
+                // Not for the title update's executable: it knows the
+                // dlcmappack<n>.id names itself, mounts the pack on the drive
+                // the map pack's maps are on (mappack2 for Map Pack 1) and
+                // records which pack it is; answering "mappack1.id" made it
+                // take the disc's older path and refuse every pack's map with
+                // PATCH_360ONLY_MISSINGMAP.
                 for (const std::string& name : package.volume->RootFiles())
                 {
                     std::string lower = name;
@@ -616,7 +622,7 @@ namespace
 #endif
 }
 
-#if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18)
+#if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18) || defined(WAW_TITLE_TU7)
 // The executable is made from the disc's and the update's patch before the
 // kernel starts (install.cpp), so the packages are looked for then, beside
 // the game folder it names. No disc image is mounted yet: this title is not
@@ -648,7 +654,7 @@ bool kernel::NextTitleUpdate(const fs::path& gameRoot)
 
 #endif
 
-#if defined(BO3_TITLE) || defined(BO2_TITLE_TU18)
+#if defined(BO3_TITLE) || defined(BO2_TITLE_TU18) || defined(WAW_TITLE_TU7)
 // The title update's package as the drive `update:`, where the console has it
 // for a title whose update brings files besides the executable's patch. Black
 // Ops III's brings the menus' fastfiles and newer ones of the disc's own, and

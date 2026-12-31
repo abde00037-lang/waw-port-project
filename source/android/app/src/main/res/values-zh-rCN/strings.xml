@@ -994,4 +994,13 @@
     <string name="quick_full">全屏模式</string>
     <string name="tab_home">游戏</string>
     <string name="tab_stats">统计</string>
+    <string name="dlc_installed_heading">已安装内容</string>
+    <string name="dlc_kind_update">游戏更新</string>
+    <string name="dlc_kind_pack">地图包</string>
+    <string name="dlc_empty_list">这里还没有内容。请从主机磁盘选择文件夹或文件来添加你自己的地图包。</string>
+    <string name="dlc_ready_waw">这里有 %1$d 个地图包和游戏更新。战役和多人游戏现在会以更新后的游戏启动，新地图位于游戏自身的列表中。在此处移除游戏更新即可再次游玩光盘版本。</string>
+    <string name="dlc_code_missing_waw">这里有 %1$d 个地图包和游戏更新，但还没有更新后游戏的代码，它由你的光盘和更新构建：在本设备上点击下方的“立即构建”（几分钟，后台进行），或在电脑上使用 %2$s -Dlc 和该文件夹。在此之前游戏运行光盘版本，不含地图包。</string>
+    <string name="dlc_building_waw">这里有 %1$d 个地图包和游戏更新，正在本设备上构建更新后游戏的代码：%2$s。你可以离开此界面并在此期间游玩光盘版本；完成后地图包就会出现在游戏中。</string>
+    <string name="dlc_build_failed_waw">这里有 %1$d 个地图包和游戏更新，但无法构建更新后游戏的代码：%2$s</string>
+    <string name="dlc_update_missing_waw">这里有 %1$d 个地图包，但没有它们所需的游戏更新：它是主机磁盘上 Content\\0000000000000000\\4156081C\\000B0000 中的文件。在添加之前游戏运行光盘版本，不含地图包。</string>
 </resources>

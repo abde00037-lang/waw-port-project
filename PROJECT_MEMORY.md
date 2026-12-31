@@ -150,3 +150,41 @@
 - **المشكلة (من لقطة شاشة المستخدم):** عنصرا «الألعاب» و«الإعدادات» مظلّلان بالأحمر معًا. السبب: `tab_home` كان عليه `bg_entry_selected` ثابتًا في XML، و`select()` يظلّل العنصر المختار الجديد دون إزالة التظليل الثابت.
 - **الإصلاح:** إزالة الخلفية الثابتة من XML؛ `select(findViewById(R.id.tab_home))` عند الإنشاء؛ وفي `onResume` إذا كان العنصر المختار ليس الرئيسي يُعاد تحديده ويُعاد نص لوحة «حول اللعبة».
 - **التحقق:** بناء v0.1.14 (code 114)، تثبيت، لقطة أولية: تظليل واحد فقط؛ فتح الإعدادات ثم الرجوع: تظليل واحد على «الألعاب» ولوحة «حول اللعبة».
+
+### D-011 — Title Update 7 وصل: توليد التنفيذيين المعدّلين (2026-12-31 20:50)
+- **المصدر:** `Download/CallofDutyWorldatWar4156081C_TU7.zip` (18.4 MB) — 5 حزم STFS لنفس الـ TU7 بخمس نسخ قرص (base 0x2,0x3,0x4,0x6,0x8). قرصنا (media `36b8bc5b…17723718`, version/base 8) يطابق **`Title Update 7 - Media ID 17723718`** (`TU_10LC20S_0000010000000.00000000001O8`, 3,698,688 بايت، version 0x8 base 0x8): بداخلها `default.xexp` (825 KB) و`default_mp.xexp` (1.18 MB) و`default.ff` و`patch*.ff` (4 ملفات).
+- **الأدوات المبنية (MinGW g++ 16.2 + CMake 3.22.1):**
+  - `XenonRecomp/build-mingw/XenonRecomp.exe` و`XenonAnalyse.exe` — بُنيا بعد ترقيع مؤقت لـ `Xbox.h`/`xdbf.h` (GCC يرفض `be<T>` داخل anonymous aggregate) ثم أُعيدا.
+  - `xexpatch.exe` و`xexpatch2.exe` (نسخة مُصلحة): مبنيان يدويًا من `tools/xexpatch.cpp` + `XenonUtils/{xex_patcher,xex,image,memory_mapped_file}.cpp` + `libmspack/lzxd` + `tiny-AES`.
+- **خطأ في patcher XenonRecomp:** `default_mp.xexp` أعطى `XexFileInvalid (4)` لأن صورة MP **تنكمش** (0x40B0000 → 0x4030000) والـ patcher يحجز حجم الهدف ثم يفكّ ضغط القاعدة كاملة فيفيض. الإصلاح في `xexpatch2`: حجز `max(target, base)` ثم `resize` للحجم النهائي بعد التطبيق.
+- **الناتج:** `dlc_in/disc/default_tu7.xex` (50,618,368 بايت، image 0x3040000، entry 0x823A0198، version 0x00000708) و`default_mp_tu7.xex` (67,338,240 بايت، image 0x4030000، version 0x00000708).
+- **XenonAnalyse على TU7:** 273 جدول قفز (`dlc_in/waw_tu7_switch_tables.toml`) مقابل 265 في TU0.
+- **المتبقي (T7.4–T7.7):** إعداد `WAW.tu7.toml`/`WAWMP.tu7.toml` (عناوين الدوال/المساعدات/setjmp/leaf/fixbounds لـ TU)، كتلة `WAW_TITLE_TU7` في `runtime/title.h`، `LIBRARY_*_UPDATE` + `KitTitle` + `UpdateNeeds` + `Dlc.offered=true`، ثم اختبار Add DLC والخرائط.
+
+
+### D-012 — دعم Title Update 7 لـ WAW: T7.4–T7.6 (2026-12-31 22:10)
+- **T7.4:** `tools/map_waw_tu7.py` (جديد) يربط عناوين كتل WAW في title.h وملفات WAW*.toml من القرص (TU0) إلى TU7 بمطابقة بصمة الكلمات المموّهة للدالة كاملة؛ 11/16 عنوانًا لم تُطابق تلقائيًا فحُدّدت بفحص التعليمات (probe) وتأكيد المستدعين (T_Com_Error بعدد المستدعين 476 مقابل 472؛ دوال UI عبر مستدعي RunOperator/StatWrite/StatsInit المُربَطين؛ T_DATA_ScrVmFrame = 0x85BB3F98+0xC → 0x85AF2F98+0xC). الإعدادان الجديدان يُعيدان الترجمة بـ 0 أخطاء (بعد fixbounds: 38/37 دالة ورقة).
+- **T7.5:** كتلتا `WAW_TITLE_TU7` في title.h (قبل كتلتَي القرص) بكل T_/T_DATA_؛ T_ENTRY_POINT ‏0x82398D80 (MP) / 0x823A0198 (SP).
+- **T7.6:** install.cpp (بصمتا صورة TU7: SP `ce74b2f5…`، MP `9463e1e3…`؛ MakeUpdatedExecutable للاثنين)، content/kernel (قبول حزمة TU7 وتركيب `update:` — التنفيذي يطلب `update://patch*.ff`)، CMake (wawtu7/wawmptu7)، gradle (LIBRARY_*_UPDATE + KitTitle بـ updateFolder="waw/tu7")، Kotlin (Dlc.offered/takesUpdate، UpdateNeeds: رقم 7 وversionIsNumber=false لأن ترويسة الحزمة = إصدار القرص 8).
+- **مشكلة حُلّت:** patcher الأصلي في XenonRecomp يفشل حين تنكمش الصورة (MP في TU7: 0x40B0000→0x4030000). الحل: نسخة مُصلَحة داخل المستودع `runtime/install/xex_patcher_impl.inc` (تُدرَج من xex_patcher_moves.cpp بدل نسخة XenonRecomp) — **دون** لمس رقعة XenonRecomp كي لا يتغير hash الأداة/الـ ABI.
+- **اختبار:** بناء v0.1.15 (115) ناجح؛ APK يحوي المكتبات الأربع؛ اختبارات Kotlin: اختباراتنا 26/26 ناجحة (فشلان قديمان: DeviceLostTest/PadButtonSwapTest من تخطيط القائمة المخصص).
+- **مفتوح (T7.7):** الهاتف غير متصل بـ adb عند الانتهاء؛ يلزم تثبيت APK ودفع حزمة TU7 إلى files/dlc ثم بناء كود اللعبة على الهاتف واختبار `nazi_zombie_asylum`.
+
+
+### D-013 — اختبار TU7 الفعلي على الهاتف: نجاح T7.7 (2026-12-31 23:55)
+- **ما نجح:** بناء كود اللعبة المحدَّث على الهاتف (wawtu7/wawmptu7، 174 ملفًا، 558.5s) وتشغيل `nazi_zombie_asylum` مع تنفيذي الحملة المحدَّث (بدون `unknown function`) و`mp_subway` مع تنفيذي اللاعبين المحدَّث (بدون أخطاء).
+- **ثلاثة إصلاحات لازمة للبناء على الهاتف:**
+  1. `Dlc.COMPATIBILITY_PACKS` = 0 لـ WAW.
+  2. بصمة ABI يجب أن تُسجَّل من شجرة مُنتَجة بنفس مسار الهاتف: XenonAnalyse → `intext_switch_tables.py` → XenonRecomp **مبني بـ `XENON_RECOMP_USE_ALIAS`** (أداة MinGW السابقة كانت بدونها فلا تُصدر سطر alias، فتختلف كل ملفات `.cpp`) → genshared/gen_kernel_stubs، **مع تنظيف مجلد الشجرة قبل الترجمة** (ملف `ppc_recomp.87.cpp` قديم أفسد البصمة).
+  3. جواب العلامة `mappack<n>.id` → `dlcmappack<n>.id` خاص بتنفيذي القرص فقط (`WAW_TITLE && !WAW_TITLE_TU7`)؛ تنفيذي TU7 يعرف `dlcmappack<n>.id` ويركّب الحزمة كـ `mappack2` لـ Map Pack 1. تركه يعمل مع الجواب القديم يعطي `Com_Error(1): PATCH_360ONLY_MISSINGMAP`.
+- **تشخيص:** أُضيف مؤقتًا تسجيل بصمات الشجرة في GameBuild (أُعيد) و`tools/ppc_dis.py` (مفكك PPC صغير) لقراءة فحص `PATCH_360ONLY_MISSINGMAP` وخريطة الأعلام (0x10=MP1, 0x20=MP2, 0x40=MP3، 0x2=الأساس).
+- **ملفات .env المؤقتة:** لاختبار الأوامر: `files/.env` للحملة و`files/mp/.env` للاعبين (`Title.home`)، حُذفت بعد الاختبار.
+- **ملاحظة أدوات:** أداة `XenonRecomp.exe` على الحاسوب تحتاج `-DCMAKE_CXX_FLAGS=-DXENON_RECOMP_USE_ALIAS` وترقيعًا مؤقتًا لـ `XenonUtils/xbox.h` (سطرا be<uint32_t>) و`xdbf.h` (XDBFTitleID) مع GCC، ثم `git checkout` لهما.
+
+
+### D-014 — Map Packs 2/3 + إعادة تصميم شاشة DLC (v0.1.16) — 2027-01-01
+- **Map Pack 2/3:** حزمتا STFS صالحتان (479.76/585.83 MB، title 4156081C). العلامات: `dlcmappack2.id`/`dlcmappack3.id`. خرائط الزومبي: `nazi_zombie_sumpf` (Shi No Numa) و`nazi_zombie_factory` (Der Riese)؛ خرائط اللاعبين: `mp_docks/mp_kwai/mp_stalingrad` و`mp_bgate/mp_drum/mp_vodka`. الثلاث حزم تعمل مع `wawtu7`/`wawmptu7` بلا أخطاء سكربت (تُركَّب drives: mappack1→pack2، mappack2→pack3، mappack3→pack4).
+- **حزم DLC تحوي `highmip/` و`Stream/Music/...` خاصة بها**؛ طلبات `mappack1:\highmip\...` التي فشلت في سجل الأسيلم كانت لملفات ليست في الحزمة (غير مانعة).
+- **شاشة DLC (DlcActivity + activity_dlc.xml + item_dlc.xml):** تخطيط بعمودين للشاشة الأفقية، بطاقات بأوسمة TU/MAP، علامة الحزمة، حجم بـ `Formatter.formatShortFileSize`، جمل حالة WAW خاصة (`dlc_*_waw`)، `fitsSystemWindows` للعنوان، ونصوص جديدة بـ 14 لغة.
+- **درس اختبار:** `LocaleResourcesTest` يرفض وجود أي نص `translatable="false"` في ملفات الترجمات — الوسوم `TU`/`MAP` في `values/` فقط. تحقق سريع: `ET.parse` لكل ملفات strings ثم تشغيل `--tests LocaleResourcesTest` وحده (دقيقة) بدل الاختبار الكامل (5 دقائق).
+- **نشر:** مزامنة `source/` عبر `git archive HEAD | tar -x` في استنساخ `waw-port-project`، ثم commit/push بالتوكن وRelease عبر API (أصل APK + `APK versionCode: 116`).

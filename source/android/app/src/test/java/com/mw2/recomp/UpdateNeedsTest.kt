@@ -155,6 +155,24 @@ class UpdateNeedsTest {
         assertEquals(17, hint.args[0])
     }
 
+    // ---- World at War: title update 7 ---------------------------------------------
+
+    @Test
+    fun worldAtWarNamesItsUpdateAndIsNeverRefusedByTheNumber() {
+        val need = UpdateNeeds.need(waw)!!
+        assertEquals(7, need.number)
+        // The console names the package by the disc's version: 8 for this pressing, 2, 3, 4 and 6 for the others.
+        for (version in listOf("08", "02", "03", "04", "06")) assertTrue(need.files.contains("tu000000${version}_00000000"))
+        // The package's header says the disc's version (8 here), not the update's number, so the patch decides.
+        for (found in listOf(0, 2, 7, 8, 9)) {
+            assertTrue("$found", UpdateNeeds.verdict(waw, found) is UpdateNeeds.Verdict.Unverified)
+            assertNull(message(waw, found))
+        }
+        val hint = UpdateNeeds.hint(waw)!!
+        assertEquals(R.string.build_update_hint, hint.id)
+        assertEquals(7, hint.args[0])
+    }
+
     // ---- the games that need none --------------------------------------------------
 
     @Test
@@ -163,7 +181,6 @@ class UpdateNeedsTest {
             add(mw2)
             add(mw3)
             add(cod4)
-            add(waw)
             add(bo1)
             add(ghosts)
         }
@@ -178,9 +195,11 @@ class UpdateNeedsTest {
     }
 
     @Test
-    fun onlyTheTwoGamesThatPlayAnUpdateNeedOne() {
+    fun onlyTheGamesThatPlayAnUpdateNeedOne() {
         assertNotNull(UpdateNeeds.need(aw))
         assertNotNull(UpdateNeeds.need(bo3))
+        assertNotNull(UpdateNeeds.need(bo2))
+        assertNotNull(UpdateNeeds.need(waw))
         assertNull(UpdateNeeds.need(0x12345678L))
     }
 

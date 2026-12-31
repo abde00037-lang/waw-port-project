@@ -996,4 +996,13 @@
     <string name="quick_full">Modo tela cheia</string>
     <string name="tab_home">Jogar</string>
     <string name="tab_stats">Estatísticas</string>
+    <string name="dlc_installed_heading">Conteúdo instalado</string>
+    <string name="dlc_kind_update">Atualização do título</string>
+    <string name="dlc_kind_pack">Pacote de mapas</string>
+    <string name="dlc_empty_list">Ainda não há nada aqui. Escolha uma pasta ou arquivos do disco do seu console para adicionar seus próprios pacotes de mapas.</string>
+    <string name="dlc_ready_waw">%1$d pacotes de mapas e a atualização do título estão aqui. A campanha e o multijogador agora iniciam como o jogo atualizado, com os novos mapas nas próprias listas do jogo. Remova a atualização do título aqui para jogar a versão do disco novamente.</string>
+    <string name="dlc_code_missing_waw">%1$d pacotes de mapas e a atualização do título estão aqui, mas ainda não o código do jogo atualizado, que é compilado a partir do seu disco e da sua atualização: neste aparelho com \"Compilar agora\" abaixo (alguns minutos, em segundo plano), ou em um PC com %2$s -Dlc e a pasta. Até lá o jogo roda a versão do disco, sem os pacotes de mapas.</string>
+    <string name="dlc_building_waw">%1$d pacotes de mapas e a atualização do título estão aqui, e o código do jogo atualizado está sendo compilado neste aparelho: %2$s. Você pode sair desta tela e jogar a versão do disco enquanto isso; os pacotes de mapas estarão no jogo quando terminar.</string>
+    <string name="dlc_build_failed_waw">%1$d pacotes de mapas e a atualização do título estão aqui, mas não foi possível compilar o código do jogo atualizado: %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d pacotes de mapas estão aqui, mas não a atualização do título do jogo, de que eles precisam: é o arquivo em Content\\0000000000000000\\4156081C\\000B0000 no disco do console. Até ela ser adicionada o jogo roda a versão do disco, sem os pacotes de mapas.</string>
 </resources>

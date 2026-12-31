@@ -1,88 +1,231 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Add DLC: the player's own packages (map packs and the title update),
+     copied into the dlc folder beside the game. The phone's landscape screen
+     has two columns: the state and the actions on the start side, the
+     installed packages as cards on the other; the console's folder and the
+     hint run under them. Every id DlcActivity looks up is kept. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0A0B0D"
-    android:padding="20dp">
+    android:fitsSystemWindows="true"
+    android:background="#0B0B0C"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="8dp">
 
-    <TextView
+    <!-- Header: the title, and the folder on the console's disk the files are in. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/dlc_title"
-        android:textColor="#FFFFFF"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
-    <TextView
-        android:id="@+id/dlc_status"
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/dlc_title"
+            android:textColor="#F0EDE6"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-condensed"
+            android:letterSpacing="0.04"
+            android:textDirection="locale" />
+
+        <TextView
+            android:id="@+id/dlc_folder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_chip"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:fontFamily="monospace"
+            android:textColor="#9AA5B1"
+            android:textSize="10sp"
+            android:textDirection="ltr"
+            tools:text="Content\0000000000000000\4156081C" />
+    </LinearLayout>
+
+    <!-- Body: two columns. -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginTop="8dp"
-        android:background="@drawable/bg_card"
-        android:padding="12dp"
-        android:textColor="#C8D0D8"
-        android:textSize="13sp" />
+        android:orientation="horizontal">
 
-    <!-- Which folder of the console's, for this game (DlcActivity). -->
+        <!-- State and actions. -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/dlc_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_red"
+                    android:padding="12dp"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="#D5D9DE"
+                    android:textSize="12sp"
+                    android:textDirection="locale" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/dlc_add_folder"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_play_red"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/dlc_add_folder"
+                        android:textAllCaps="false"
+                        android:textColor="#F7F4EC"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/dlc_add_files"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_button_action"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:minHeight="0dp"
+                        android:minWidth="0dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/dlc_add_files"
+                        android:textAllCaps="false"
+                        android:textColor="#E8EAED"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/dlc_build"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_play_red"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/dlc_build_now"
+                    android:textAllCaps="false"
+                    android:textColor="#F7F4EC"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <ProgressBar
+                    android:id="@+id/dlc_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:max="1000"
+                    android:progressTint="#E04B3F"
+                    android:progressBackgroundTint="#262A31"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Installed packages. -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.15"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/dlc_list_heading"
+                style="@style/MenuHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="2dp"
+                android:paddingBottom="4dp"
+                android:text="@string/dlc_installed_heading" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <ListView
+                    android:id="@+id/dlc_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:divider="@android:color/transparent"
+                    android:dividerHeight="8dp"
+                    android:listSelector="@android:color/transparent"
+                    android:scrollbars="none" />
+
+                <LinearLayout
+                    android:id="@+id/dlc_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:src="@drawable/ic_puzzle"
+                        android:tint="#3A3F47"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="2dp"
+                        android:text="@string/dlc_empty_list"
+                        android:textColor="#7D8792"
+                        android:textSize="12sp"
+                        android:textDirection="locale" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Hint under both columns. -->
     <TextView
         android:id="@+id/dlc_hint"
         style="@style/SettingHint"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/dlc_add_folder"
-            android:background="@drawable/bg_button_action"
-            android:textColor="#E8EAED"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:text="@string/dlc_add_folder" />
-
-        <Button
-            android:id="@+id/dlc_add_files"
-            android:background="@drawable/bg_button_action"
-            android:textColor="#E8EAED"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="6dp"
-            android:text="@string/dlc_add_files" />
-    </LinearLayout>
-
-    <Button
-        android:id="@+id/dlc_build"
-        android:background="@drawable/bg_button_action"
-        android:textColor="#E8EAED"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/dlc_build_now"
-        android:visibility="gone" />
-
-    <ProgressBar
-        android:id="@+id/dlc_progress"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:max="1000"
-        android:visibility="gone" />
-
-    <ListView
-        android:id="@+id/dlc_list"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="12dp"
-        android:divider="@android:color/transparent"
-        android:dividerHeight="8dp" />
+        android:layout_marginTop="4dp"
+        android:maxLines="3"
+        android:ellipsize="end" />
 </LinearLayout>

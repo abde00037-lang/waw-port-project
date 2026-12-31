@@ -995,4 +995,13 @@
     <string name="quick_full">Tam ekran modu</string>
     <string name="tab_home">Oyna</string>
     <string name="tab_stats">İstatistikler</string>
+    <string name="dlc_installed_heading">Yüklü içerik</string>
+    <string name="dlc_kind_update">Oyun güncellemesi</string>
+    <string name="dlc_kind_pack">Harita paketi</string>
+    <string name="dlc_empty_list">Burada henüz bir şey yok. Kendi harita paketlerinizi eklemek için konsolunuzun diskinden bir klasör veya dosya seçin.</string>
+    <string name="dlc_ready_waw">%1$d harita paketi ve oyun güncellemesi burada. Kampanya ve çok oyunculu artık güncellenmiş oyun olarak başlıyor; yeni haritalar oyunun kendi listelerinde. Diskin sürümünü yeniden oynamak için oyun güncellemesini buradan kaldırın.</string>
+    <string name="dlc_code_missing_waw">%1$d harita paketi ve oyun güncellemesi burada, ancak güncellenmiş oyunun kodu henüz yok; diskinizden ve güncellemenizden derlenir: bu cihazda aşağıdaki \"Şimdi derle\" ile (birkaç dakika, arka planda) veya bir bilgisayarda %2$s -Dlc ve klasörle. O zamana kadar oyun harita paketleri olmadan diskin sürümünü oynar.</string>
+    <string name="dlc_building_waw">%1$d harita paketi ve oyun güncellemesi burada ve güncellenmiş oyunun kodu bu cihazda derleniyor: %2$s. Bu ekrandan çıkıp bu arada diskin sürümünü oynayabilirsiniz; iş bitince harita paketleri oyunda olur.</string>
+    <string name="dlc_build_failed_waw">%1$d harita paketi ve oyun güncellemesi burada, ancak güncellenmiş oyunun kodu derlenemedi: %2$s</string>
+    <string name="dlc_update_missing_waw">%1$d harita paketi burada, ancak ihtiyaç duydukları oyun güncellemesi yok: konsolun diskinde Content\\0000000000000000\\4156081C\\000B0000 içindeki dosyadır. Eklenene kadar oyun harita paketleri olmadan diskin sürümünü oynar.</string>
 </resources>

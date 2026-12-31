@@ -50,6 +50,8 @@
 /ppc_bo2/
 /ppc_bo2_mp/
 /ppc_aw_mp_tu17/
+/ppc_waw_tu7/
+/ppc_waw_mp_tu7/
 
 # ---- generated switch tables (XenonAnalyse output, rebuilt by build.sh) ----
 config/mw2_switch_tables.toml
@@ -70,6 +72,8 @@ config/ghostsmp_switch_tables.toml
 config/bo2_switch_tables.toml
 config/bo2mp_switch_tables.toml
 config/awmp_switch_tables.tu17.toml
+config/waw_switch_tables.tu7.toml
+config/wawmp_switch_tables.tu7.toml
 mw3_candidates.h
 
 # ---- build artifacts ----

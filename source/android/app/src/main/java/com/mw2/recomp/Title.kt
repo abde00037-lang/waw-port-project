@@ -106,9 +106,10 @@ enum class Title(val library: String, val executable: String) {
 
         /**
          * com.waw.recomp*, Call of Duty: World at War, which goes Call of
-         * Duty 4's way: the disc's version alone; its campaign's executable
-         * has Nazi Zombies too, which the launcher starts (MainActivity,
-         * the Zombies entry; docs/WAW-BRINGUP.md).
+         * Duty 4's way; its campaign's executable has Nazi Zombies too, which
+         * the launcher starts (MainActivity, the Zombies entry;
+         * docs/WAW-BRINGUP.md). Its map packs are the title update 7
+         * executable's (TitleUpdate).
          */
         val isWaw: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.waw.")
 
