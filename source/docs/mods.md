@@ -104,6 +104,81 @@ Not verified: a map of a mod's own (a fastfile built for World at War with
 another name), and a modified title update executable (a player's own
 `default.xexp`/`default_mp.xexp`).
 
+## Zombie levels (a mod of the phone's mods screen)
+
+`mods-examples/zombie-levels/` is a mod whose name is a switch: while its
+folder is the one on in `mods.txt`, the runtime counts the zombies the
+player kills in Nazi Zombies and raises their level by one per kill; the
+game screen shows it in green at the top (a view of `GameActivity`, as the
+FPS counter is). The mod carries no game data: World at War has no script
+compiler here, so the logic is the runtime's (`runtime/waw_zombie_levels.cpp`,
+the campaign's executable only) and the mod folder only turns it on.
+
+How the kills are found:
+
+- The title's own client-field table (the script's player fields, the
+  zombies leaderboard's stats) has `score` at gclient +0x20BC, `kills` at
+  +0x20C0, and `headshots`, `downs`, `revives`, `assists` beside them (the
+  campaign TU7 executable's table, read from `waw/tu7/default.pe`). A gclient
+  is 0x20DC bytes there; the whole client array's score fields held 500
+  together when a map loaded. No fixed address of the table or of a gclient
+  is used: a gclient lives in memory the title allocates at run time, and a
+  modified executable moves everything anyway.
+- Guest memory is PowerPC's big-endian and the host reads it little-endian:
+  every word the scanner reads is byte-swapped first (the runtime's own
+  loaders do the same). Without that, 500 in guest memory (`00 00 01 F4`)
+  reads as `0xF4010000` and is never found -- the first device runs locked
+  on junk 500s and missed the real score.
+- The scanner finds the local player's score by what it does. Nazi Zombies
+  starts every game at 500 points and every award and purchase is a
+  multiple of ten (a hit 10, a kill 60 or more, a purchase takes points
+  away). It looks for the 500 over the title's whole memory -- the image,
+  the general heap and the physical one (`guest_memory.h`), 0x82000000 to
+  0xC0000000 -- as a whole number and as a float (both are looked for),
+  keeps what moves by a plausible amount and stays still between events,
+  and locks on the first candidate that has moved twice **and sits in the
+  client array** (three or more candidates within 0x40000 of it, and the
+  kills field beside it holding 0..50) -- a menu's counters change every
+  frame and drop out at once, and a lone counter that moves plausibly twice
+  (a loading-time value did, on the device) is not a player's score.
+- From then on it reads the score, the game's own `kills` field and its
+  `headshots` field beside it five times a second. The level is experience:
+  a kill the game's own kills field counts is one, a headshot kill is two
+  (the game's own headshots counter says so; the score cannot tell, a
+  hit's ten is a kill's ten apart). Nothing the kills field does not move
+  counts, so no counter beside the game can raise the level. A locked
+  address that later reads something no score can be, changes at nearly
+  every poll (a timer inside the client array did, on the device: +500 a
+  poll), or sees three kill events in its score with the kills field never
+  moving, is dropped and the next candidate that has moved twice takes the
+  lock.
+- The best level ever reached is kept in the state file (`best=`) and
+  survives the game; a new map starts the level at 0 but keeps the best.
+- A new zombies map (`map`/`devmap nazi_zombie...` seen on the title's
+  command queue, `runtime/waw_zombies.cpp`) starts the search again and
+  the level at 0. A campaign map stops it.
+- The runtime writes `<game>/.zombie-levels` (`level=`, `kills=`, `score=`,
+  `best=`, `game=1`) while the game runs and the mod is on, and `game=0`
+  when the map is no longer a zombies one; the app shows the level while
+  the file is fresh (8 s) and hides it otherwise. The level view grows and
+  the phone shivers once at every level up, and the best level stands
+  under it.
+
+Verified on an Infinix X6885 (Android 16, Mali-G57 MC2, v0.1.23): the
+scanner locked on the player's client entry, a wrong candidate (a timer
+that moved at nearly every poll) was dropped on its own and the next one
+took the lock (`locked on 82ABCCBC (score 430, kills 2)`), a kill gave
+`level 1 (score +70, kills +1, headshots +0)` and a headshot kill gave
+`level 3 (score +100, kills +1, headshots +1)` -- two for one -- and the
+green level showed at the top of the game screen with the best level
+under it.
+
+Not verified or limited: a game already in play when the mod is turned on
+(the score is no longer 500, so the search does not find it -- restart the
+map); co-op with more than one player (the scanner locks on the first
+client entry that passes, which may be any player's; the level follows
+that player).
+
 ## Writing a mod
 
 A file in a mod stands for the game's asset of the same path.

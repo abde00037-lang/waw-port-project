@@ -176,6 +176,8 @@
     <string name="use_this_folder">使用此文件夹</string>
     <string name="browser_hint">点按光盘镜像（.iso）即可选择。“使用此文件夹”用于选择镜像所在的文件夹，或存放光盘解压文件的文件夹。</string>
     <string name="browser_hint_mods">点按模组文件夹或 zip 压缩包即可将其安装为模组；“使用此文件夹”会原样安装当前打开的文件夹。</string>
+    <string name="zombie_level">等级 %1$d</string>
+    <string name="zombie_best">最高等级: %1$d</string>
     <string name="allow_storage">允许访问存储空间</string>
     <string name="storage_explained">Android 只有在你允许后，才会让应用读取其自身文件夹以外的文件。如果不允许，可以使用“用“文件”应用选择”（无需权限），或把光盘镜像放到 Android/data/%1$s/files 中再从那里选择。</string>
     <string name="up_one">..  （上一级）</string>

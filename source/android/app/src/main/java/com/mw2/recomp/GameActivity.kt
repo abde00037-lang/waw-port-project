@@ -23,7 +23,10 @@ import android.os.Process
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.text.SpannableStringBuilder
+import android.text.Spanned
 import android.text.TextUtils
+import android.text.style.RelativeSizeSpan
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.Display
@@ -145,6 +148,10 @@ class GameActivity : PadActivity(), NativeListener {
     private lateinit var root: FrameLayout
     private lateinit var hudContainer: FrameLayout
     private lateinit var statsText: TextView
+
+    /** The zombie-levels mod's green level (World at War), over the game while it plays. */
+    private var zombieLevelView: TextView? = null
+    private var zombieLevelShown = -1
     private lateinit var hudExpandedCard: BoundedHeightLinearLayout
     private lateinit var hudExpandedText: TextView
     private lateinit var hudCloseButton: TextView
@@ -631,7 +638,52 @@ class GameActivity : PadActivity(), NativeListener {
                     }
                 }
             }
+            updateZombieLevel()
             handler.postDelayed(this, 500)
+        }
+    }
+
+    /**
+     * The zombie-levels mod's green level (World at War): the runtime's state
+     * file says the level while a zombies game runs with the mod on, and goes
+     * stale when it does not; a kill the game's own kills field counts grows
+     * the view for a moment and the phone shivers once.
+     */
+    private fun updateZombieLevel() {
+        if (!Title.isWaw) return
+        val view = zombieLevelView ?: return
+        val gameDirectory = prefs.gameDirectory.ifEmpty {
+            File(getExternalFilesDir(null) ?: filesDir, "game").absolutePath
+        }
+        val state = ZombieLevels.read(File(gameDirectory, ".zombie-levels"), System.currentTimeMillis())
+        if (state == null) {
+            if (view.visibility == View.VISIBLE) view.visibility = View.GONE
+            zombieLevelShown = -1
+            return
+        }
+        view.visibility = View.VISIBLE
+        if (state.level != zombieLevelShown) {
+            val grew = zombieLevelShown in 0 until state.level
+            zombieLevelShown = state.level
+            val text = SpannableStringBuilder(getString(R.string.zombie_level, state.level))
+            val best = maxOf(state.best, state.level)
+            if (best > state.level || state.kills > 0) {
+                text.append('\n')
+                val start = text.length
+                text.append(getString(R.string.zombie_best, best))
+                text.setSpan(RelativeSizeSpan(0.6f), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            view.text = text
+            if (grew) {
+                view.animate().scaleX(1.7f).scaleY(1.7f).setDuration(170).withEndAction {
+                    view.animate().scaleX(1f).scaleY(1f).setDuration(420).start()
+                }.start()
+                if (prefs.vibration) {
+                    try {
+                        vibrator?.vibrate(VibrationEffect.createOneShot(35, VibrationEffect.DEFAULT_AMPLITUDE))
+                    } catch (_: Throwable) {}
+                }
+            }
         }
     }
 
@@ -1275,6 +1327,29 @@ class GameActivity : PadActivity(), NativeListener {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP or Gravity.START,
             )
+        )
+
+        // The zombie-levels mod's green level, over the game at the top: the
+        // runtime writes the level while a zombies game runs with the mod on
+        // (runtime/waw_zombie_levels.cpp), and the tick below shows it.
+        zombieLevelView = TextView(this).apply {
+            setTextColor(Color.argb(235, 84, 222, 96))
+            textSize = 16f
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(pad(12), pad(6), pad(12), pad(6))
+            background = GradientDrawable().apply {
+                setColor(Color.argb(150, 10, 26, 12))
+                cornerRadius = pad(10).toFloat()
+                setStroke(pad(1), Color.argb(200, 84, 222, 96))
+            }
+            visibility = View.GONE
+        }
+        hudContainer.addView(
+            zombieLevelView,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP or Gravity.CENTER_HORIZONTAL,
+            ).apply { topMargin = pad(34) },
         )
 
         hudExpandedCard = BoundedHeightLinearLayout(this).apply {

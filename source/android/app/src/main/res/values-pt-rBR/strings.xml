@@ -176,6 +176,8 @@
     <string name="use_this_folder">Usar esta pasta</string>
     <string name="browser_hint">Toque em uma imagem de disco (.iso) para escolhê-la. “Usar esta pasta” serve para a pasta onde estão as imagens, ou para uma com os arquivos extraídos de um disco.</string>
     <string name="browser_hint_mods">Toque na pasta de um mod ou em um arquivo .zip para instalá-lo; “Usar esta pasta” instala a pasta aberta como está.</string>
+    <string name="zombie_level">NÍVEL %1$d</string>
+    <string name="zombie_best">Melhor nível: %1$d</string>
     <string name="allow_storage">Permitir acesso ao armazenamento</string>
     <string name="storage_explained">O Android só deixa um app ler arquivos fora da própria pasta depois que você permite. Sem isso, use “Escolher com o app Arquivos”, que não precisa de permissão, ou coloque a imagem de disco em Android/data/%1$s/files e escolha-a de lá.</string>
     <string name="up_one">..  (voltar um nível)</string>

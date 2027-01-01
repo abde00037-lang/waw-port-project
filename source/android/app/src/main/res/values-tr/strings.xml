@@ -176,6 +176,8 @@
     <string name="use_this_folder">Bu klasörü kullan</string>
     <string name="browser_hint">Seçmek için bir disk görüntüsüne (.iso) dokun. “Bu klasörü kullan”, görüntülerin bulunduğu klasör ya da bir diskin çıkarılmış dosyalarını içeren klasör içindir.</string>
     <string name="browser_hint_mods">Bir modun klasörüne veya .zip arşivine dokunarak yükleyin; “Bu klasörü kullan” açık klasörü olduğu gibi yükler.</string>
+    <string name="zombie_level">SEVİYE %1$d</string>
+    <string name="zombie_best">En iyi seviye: %1$d</string>
     <string name="allow_storage">Depolama erişimine izin ver</string>
     <string name="storage_explained">Android, bir uygulamanın kendi klasörü dışındaki dosyaları ancak sen izin verirsen okumasına olanak tanır. İzin vermezsen izin gerektirmeyen “Dosyalar uygulamasıyla seç”i kullan ya da disk görüntüsünü Android/data/%1$s/files klasörüne koyup oradan seç.</string>
     <string name="up_one">..  (bir üst klasör)</string>

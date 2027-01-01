@@ -20,6 +20,10 @@
 #include "env.h"
 #include "log.h"
 
+#if defined(WAW_TITLE) && !defined(WAW_TITLE_MP)
+#include "waw_zombie_levels.h"
+#endif
+
 #include <algorithm>
 #include <cctype>
 #include <cstring>
@@ -62,6 +66,16 @@ GUEST_HOOK(T_Cbuf_AddText)
         const char* text = reinterpret_cast<const char*>(base + ctx.r4.u32);
         static const bool traced = diag::Flag("MW2_TRACE_CBUF");
         if (traced) LOGI("cbuf(%u): %s", ctx.r3.u32, text);
+#if defined(WAW_TITLE) && !defined(WAW_TITLE_MP)
+        // The zombie-levels mod follows the zombies' own maps (a map or a
+        // devmap of one): a new map is a new game, its score back at 500.
+        if (!std::strncmp(text, "map ", 4) || !std::strncmp(text, "devmap ", 7)) {
+            const char* name = text + (text[3] == ' ' ? 4 : 7);
+            std::string level;
+            while (*name && *name != ' ' && *name != '\n' && *name != ';') level.push_back(*name++);
+            zombie_levels::MapStarted(level);
+        }
+#endif
         static bool started = false;
         if (!started && !Wanted().empty() && !std::strncmp(text, kCue, sizeof kCue - 1)) {
             started = true;

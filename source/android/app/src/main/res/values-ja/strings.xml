@@ -176,6 +176,8 @@
     <string name="use_this_folder">このフォルダを使用</string>
     <string name="browser_hint">ディスクイメージ（.iso）をタップして選択します。「このフォルダを使用」は、イメージが入っているフォルダや、ディスクから展開したファイルが入っているフォルダを選ぶときに使います。</string>
     <string name="browser_hint_mods">Modのフォルダまたは.zipファイルをタップしてインストールします。「このフォルダを使用」で開いているフォルダをそのままインストールします。</string>
+    <string name="zombie_level">レベル %1$d</string>
+    <string name="zombie_best">最高レベル: %1$d</string>
     <string name="allow_storage">ストレージへのアクセスを許可</string>
     <string name="storage_explained">Android では、許可しない限りアプリは自分のフォルダ以外のファイルを読み込めません。許可しない場合は、権限が不要な「ファイルアプリで選択」を使うか、ディスクイメージを Android/data/%1$s/files に置いてそこから選んでください。</string>
     <string name="up_one">..  （上の階層へ）</string>

@@ -176,6 +176,8 @@
     <string name="use_this_folder">Użyj tego folderu</string>
     <string name="browser_hint">Dotknij obrazu płyty (.iso), aby go wybrać. „Użyj tego folderu” służy do wyboru folderu z obrazami albo folderu z rozpakowanymi plikami płyty.</string>
     <string name="browser_hint_mods">Dotknij folderu moda lub archiwum .zip, aby je zainstalować; „Użyj tego folderu” instaluje otwarty folder bez zmian.</string>
+    <string name="zombie_level">POZIOM %1$d</string>
+    <string name="zombie_best">Najlepszy poziom: %1$d</string>
     <string name="allow_storage">Zezwól na dostęp do pamięci</string>
     <string name="storage_explained">Android pozwala aplikacji czytać pliki spoza jej własnego folderu dopiero po udzieleniu zgody. Bez niej użyj opcji „Wybierz w aplikacji Pliki”, która nie wymaga uprawnień, albo umieść obraz płyty w Android/data/%1$s/files i wybierz go stamtąd.</string>
     <string name="up_one">..  (w górę)</string>

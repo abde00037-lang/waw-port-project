@@ -201,6 +201,8 @@
     <string name="use_this_folder">Use this folder</string>
     <string name="browser_hint">Tap a disc image (.iso) to choose it. “Use this folder” is for the folder the images are in, or one holding a disc\'s extracted files.</string>
     <string name="browser_hint_mods">Tap a mod\'s folder or a .zip archive to install it as a mod; “Use this folder” installs the open folder as it is.</string>
+    <string name="zombie_level">LEVEL %1$d</string>
+    <string name="zombie_best">Best level: %1$d</string>
     <string name="allow_storage">Allow storage access</string>
     <string name="storage_explained">Android only lets an app read files outside its own folder once you allow it. Without that, use “Choose with the Files app”, which needs no permission, or put the disc image in Android/data/%1$s/files and pick it from there.</string>
     <string name="up_one">..  (up one)</string>

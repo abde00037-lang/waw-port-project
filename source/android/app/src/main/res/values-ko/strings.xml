@@ -176,6 +176,8 @@
     <string name="use_this_folder">이 폴더 사용</string>
     <string name="browser_hint">디스크 이미지(.iso)를 탭해서 선택하세요. “이 폴더 사용”은 이미지가 들어 있는 폴더나, 디스크에서 추출한 파일이 담긴 폴더를 고를 때 써요.</string>
     <string name="browser_hint_mods">모드 폴더나 .zip 파일을 탭하여 설치하세요. “이 폴더 사용”은 열려 있는 폴더를 그대로 설치합니다.</string>
+    <string name="zombie_level">레벨 %1$d</string>
+    <string name="zombie_best">최고 레벨: %1$d</string>
     <string name="allow_storage">저장소 접근 허용</string>
     <string name="storage_explained">Android에서는 허용해야만 앱이 자기 폴더 밖의 파일을 읽을 수 있어요. 허용하지 않으려면 권한이 필요 없는 “파일 앱으로 선택”을 사용하거나, 디스크 이미지를 Android/data/%1$s/files에 넣고 거기서 고르세요.</string>
     <string name="up_one">..  (상위 폴더)</string>

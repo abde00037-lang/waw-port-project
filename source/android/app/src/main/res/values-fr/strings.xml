@@ -176,6 +176,8 @@
     <string name="use_this_folder">Utiliser ce dossier</string>
     <string name="browser_hint">Touchez une image disque (.iso) pour la choisir. « Utiliser ce dossier » sert pour le dossier contenant les images, ou pour un dossier contenant les fichiers extraits d\'un disque.</string>
     <string name="browser_hint_mods">Touchez le dossier d\'un mod ou une archive .zip pour l\'installer ; « Utiliser ce dossier » installe le dossier ouvert tel quel.</string>
+    <string name="zombie_level">NIVEAU %1$d</string>
+    <string name="zombie_best">Meilleur niveau : %1$d</string>
     <string name="allow_storage">Autoriser l\'accès au stockage</string>
     <string name="storage_explained">Android ne permet à une app de lire des fichiers hors de son propre dossier qu\'après votre autorisation. Sans elle, utilisez « Choisir avec l\'app Fichiers », qui ne demande aucune autorisation, ou placez l\'image disque dans Android/data/%1$s/files et choisissez-la depuis cet endroit.</string>
     <string name="up_one">..  (dossier parent)</string>

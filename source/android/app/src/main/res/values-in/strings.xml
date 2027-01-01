@@ -176,6 +176,8 @@
     <string name="use_this_folder">Gunakan folder ini</string>
     <string name="browser_hint">Ketuk image disk (.iso) untuk memilihnya. “Gunakan folder ini” untuk folder tempat image berada, atau folder berisi file disk yang sudah diekstrak.</string>
     <string name="browser_hint_mods">Ketuk folder mod atau arsip .zip untuk memasangnya; “Gunakan folder ini” memasang folder yang terbuka apa adanya.</string>
+    <string name="zombie_level">LEVEL %1$d</string>
+    <string name="zombie_best">Level terbaik: %1$d</string>
     <string name="allow_storage">Izinkan akses penyimpanan</string>
     <string name="storage_explained">Android hanya mengizinkan aplikasi membaca file di luar foldernya sendiri setelah Anda memberi izin. Tanpa izin itu, gunakan “Pilih dengan aplikasi File” yang tidak memerlukan izin, atau letakkan image disk di Android/data/%1$s/files lalu pilih dari sana.</string>
     <string name="up_one">..  (naik satu tingkat)</string>

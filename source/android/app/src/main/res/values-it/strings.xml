@@ -176,6 +176,8 @@
     <string name="use_this_folder">Usa questa cartella</string>
     <string name="browser_hint">Tocca un\'immagine disco (.iso) per sceglierla. “Usa questa cartella” serve per la cartella che contiene le immagini, o per una con i file estratti di un disco.</string>
     <string name="browser_hint_mods">Tocca la cartella di una mod o un archivio .zip per installarlo; «Usa questa cartella» installa la cartella aperta così com\'è.</string>
+    <string name="zombie_level">LIVELLO %1$d</string>
+    <string name="zombie_best">Livello migliore: %1$d</string>
     <string name="allow_storage">Consenti l\'accesso alla memoria</string>
     <string name="storage_explained">Android permette a un\'app di leggere file fuori dalla propria cartella solo se lo autorizzi. Altrimenti usa “Scegli con l\'app File”, che non richiede permessi, oppure metti l\'immagine disco in Android/data/%1$s/files e selezionala da lì.</string>
     <string name="up_one">..  (livello superiore)</string>

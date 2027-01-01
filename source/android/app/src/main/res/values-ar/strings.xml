@@ -176,6 +176,8 @@
     <string name="use_this_folder">استخدام هذا المجلد</string>
     <string name="browser_hint">انقر على صورة قرص (.iso) لاختيارها. «استخدام هذا المجلد» مخصص للمجلد الذي يحتوي الصور، أو لمجلد يضم ملفات قرص مستخرجة.</string>
     <string name="browser_hint_mods">انقر على مجلد المود أو أرشيف zip لتثبيته كمود؛ «استخدام هذا المجلد» يثبت المجلد المفتوح كما هو.</string>
+    <string name="zombie_level">المستوى %1$d</string>
+    <string name="zombie_best">أعلى مستوى: %1$d</string>
     <string name="allow_storage">السماح بالوصول إلى التخزين</string>
     <string name="storage_explained">لا يسمح Android للتطبيق بقراءة الملفات خارج مجلده إلا بعد أن تأذن له. بدون ذلك، استخدم «اختر عبر تطبيق الملفات» الذي لا يحتاج إلى إذن، أو ضع صورة القرص في Android/data/%1$s/files واخترها من هناك.</string>
     <string name="up_one">..  (للأعلى)</string>

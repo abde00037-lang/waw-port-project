@@ -176,6 +176,8 @@
     <string name="use_this_folder">Diesen Ordner verwenden</string>
     <string name="browser_hint">Tippe auf ein Disc-Image (.iso), um es zu wählen. „Diesen Ordner verwenden“ ist für den Ordner mit den Images oder einen Ordner mit den entpackten Dateien einer Disc.</string>
     <string name="browser_hint_mods">Tippe auf den Ordner eines Mods oder ein .zip-Archiv, um es als Mod zu installieren; „Diesen Ordner verwenden“ installiert den offenen Ordner unverändert.</string>
+    <string name="zombie_level">LEVEL %1$d</string>
+    <string name="zombie_best">Bestes Level: %1$d</string>
     <string name="allow_storage">Speicherzugriff erlauben</string>
     <string name="storage_explained">Android lässt eine App Dateien außerhalb ihres eigenen Ordners erst lesen, wenn du es erlaubst. Ohne Erlaubnis nutze „Mit der Dateien-App wählen“ (keine Berechtigung nötig) oder lege das Disc-Image in Android/data/%1$s/files ab und wähle es dort aus.</string>
     <string name="up_one">..  (eine Ebene hoch)</string>

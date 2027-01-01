@@ -176,6 +176,8 @@
     <string name="use_this_folder">Выбрать эту папку</string>
     <string name="browser_hint">Нажмите на образ диска (.iso), чтобы выбрать его. «Выбрать эту папку» — для папки с образами или папки с распакованными файлами диска.</string>
     <string name="browser_hint_mods">Коснитесь папки мода или zip-архива, чтобы установить его; «Использовать эту папку» устанавливает открытую папку как есть.</string>
+    <string name="zombie_level">УРОВЕНЬ %1$d</string>
+    <string name="zombie_best">Лучший уровень: %1$d</string>
     <string name="allow_storage">Разрешить доступ к хранилищу</string>
     <string name="storage_explained">Android разрешает приложению читать файлы вне его папки, только если вы это позволите. Без разрешения используйте «Выбрать в приложении «Файлы»» — ему разрешение не нужно — или положите образ диска в Android/data/%1$s/files и выберите его оттуда.</string>
     <string name="up_one">..  (на уровень выше)</string>
