@@ -68,16 +68,30 @@ the Modern Warfare 3 mods above:
   used and the game code is built again from it. The title update's patch
   may be the player's own too.
 
-Verified on an Infinix X6885 (Android 16, Mali-G57 MC2): a test mod holding a
-`dvar_defaults.cfg` of its own in `<game>/mods/testmod/`, named in
-`mods.txt`, was read in place of the game's missing file (the log showed
-`mods: testmod is on, 1 file(s)` and `mods: testmod replaces the game's file
-dvar_defaults.cfg`), and the game went on to its main menu; without
-`mods.txt` nothing in the folder was read. A modified disc executable (one
-byte changed in its header) was taken, the game code was rebuilt from it on
-the device and the game reached its title screen. Not verified: a replaced
-fastfile or a map of a mod's own, and the title update's executable with a
-modified XEX.
+Verified on an Infinix X6885 (Android 16, Mali-G57 MC2):
+
+- a test mod holding a `dvar_defaults.cfg` of its own in
+  `<game>/mods/testmod/`, named in `mods.txt`, was read in place of the
+  game's missing file (the log showed `mods: testmod is on, 1 file(s)` and
+  `mods: testmod replaces the game's file dvar_defaults.cfg`), and the game
+  went on to its main menu; without `mods.txt` nothing in the folder was
+  read;
+- a replaced fastfile: `code_post_gfx_mp.ff` copied into the mod was opened
+  from the mod's folder (`open D:\code_post_gfx_mp.ff ->
+  .../files/game/mods/testmod/code_post_gfx_mp.ff (read-only)`) and the
+  multiplayer loaded it; the same name holding 64 zero bytes gave
+  `ERROR: Dirty disk` where the disc's file loads, so the game reads the
+  mod's file and not the disc's;
+- a modified disc executable (one byte changed in its header padding) was
+  taken, the game code was rebuilt from it on the device and the game
+  reached its title screen; the same for the multiplayer's executable
+  (`default_mp.xex`, its header byte changed): the app rebuilt the
+  multiplayer's game code on the device and the game reached its
+  MULTIPLAYER menu.
+
+Not verified: a map of a mod's own (a fastfile built for World at War with
+another name), and a modified title update executable (a player's own
+`default.xexp`/`default_mp.xexp`).
 
 ## Writing a mod
 

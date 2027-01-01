@@ -283,3 +283,23 @@
 - لم يُختبر: استبدال fastfile كامل (`.ff`) بتعديل، أو خريطة مود خاصة، أو تنفيذي multiplayer معدَّل (`default_mp.xex` — نفس الكود لكن لم يُجرَّب على الجهاز).
 - `docs/mods.md` يذكر ما لم يُختبر صراحةً.
 - **الرفع إلى GitHub:** التغييرات محلية غير ملتزمة بعد (24 ملفًا في `waw-recomp`) وتنتظر موافقة المستخدم على commit/push ونشر v0.1.19.
+
+### النشر (2027-01-01 11:00)
+- **كوميت محلي** `42a8ab57` في `waw-recomp` (فرع `infinix-custom`، 24 ملفًا).
+- **`abde00037-lang/waw-port-project`:** مزامنة `source/` (1768 ملفًا عبر `git archive HEAD | tar -x`) + `PROJECT_*.md` + `README.md` (بند «جاهز للمودات» + أمر البناء 119) + اللقطات (`modified-xex-title-v0.1.18.png`، `mods-main-menu-v0.1.19.png`، `launcher-v0.1.15.png`، وتحديث `dlc-v0.1.16.png`) → كوميت `5003f35` مدفوع إلى `main`.
+- **Release ‏`v0.1.19`** (id 506294832): «WAW Port v0.1.19 — Ready for mods (XEX checks off, mods folder)» + أصل `waw-recomp-v0.1.19.apk` (10,552,692 بايت، SHA-256 `ab06bb8f…` مطابق للبناء المحلي) + `APK versionCode: 119` في الوصف — التطبيق المثبَّت (≤118) سيعرض التحديث تلقائيًا.
+- **تحقق على GitHub:** آخر كوميت `5003f35`، `releases/latest` = `v0.1.19` والأصل `uploaded`، وملفات raw تحوي التغييرات (`ModFolders` في `files.cpp`، `## World at War` في `docs/mods.md`، `Title.isWaw` في `GameBuild.kt`). حُذف استنساخ المزامنة المؤقت من `github/wpp`.
+
+
+### إكمال اختبار المفتوح (2027-01-01 11:20) — على Infinix X6885، v0.1.19 (119)
+
+| الاختبار | ما جرى | النتيجة |
+|---|---|---|
+| **تنفيذي multiplayer معدَّل** (`default_mp.xex`: بايت 0x7000 في الحشوة 0→1، sha256 `00c65612…`) | دُفع لمجلد اللعبة؛ التطبيق لاحظ تغيّره (ملاحظة `.from`) وبنى عبر شاشة «إصلاح / إعادة بناء» → «أعِد بناء اللعبة»: `done, started by the player, 108.1 s` (recompile wawmp 33.7s، wawmptu7 33.5s، compile/link). ثم «متعدد اللاعبين»: `starting the game from .../default_mp.xex`، `title wawmptu7 generated-code d2e01247…`، شاشة MULTIPLAYER (Xbox Live / Split-Screen / System Link / …) 60 FPS بلا أخطاء. | ✅ (شجرة MP المولَّدة طابقت المتوقَّع `d2e01247…` لأن بايت الحشوة لم يغيّر الكود المولَّد، فلم يظهر سطر «taken as it is» — ذلك السطر جُرّب في SP سابقًا `64bc61e8…`) |
+| **استبدال fastfile عبر mods** (`code_post_gfx_mp.ff` منسوخ من القرص، 7,659,552 بايت، في `mods/testmod/` + `mods.txt`) | مع `MW2_ENGINE_LOG=1` و`MW2_TRACE_FILES=1` في `files/game/.env`: `mods: testmod is on, 1 file(s)` (2.185s) → `mods: testmod replaces the game's file code_post_gfx_mp.ff` (2.186s) → `open D:/code_post_gfx_mp.ff -> /storage/.../files/game/mods/testmod/code_post_gfx_mp.ff (read-only)` → `Loading fastfile 'code_post_gfx_mp'` → شاشة MULTIPLAYER تعمل 60 FPS. | ✅ |
+| **إثبات أن الملف يُقرأ فعلًا من التعديل** (نفس الاسم بملف 64 بايت أصفار) | `mods: testmod replaces the game's file code_post_gfx_mp.ff` → `open ... -> .../mods/testmod/code_post_gfx_mp.ff` → `read code_post_gfx_mp.ff: 131072 bytes at 0 -> 64` → `Com_Printf(8): ERROR: Dirty disk` ثم توقّف الرسم (بلا إطار) — بينما بلا التعديل تُحمَّل الأصول وتعمل القائمة. | ✅ يثبت أن اللعبة تقرأ ملف التعديل بدل ملف القرص |
+| **الإرجاع والتنظيف** | حُذف `testmod` و`mods.txt` و`.env`؛ أُعيد `default_mp.xex` الأصلي (`d0559721…`) وأُعيد البناء من شاشة إصلاح/إعادة بناء: `done, started by the player, 118.5 s`؛ «متعدد اللاعبين» يعمل: `title wawmptu7 d2e01247…`، شاشة MULTIPLAYER 60 FPS، بلا أسطر `mods:`. | ✅ |
+| **حالة الجهاز النهائية** | `default.xex` = `a2ab3112…` (أصلي)، `default_mp.xex` = `d0559721…` (أصلي)، `game/mods/` فارغ، لا `.env` ولا `mods.txt`، التطبيق v0.1.19 (119) متوقف والشاشة الرئيسية. | ✅ |
+
+- **المفتوح الوحيد بعد ذلك:** خريطة مود خاصة (fastfile باسم جديد مبني لـ WAW) ورقعة تحديث من صنع اللاعب (`default.xexp`/`default_mp.xexp` معدَّلة) — لم تُجرَّبا لعدم توفّر ملفاتهما.
+- **مُحدَّث `waw-recomp/docs/mods.md`** (قسم Verified) — تعديل غير ملتزم ينتظر موافقة المستخدم على commit/push.

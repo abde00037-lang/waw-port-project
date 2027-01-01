@@ -127,4 +127,7 @@ T5.1 → T5.2
 | T8.3 | اختبار تنفيذي XEX معدَّل على الجهاز | T8.2 | ✅ بايت معدَّل → إعادة بناء على الجهاز → شاشة العنوان 60 FPS |
 | T8.4 | مجلد mods لـ WAW (`files.cpp`) + نص «التعديلات» الخاص بـ WAW (14 لغة) + `docs/mods.md` | T8.1 | ✅ `mods: testmod replaces the game's file dvar_defaults.cfg`؛ اختبار سلبي بلا mods.txt |
 | T8.5 | اختبارات Kotlin محدَّثة (حراسة اختبارات الرفض + اختبارا WAW) | T8.2 | ✅ 967 اختبارًا، فشلان قديمان فقط |
-| T8.6 | رفع v0.1.19 إلى `waw-port-project` (source + Release + versionCode 119) | T8.4 | ⏳ ينتظر موافقة المستخدم |
+| T8.6 | رفع v0.1.19 إلى `waw-port-project` (source + Release + versionCode 119) | T8.4 | ✅ كوميت `5003f35` + Release `v0.1.19` (أصل APK + versionCode 119) |
+| T8.7 | اختبار تنفيذي multiplayer معدَّل (`default_mp.xex`) | T8.2 | ✅ إعادة بناء على الجهاز (108.1s) ثم شاشة MULTIPLAYER 60 FPS من التنفيذي المعدَّل |
+| T8.8 | اختبار استبدال fastfile عبر مجلد mods (`code_post_gfx_mp.ff`) | T8.4 | ✅ `open D://code_post_gfx_mp.ff -> .../mods/testmod/...` + القائمة تعمل؛ ملف تالف بنفس الاسم → `ERROR: Dirty disk` |
+| T8.9 | خريطة مود خاصة (fastfile باسم جديد) + رقعة تحديث من صنع اللاعب | T8.4 | ⏳ لا ملفات متاحة للاختبار |
