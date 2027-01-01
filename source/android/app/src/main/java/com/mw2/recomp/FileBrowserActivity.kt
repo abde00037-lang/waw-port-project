@@ -38,6 +38,9 @@ class FileBrowserActivity : PadActivity() {
     private var children: List<File> = emptyList()
     private var hasParent = false
 
+    /** The caller's wish to also pick zip archives (the mods screen installs one). */
+    private var archives = false
+
     /** The other storages, listed at the top of one. */
     private var others: List<File> = emptyList()
 
@@ -49,6 +52,8 @@ class FileBrowserActivity : PadActivity() {
         here = findViewById(R.id.here)
         entries = findViewById(R.id.entries)
         grant = findViewById(R.id.grant)
+        archives = intent.getBooleanExtra(EXTRA_ARCHIVES, false)
+        if (archives) findViewById<TextView>(R.id.browser_hint_text).setText(R.string.browser_hint_mods)
 
         val remembered = prefs.lastBrowsed
         if (remembered.isNotEmpty() && File(remembered).isDirectory) folder = File(remembered)
@@ -73,10 +78,12 @@ class FileBrowserActivity : PadActivity() {
         here.text = folder.absolutePath
         val listed = folder.listFiles()
         val visible = (listed ?: emptyArray()).filter { !it.name.startsWith(".") }
-        // Folders first, then the images; everything else is noise on a
-        // screen whose only job is finding one of the two.
+        // Folders first, then what a tap may take: the disc images, and --
+        // when the caller asked (the mods screen) -- the zip archives a mod
+        // comes packed in; everything else is noise on a screen whose only
+        // job is finding one of those.
         val folders = visible.filter { it.isDirectory }.sortedBy { it.name.lowercase() }
-        val images = visible.filter { it.isFile && looksLikeImage(it) }
+        val pickable = visible.filter { it.isFile && (looksLikeImage(it) || (archives && it.name.lowercase().endsWith(".zip"))) }
             .sortedBy { it.name.lowercase() }
         val parent = folder.parentFile
         // The top of a storage is the top here: above a memory card's is
@@ -91,7 +98,7 @@ class FileBrowserActivity : PadActivity() {
             if (hasParent && parent != null) add(parent)
             addAll(others)
             addAll(folders)
-            addAll(images)
+            addAll(pickable)
         }
         entries.adapter = Adapter()
 
@@ -190,5 +197,8 @@ class FileBrowserActivity : PadActivity() {
 
     companion object {
         const val EXTRA_PATH = "path"
+
+        /** Set by the mods screen: zip archives are pickable files here too. */
+        const val EXTRA_ARCHIVES = "archives"
     }
 }

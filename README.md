@@ -38,12 +38,18 @@
    - **مجلد mods لـ WAW:** `<game>/mods/mods.txt` (اسم مجلد لكل سطر) و`<game>/mods/<name>/...`؛ ملفات التعديل (`.ff` خرائط/مناطق، `highmip/`، `sfx/`، `stream/`، إعدادات) تُقرأ مكان ملف اللعبة على القرص و`update:` و`mappack*:` قبل الأصل، والأول في القائمة يفوز. WAW لا يملك مترجم سكربتات (السكربتات داخل fastfiles).
    - التفاصيل في `source/docs/mods.md` (قسم World at War)، ونص «التعديلات» في التطبيق بـ 14 لغة.
    - **مُتحقَّق على الهاتف:** تنفيذي معدَّل (بايت في الترويسة) → إعادة بناء → شاشة العنوان 60 FPS؛ تعديل تجريبي بـ `dvar_defaults.cfg` → `mods: testmod replaces the game's file dvar_defaults.cfg` والقائمة الرئيسية تعمل.
+7. **شاشة التعديلات المكتملة** (v0.1.20–v0.1.21):
+   - قائمة المودات في `game/mods` بصفوف، ومود واحد مفعّل في المرة (نقرة على الصف)، والتغيير يدخل اللعبة عند بدئها من جديد.
+   - **تثبيت مود من الهاتف:** مجلد كامل أو **أرشيف zip** من متصفح الملفات (يَعْرض الأرشيفات لهذه الشاشة)، مع تخطي التنفيذيات وحماية من مسارات `..`.
+   - **`autoexec.cfg` للمود:** أسطر `set`/`seta` فقط تُدرج في كونسول اللعبة بعد بدئها بثوان (بعد ملفات config الخاصة بها حتى لا تُصفّرها) — `console::RunLater` في الـ Runtime.
+   - **تفاصيل وحذف المود** بالضغط الطويل: الملفات بالأنواع وعدد الأوامر وreadme، وزر حذف بتأكيد.
+   - **مُتحقَّق على الهاتف:** تثبيت zip بحوار إكمال سليم، حذف بتأكيد، وسلسلة autoexec كاملة من الملف إلى `Cbuf_AddText` (`console: queued "seta cg_drawFPS \"1\"" at 5.12 s`).
 
 ## البناء
 
 ```bash
 cd source/android
-ANDROID_HOME=<sdk> JAVA_HOME=<jdk17> MW2_VERSION_CODE=119 MW2_VERSION_NAME="0.1.19" \
+ANDROID_HOME=<sdk> JAVA_HOME=<jdk17> MW2_VERSION_CODE=121 MW2_VERSION_NAME="0.1.21" \
   ./gradlew --no-daemon :app:assembleWawTu0Release -PwithoutBundledDriver=true
 ```
 

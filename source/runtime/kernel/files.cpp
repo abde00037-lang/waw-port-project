@@ -20,6 +20,7 @@
 #include "../diagnostics.h"
 #include "../env.h"
 #include "../log.h"
+#include "../console.h"
 #include "../movie_trace.h"
 #include "../title_pulse.h"
 
@@ -318,6 +319,35 @@ namespace
                     LOGW("mods: %s has %zu script file(s): World at War runs only compiled scripts, and its scripts come inside "
                          "fastfiles; a .gsc here is not compiled (this title has no script compiler)", name.c_str(), scripts);
                 out.push_back({ name, folder, count });
+
+                // The mod's autoexec.cfg: settings of the player's own, queued
+                // for the title's console (console.cpp). Only `set` and `seta`
+                // are taken -- a dvar a mod sets, and nothing that runs, loads
+                // or leaves -- and they are queued a few seconds out, so they
+                // land after the title's own config files have run (theirs
+                // would come after an earlier command and reset what it set).
+                std::ifstream autoexec(folder / "autoexec.cfg");
+                unsigned queued = 0;
+                while (autoexec && queued < 64)
+                {
+                    std::string command;
+                    std::getline(autoexec, command);
+                    const size_t first = command.find_first_not_of(" \t\r\n");
+                    if (first == std::string::npos || command[first] == '#') continue;
+                    command = command.substr(first, command.find_last_not_of(" \t\r\n") - first + 1);
+                    if (command.rfind("set ", 0) != 0 && command.rfind("seta ", 0) != 0) continue;
+                    if (command.size() > 190)
+                    {
+                        LOGW("mods: %s's autoexec line %u is too long (a command is at most 190)", name.c_str(), queued + 1);
+                        continue;
+                    }
+                    console::RunLater(3.0 + queued * 0.1, command.c_str());
+                    LOGI("mods: %s's autoexec: %s", name.c_str(), command.c_str());
+                    queued++;
+                }
+                if (queued) LOGI("mods: %s queued %u autoexec command(s)", name.c_str(), queued);
+                else if (autoexec || fs::exists(folder / "autoexec.cfg", ec))
+                    LOGI("mods: %s's autoexec.cfg has no set command to run", name.c_str());
             }
             return out;
         }();

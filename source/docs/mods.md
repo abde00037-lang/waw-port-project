@@ -50,11 +50,22 @@ the Modern Warfare 3 mods above:
 | `mp_my_map.ff`, `mp_my_map_load.ff`, `mp_my_map_patch.ff` | a map of the mod's own, loaded with the console's `map`/`devmap` |
 | `highmip/...`, `sfx/...`, `stream/...` | replaces a raw file of the game (textures, sounds, streams) |
 | `dvar_defaults.cfg`, any other raw file | replaces that raw file the game reads |
+| `autoexec.cfg` | `set`/`seta` lines only, at most 64 of at most 190 characters: queued for the title's console a few seconds in (after the title's own config files have run, whose stock defaults would come after an earlier command and reset what it set). The log says each line and the count: `mods: <name>'s autoexec: <command>`, `mods: <name> queued <n> autoexec command(s)` |
 | a `.gsc` | not compiled here: the log says so and the game's own script is used |
 
 - A mod is on when `mods.txt` names its folder (lines starting with `#` are
-  comments); nothing is read from a folder `mods.txt` does not name. When two
-  mods hold the same file, the one listed first wins.
+  comments); nothing is read from a folder `mods.txt` does not name. The
+  basic mods screen on the phone keeps that file to one name: one mod is on
+  at a time, and a change there is in the game when it starts again. When
+  two mods hold the same file, the one listed first wins.
+- On Android the launcher's MODS entry (World at War) is that screen
+  (`ModsActivity`): the mods in `game/mods` as rows, one on at a time (a
+  row's dot filled; the first row is no mod at all), a mod installed in
+  whole from the phone's storage (its folder, or a zip archive — the file
+  browser lists archives for this screen), a mod's details and its removal
+  on a long press (its files by kind, the autoexec's command count, a
+  readme it carries), and the note that a change is in the game when it
+  starts again — the game reads `mods.txt` once, at its start.
 - A mod's file is looked up before the game's own file on every read-only
   device (the disc, the title update's `update:` drive and the map packs'
   `mappack*:` drives), so a mod can replace a file of a map pack as well.

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One mod in the list: the dot that shows the one mod on, its name, and
+     what it holds. The row of the mod mods.txt names is drawn selected. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_card"
+    android:padding="10dp">
+
+    <View
+        android:id="@+id/mod_row_dot"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:background="@drawable/mod_dot_off"
+        android:contentDescription="@null" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/mod_row_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textColor="#F0EDE6"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textDirection="locale"
+            tools:text="my_mod" />
+
+        <TextView
+            android:id="@+id/mod_row_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="#9AA5B1"
+            android:textSize="11sp"
+            android:textDirection="locale"
+            tools:text="3 files · 1.2 MB" />
+    </LinearLayout>
+</LinearLayout>

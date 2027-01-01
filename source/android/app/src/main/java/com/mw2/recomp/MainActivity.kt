@@ -365,11 +365,18 @@ class MainActivity : PadActivity() {
         modsButton.setOnClickListener {
             select(modsButton)
             showDetail(getString(R.string.entry_mods), getString(if (Title.isWaw) R.string.mods_detail_waw else R.string.mods_detail_phone))
-            startActivity(
-                Intent(this, SettingsActivity::class.java).apply {
-                    putExtra(SettingsActivity.EXTRA_TAB, SettingsActivity.TAB_FILES)
-                },
-            )
+            // World at War's basic mods screen: one mod on at a time, chosen
+            // as a row, the change in the game at its next run. The other
+            // games' MODS entry is the files tab, as it was.
+            if (Title.isWaw) {
+                startActivity(Intent(this, ModsActivity::class.java))
+            } else {
+                startActivity(
+                    Intent(this, SettingsActivity::class.java).apply {
+                        putExtra(SettingsActivity.EXTRA_TAB, SettingsActivity.TAB_FILES)
+                    },
+                )
+            }
         }
         tu6Button.setOnClickListener {
             select(tu6Button)

@@ -9,6 +9,11 @@ namespace console
     void Pump(PPCContext& ctx, unsigned char* base);
     // Queues one command for the next pump, from any thread -- a key press.
     void RunNow(const char* text);
+    // Queues one command for [delay] seconds from now, from any thread: a
+    // mod's autoexec.cfg line, which must land after the title's own config
+    // files have run (theirs would come after an earlier command and reset
+    // what it set). The clock is the runtime's own, whatever queued first.
+    void RunLater(double delay, const char* text);
     // Takes back the commands RunNow queued with exactly this text that the pump
     // has not taken yet (the bound's `disconnect` of a spell the player ended by
     // coming back before the title polled its input); returns how many. Commands

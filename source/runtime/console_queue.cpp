@@ -73,6 +73,17 @@ void console::RunNow(const char* text)
     g_script.push_back(std::move(e));
 }
 
+void console::RunLater(double delay, const char* text)
+{
+    std::lock_guard g(g_lock);
+    if (!g_parsed) Parse();
+    Entry e;
+    e.at = SinceStart() + delay;
+    e.text = text;
+    e.now = true;
+    g_script.push_back(std::move(e));
+}
+
 unsigned console::Cancel(const char* text)
 {
     std::lock_guard g(g_lock);

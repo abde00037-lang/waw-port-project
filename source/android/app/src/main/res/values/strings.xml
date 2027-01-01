@@ -16,6 +16,29 @@
     <string name="entry_tu0">GET TU0 BUILD</string>
     <string name="mods_detail_phone">Extra maps, weapons and modes for this install\'s game version: their .ff, .pak and .bik files are copied into the game folder. Script mods (Modern Warfare 3) go in the game folder\'s mods folder, one folder per mod with its .gsc scripts, and run when mods.txt there lists the folder\'s name; remove the line to turn a mod off. Plugins for the console are left alone.</string>
     <string name="mods_detail_waw">Extra maps, weapons and modes for this install\'s game version: their .ff files go in the game folder or in a mod of your own. World at War compiles no scripts on the device: a mod is a folder in the game folder\'s mods folder holding the game\'s files as yours (maps, zones, configs), and it is on when mods.txt there lists its folder\'s name; remove the line to turn it off. When two mods hold the same file, the one listed first wins. Map packs and the title update are added from the DLC screen.</string>
+    <string name="mods_screen_active">On now: %1$s</string>
+    <string name="mods_screen_none">No mod is on</string>
+    <string name="mods_screen_restart">A change here is in the game when it starts again.</string>
+    <string name="mods_screen_no_mod">No mod</string>
+    <string name="mods_screen_no_mod_meta">The game\'s own files</string>
+    <string name="mods_screen_heading">Mods here</string>
+    <string name="mods_screen_empty">No mod is here yet: install one, or copy its folder into the game folder\'s mods folder with a file manager.</string>
+    <string name="mods_screen_kind">%1$d file(s) · %2$s</string>
+    <string name="mods_screen_installed">The mod is in as "%1$s". It is in the game when it starts again.</string>
+    <string name="mods_screen_installing">The mod is being copied… (%1$d file(s))</string>
+    <string name="mods_screen_hint">One mod is on at a time. World at War runs no script compiler, so a mod is files: fastfiles, textures, sounds, configs, and an autoexec.cfg of set commands. A change here is in the game when it starts again; hold a mod for its details and removal.</string>
+    <string name="mods_screen_installed_into">The mod is in as "%1$s" (%2$d file(s)). It is in the game when it starts again.</string>
+    <string name="mods_screen_details_files">Files: %1$d · %2$s</string>
+    <string name="mods_screen_details_kinds">fastfiles: %1$d · other files: %2$d</string>
+    <string name="mods_screen_details_gsc">%1$d script(s) a .gsc holds: World at War runs no script compiler, and its own script is used.</string>
+    <string name="mods_screen_details_commands">Start commands of autoexec.cfg: %1$d</string>
+    <string name="mods_screen_details_readme">The mod says:</string>
+    <string name="mods_screen_details_title">Mod: %1$s</string>
+    <string name="mods_screen_delete">Delete the mod</string>
+    <string name="mods_screen_delete_confirm">Delete the mod "%1$s" with every file of it? There is no going back.</string>
+    <string name="mods_screen_empty_source">Nothing to copy: the folder (or the archive) holds no file.</string>
+    <string name="mods_screen_missing">On now: %1$s (its folder is not here)</string>
+    <string name="mods_screen_pick_folder_or_zip">Pick a mod\'s folder, or a zip archive of it.</string>
     <string name="tu6_detail_phone">Title Update 6, which mods need, as its own app beside this one (MW2 Campaign TU6 / MW2 Multiplayer TU6) on the releases page. TU6 plays only with TU6, never with this disc-version (TU0) build. The TU6 app installs from the same disc, then downloads the update itself.</string>
     <string name="tu0_detail_phone">The disc-version build, which phones and crossplay started with, as its own app beside this one on the releases page. It plays only with disc-version copies, never with this title-update one.</string>
     <string name="tu6_same_version">Same-version rule: TU0 plays only with TU0, TU6 only with TU6.</string>
@@ -177,6 +200,7 @@
     <!-- the file browser -->
     <string name="use_this_folder">Use this folder</string>
     <string name="browser_hint">Tap a disc image (.iso) to choose it. “Use this folder” is for the folder the images are in, or one holding a disc\'s extracted files.</string>
+    <string name="browser_hint_mods">Tap a mod\'s folder or a .zip archive to install it as a mod; “Use this folder” installs the open folder as it is.</string>
     <string name="allow_storage">Allow storage access</string>
     <string name="storage_explained">Android only lets an app read files outside its own folder once you allow it. Without that, use “Choose with the Files app”, which needs no permission, or put the disc image in Android/data/%1$s/files and pick it from there.</string>
     <string name="up_one">..  (up one)</string>
