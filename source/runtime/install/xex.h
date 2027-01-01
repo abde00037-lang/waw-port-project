@@ -26,4 +26,10 @@ namespace install::xex
     // False, with `error` saying why, for anything but encryption none/normal
     // and compression none/basic -- all the disc and a patched executable use.
     bool Image(const std::vector<uint8_t>& file, std::vector<uint8_t>& image, std::string& error);
+
+    // Whether the file is an executable a title update made (or one packed the
+    // same way): stored as it is, neither encrypted nor compressed, which the
+    // disc's executables never are. World at War takes such a file as it is
+    // and applies the update's patch only to one that is not.
+    bool UpdateMade(const std::vector<uint8_t>& file);
 }

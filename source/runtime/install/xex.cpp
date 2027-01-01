@@ -62,6 +62,15 @@ bool install::xex::Header(const std::vector<uint8_t>& file, std::vector<uint8_t>
 }
 
 
+bool install::xex::UpdateMade(const std::vector<uint8_t>& file)
+{
+    std::map<uint32_t, uint32_t> headers;
+    if (!Headers(file, headers)) return false;
+    const auto format = headers.find(kFileFormatInfo);
+    if (format == headers.end() || size_t(format->second) + 8 > file.size()) return false;
+    return Be16(file, format->second + 4) == 0 && Be16(file, format->second + 6) == 0;
+}
+
 bool install::xex::Image(const std::vector<uint8_t>& file, std::vector<uint8_t>& image, std::string& error)
 {
     std::map<uint32_t, uint32_t> headers;

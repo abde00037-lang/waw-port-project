@@ -96,8 +96,13 @@ object GameBuild {
         private val earlierAbis: List<String> = strings(json, "earlierAbis")
         val title: Title? = Title.carried.firstOrNull { it.library == library }
 
-        /** Whether this app's runtime takes a library that states [statement]. */
-        fun takes(statement: String?): Boolean = statement == expectedAbi || statement in earlierAbis
+        /**
+         * Whether this app's runtime takes a library that states [statement].
+         * World at War is ready for mods: its executable may be modified and recompile to a
+         * tree of its own, whose statement is taken as it is (the statement is still written,
+         * and the runtime still logs it).
+         */
+        fun takes(statement: String?): Boolean = Title.isWaw || statement == expectedAbi || statement in earlierAbis
     }
 
     class Kit(json: JSONObject) {
@@ -234,7 +239,44 @@ object GameBuild {
      * or on a PC.
      */
     fun wanted(context: Context): List<KitTitle> =
-        kit(context)?.titles.orEmpty().filter { needed(context, it) && !GameLibrary.current(context, it.library) }
+        kit(context)?.titles.orEmpty().filter { title ->
+            needed(context, title) && (!GameLibrary.current(context, title.library) || (Title.isWaw && executableChanged(context, title)))
+        }
+
+    /**
+     * World at War is ready for mods: whether the executable [title] is built from is not the one
+     * its game code was last built from. The executable is the kept disc executable, or for a
+     * title the update makes, the one made from it; a patched XEX put in the game folder (its size
+     * or time differs from the one taken) or a new title update package changes it, and the code
+     * is built again from it.
+     */
+    private fun executableChanged(context: Context, title: KitTitle): Boolean {
+        val kit = kit(context) ?: return false
+        val disc = fromDisc(kit).firstOrNull { it.executable == title.executable } ?: return false
+        if (gameFolderChanged(context, disc)) return true
+        val exe = if (title.fromUpdate) executable(context, title) else kept(context, disc)
+        if (!exe.isFile) return title.fromUpdate
+        val note = File(GameLibrary.built(context, title.library).path + ".exe")
+        val stamp = "${exe.length()} ${exe.lastModified()}"
+        return try { !note.isFile || note.readText().trim() != stamp } catch (_: IOException) { true }
+    }
+
+    /** Whether the game folder's copy of [from] is not the one the kept copy was taken from: its size or time differs. */
+    private fun gameFolderChanged(context: Context, from: FromDisc): Boolean {
+        val folder = Prefs(context).gameDirectory
+        if (folder.isEmpty()) return false
+        val source = File(folder, from.executable)
+        if (!source.isFile) return false
+        val keptFile = kept(context, from)
+        val stamp = "${source.length()} ${source.lastModified()}"
+        val note = File(keptFile.path + ".from")
+        if (!note.isFile) {
+            // Taken from a disc image before, or by an older app: what the game folder has now is taken as what it was.
+            try { keptFile.parentFile?.mkdirs(); note.writeText(stamp) } catch (_: IOException) {}
+            return false
+        }
+        return try { note.readText().trim() != stamp } catch (_: IOException) { true }
+    }
 
     /**
      * Whether there is game code here that this version of the app no longer
@@ -282,6 +324,16 @@ object GameBuild {
         }
     }
 
+    /** Whether [file] begins as an Xbox 360 executable ("XEX2"), whatever its bytes after that. */
+    private fun isXex(file: File): Boolean = try {
+        file.inputStream().use { input ->
+            val head = ByteArray(4)
+            input.read(head) == 4 && head.contentEquals("XEX2".toByteArray(Charsets.ISO_8859_1))
+        }
+    } catch (_: IOException) {
+        false
+    }
+
     /**
      * Whether [file] is the executable of a build [from] names. With
      * [trustSidecar] the note [take] left is believed as long as the file is
@@ -295,6 +347,10 @@ object GameBuild {
      */
     internal fun isKept(file: File, from: FromDisc, trustSidecar: Boolean): Boolean {
         if (!file.isFile) return false
+        // World at War is ready for mods: an executable is kept and taken as it is, modified or
+        // not, and only its XEX header is asked for. The checks that held it to a SHA-256 of a
+        // retail build are off.
+        if (Title.isWaw) return isXex(file)
         // Taken before the hash, so that a file written during it is not given a note for its new state.
         val size = file.length()
         val modified = file.lastModified()
@@ -367,7 +423,11 @@ object GameBuild {
                     }
                 }
                 verified = digest.digest().joinToString("") { "%02x".format(Locale.US, it) }
-                if (verified !in title.sha256) {
+                // World at War is ready for mods: any Xbox 360 executable is taken, modified or
+                // not; the hash and version checks that refused another build are off.
+                if (Title.isWaw) {
+                    if (!isXex(partial)) throw DiscRefusal.NotThisGame("${title.executable} is not an Xbox 360 executable")
+                } else if (verified !in title.sha256) {
                     val found = XexHeader.version(partial)
                     throw when {
                         found == null -> DiscRefusal.NotThisGame("${title.executable} is not an Xbox 360 executable")
@@ -468,6 +528,26 @@ object GameBuild {
         for (title in fromDisc(kit)) {
             val file = File(gameDirectory, title.executable)
             file.inputStream().channel.use { take(kept(context, title), title, it, 0, file.length()) }
+            // What the game folder's file was when it was taken: a later change (a patched XEX) is seen.
+            try { File(kept(context, title).path + ".from").writeText("${file.length()} ${file.lastModified()}") } catch (_: IOException) {}
+        }
+    }
+
+    /**
+     * World at War is ready for mods: takes the game folder's executables again when one differs
+     * from the kept copy (a patched XEX), so the game code is built from what is there now.
+     */
+    private fun syncGameFolder(context: Context) {
+        val kit = kit(context) ?: return
+        val folder = Prefs(context).gameDirectory
+        if (folder.isEmpty()) return
+        val changed = fromDisc(kit).any { from ->
+            val source = File(folder, from.executable)
+            val keptFile = kept(context, from)
+            source.isFile && (!keptFile.isFile || sha256(source) != sha256(keptFile))
+        }
+        if (changed) try { takeFromGameFolder(context, folder) } catch (error: IOException) {
+            logLine(context, "build: the game folder's executables were not taken again: ${error.message}")
         }
     }
 
@@ -562,14 +642,16 @@ object GameBuild {
         }
         val target = executable(context, title)
         val note = File(target.path + ".from")
-        fun stamp(update: File) = "${update.name}|${update.length()}|${update.lastModified()}"
+        val disc = kept(context, fromDisc(kit).first { it.executable == title.executable })
+        // World at War is ready for mods: the disc's executable is part of what the update's
+        // executable is made from, so a modified one makes it again.
+        fun stamp(update: File) = "${update.name}|${update.length()}|${update.lastModified()}|${sha256(disc)}"
         val made = try {
             target.isFile && note.readText() in updates.map { stamp(it) }
         } catch (_: IOException) {
             false
         }
         if (made) return
-        val disc = kept(context, fromDisc(kit).first { it.executable == title.executable })
         // The launcher has loaded the runtime by now, but a build the system
         // started again by itself runs before any screen of the app.
         if (!NativeBridge.load(Title.carried.first())) throw Failure(NativeBridge.loadError().orEmpty())
@@ -772,7 +854,10 @@ object GameBuild {
         if (made != title.expectedAbi) {
             // The first line the two differ in, by its name, as the runtime would say it.
             val different = made.lines().zip(title.expectedAbi.lines()).firstOrNull { it.first != it.second }?.first?.substringBefore(' ')
-            throw Failure(context.getString(R.string.build_statement_differs, title.library, different ?: "statement"))
+            // World at War is ready for mods: a modified executable recompiles to a tree of its
+            // own, and the app takes it as it is (the runtime takes its library too).
+            if (!Title.isWaw) throw Failure(context.getString(R.string.build_statement_differs, title.library, different ?: "statement"))
+            logLine(context, "build: ${title.library}: the tree is not the one the app was built with (${different ?: "statement"} differs); taken as it is (World at War, mods)")
         }
         treeHashes(tree).writeText(lines)
         treeMark(tree).writeText(made)
@@ -1080,6 +1165,7 @@ object GameBuild {
         if (titles.isEmpty()) return
 
         progress = Progress(running = true, step = Step.PREPARE)
+        if (Title.isWaw) syncGameFolder(context)
         if (!findExecutables(context, verify = true)) throw Failure(context.getString(R.string.build_executables_missing))
         titles.filter { it.fromUpdate }.forEach { makeFromUpdate(context, kit, it) }
         lap("executables")
@@ -1101,7 +1187,9 @@ object GameBuild {
             progress = Progress(running = true, step = Step.RECOMPILE, library = title.library, done = index, total = titles.size)
             val tree = File(root, title.tree)
             val whole = try {
-                treeMark(tree).readText() == title.expectedAbi && treeHashes(tree).isFile
+                // World at War is ready for mods: a tree made from a modified executable states a code
+                // hash of its own, and is whole when its mark and its list of files are there.
+                (Title.isWaw || treeMark(tree).readText() == title.expectedAbi) && treeHashes(tree).isFile
             } catch (_: IOException) {
                 false
             }
@@ -1128,9 +1216,12 @@ object GameBuild {
                     hashes.getValue("ppc_context.h") + sharedHeaderApart(tree) + memoryHook).joinToString("\n"),
             )
             val statement = File(folder, "game_abi.cpp")
+            // World at War is ready for mods: the statement the library carries is the one of the tree
+            // it was recompiled from (a modified executable makes another tree), else the recorded one.
+            val abi = if (Title.isWaw) treeMark(tree).takeIf { it.isFile }?.readText() ?: title.expectedAbi else title.expectedAbi
             statement.writeText(
                 "// The statement of what this library was built against (cmake/game_abi.cmake).\n" +
-                    "extern \"C\" __attribute__((visibility(\"default\"))) const char mw2_game_abi[] = R\"abi(${title.expectedAbi})abi\";\n",
+                    "extern \"C\" __attribute__((visibility(\"default\"))) const char mw2_game_abi[] = R\"abi($abi)abi\";\n",
             )
             val files = sources(tree) + File(tree, "ppc_func_mapping.cpp") + statement + kit.extraSources.map { File(root, it) }
             val mine = files.map { file ->
@@ -1154,7 +1245,14 @@ object GameBuild {
             before += mine.size
             lap("compile ${title.library}")
             progress = Progress(running = true, step = Step.LINK, library = title.library, done = before, total = all)
-            link(context, kit, toolchain, title, objects.getValue(title.library), title.expectedAbi)
+            val abi = if (Title.isWaw) treeMark(File(root, title.tree)).takeIf { it.isFile }?.readText() ?: title.expectedAbi else title.expectedAbi
+            link(context, kit, toolchain, title, objects.getValue(title.library), abi)
+            // World at War: what executable this library was built from, so a changed one is seen.
+            if (Title.isWaw) try {
+                val exe = if (title.fromUpdate) executable(context, title) else kept(context, fromDisc(kit).first { it.executable == title.executable })
+                File(GameLibrary.built(context, title.library).path + ".exe").writeText("${exe.length()} ${exe.lastModified()}")
+            } catch (_: IOException) {
+            }
             lap("link ${title.library}")
             // The tree is a hundred megabytes and more a title, and of no use
             // once the library is in place; the objects are what the next

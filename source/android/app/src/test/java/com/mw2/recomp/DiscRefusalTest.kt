@@ -6,6 +6,8 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Assume.assumeFalse
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -96,6 +98,12 @@ class DiscRefusalTest {
 
     private fun kept() = folder.newFolder()
 
+    /**
+     * World at War is ready for mods: its executable is taken whatever it is, so the refusals
+     * and the notes of the other games are not its own (the two tests below are).
+     */
+    private fun notModsReady() = assumeFalse("World at War takes any Xbox 360 executable (mods)", Title.isWaw)
+
     /** What taking [titles] from [image] throws; fails when it throws nothing. */
     private fun refusal(
         image: File,
@@ -146,6 +154,7 @@ class DiscRefusalTest {
 
     @Test
     fun aKeptExecutableIsTakenOnItsNoteWhileItIsAsItWas() {
+        notModsReady()
         val (title, file, _) = takenOne()
         assertTrue(GameBuild.isKept(file, title, trustSidecar = true))
         // Believed: a note that says what the file is, and that is of its size and time, is not checked by
@@ -159,6 +168,7 @@ class DiscRefusalTest {
 
     @Test
     fun anExecutableChangedAfterItsNoteWasWrittenIsCaughtWhateverItsSize() {
+        notModsReady()
         val (title, file, game) = takenOne()
         val written = file.lastModified()
         // Another build's bytes, the same size: the note says the file is the supported one.
@@ -179,6 +189,7 @@ class DiscRefusalTest {
 
     @Test
     fun theBuildReadsTheExecutableWhateverItsNoteSays() {
+        notModsReady()
         val (title, file, game) = takenOne()
         val written = file.lastModified()
         // The one change a note cannot see: the same size, and the time put back by whoever changed it. The
@@ -193,6 +204,7 @@ class DiscRefusalTest {
 
     @Test
     fun anExecutableKeptBeforeNotesWasHashedOnceAndThenHasOne() {
+        notModsReady()
         val (title, file, game) = takenOne()
         GameBuild.sidecar(file).delete()
         assertTrue(GameBuild.isKept(file, title, true))
@@ -211,6 +223,7 @@ class DiscRefusalTest {
 
     @Test
     fun aNoteLeftBehindIsReplacedByTheNewOneAndARefusedDiscLeavesWhatWasKept() {
+        notModsReady()
         val game = xex(10, 4096)
         val title = title(game, listOf(10))
         val into = kept()
@@ -250,6 +263,7 @@ class DiscRefusalTest {
 
     @Test
     fun ofSeveralRefusedExecutablesTheFirstListedIsToldAndNoCopyIsLeftWriting() {
+        notModsReady()
         val first = xex(21, 3000)
         val second = xex(22, 3000)
         val good = xex(10, 9_000_000)
@@ -434,6 +448,7 @@ class DiscRefusalTest {
 
     @Test
     fun aDiscOfAnotherVersionNamesTheVersionFoundAndTheOneSupported() {
+        notModsReady()
         val image = disc("default.xex" to xex(21))
         val refused = refusal(image, listOf(title(xex(10), listOf(10))))
         assertTrue(refused is DiscRefusal.UnsupportedVersion)
@@ -446,6 +461,7 @@ class DiscRefusalTest {
 
     @Test
     fun aVersionTheKitDoesNotKnowIsStillNamed() {
+        notModsReady()
         val image = disc("default.xex" to xex(21))
         val refused = refusal(image, listOf(title(xex(10), emptyList()))) as DiscRefusal.UnsupportedVersion
         assertEquals(21L, refused.found)
@@ -454,6 +470,7 @@ class DiscRefusalTest {
 
     @Test
     fun anExecutableOfTheSupportedVersionThatIsNotTheDiscsIsAltered() {
+        notModsReady()
         // Version 10 is the supported one, so it is not another edition of the disc: the bytes are not the disc's.
         val image = disc("default.xex" to xex(10, 8))
         val refused = refusal(image, listOf(title(xex(10), listOf(10))))
@@ -554,6 +571,41 @@ class DiscRefusalTest {
     fun aFileThatIsNoDiscOfTheGameKeepsTheOldSentence() {
         assertEquals(R.string.setup_disc_not_image, said(DiscRefusal.NotThisGame("no")).id)
         assertEquals(R.string.setup_disc_not_on_device, said(DiscRefusal.Unreadable(DiscRefusal.Reason.NOT_SEEKABLE, IOException("ESPIPE"))).id)
+    }
+
+    // ---- World at War is ready for mods ---------------------------------------
+
+    @Test
+    fun worldAtWarTakesAnExecutableOfAnotherVersionOrNotTheDiscs() {
+        assumeTrue("only the World at War app takes modified executables", Title.isWaw)
+        // Another version, and the supported version with other bytes: both are taken as they are.
+        for (other in listOf(xex(21, 3000), xex(10, 8))) {
+            val into = kept()
+            channel(disc("default.xex" to other)).use { GameBuild.takeAll(it, listOf(title(xex(10), listOf(10)))) { t -> File(into, t.executable) } }
+            assertEquals(sha256(other), sha256(File(into, "default.xex").readBytes()))
+        }
+        // What is not an Xbox 360 executable is still refused.
+        val image = disc("default.xex" to "not an executable".toByteArray())
+        assertTrue(refusal(image, listOf(title(xex(10), listOf(10)))) is DiscRefusal.NotThisGame)
+    }
+
+    @Test
+    fun worldAtWarKeepsAModifiedExecutableWhateverItsNoteSays() {
+        assumeTrue("only the World at War app takes modified executables", Title.isWaw)
+        val (title, file, game) = takenOne()
+        assertTrue(GameBuild.isKept(file, title, trustSidecar = true))
+        assertTrue(GameBuild.isKept(file, title, trustSidecar = false))
+        // Other bytes, another size: still an Xbox 360 executable, and taken as it is.
+        val other = game.copyOf().also { it[it.size - 1] = (it[it.size - 1] + 1).toByte() }
+        file.writeBytes(other)
+        file.setLastModified(file.lastModified() + 5000)
+        assertTrue(GameBuild.isKept(file, title, trustSidecar = true))
+        assertTrue(GameBuild.isKept(file, title, trustSidecar = false))
+        file.appendBytes(byteArrayOf(0))
+        assertTrue(GameBuild.isKept(file, title, trustSidecar = false))
+        // A file that is no executable is not kept.
+        file.writeBytes("not an executable".toByteArray())
+        assertFalse(GameBuild.isKept(file, title, trustSidecar = false))
     }
 
     // ---- the log --------------------------------------------------------------

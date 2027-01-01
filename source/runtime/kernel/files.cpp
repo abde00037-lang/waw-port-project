@@ -31,6 +31,7 @@
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
 #include <map>
 #include <mutex>
 #include <string>
@@ -256,6 +257,73 @@ namespace
     {
         return !fs::path(component).has_root_path();
     }
+
+#if defined(WAW_TITLE)
+    // World at War's mods folder: the folders mods.txt names, each a tree of files of the
+    // player's own laid over the game's read-only devices (docs/mods.md).
+    //
+    //   <game>/mods/mods.txt        the mods that are on, one folder name a line
+    //   <game>/mods/<name>/...      a file here stands for the game's file of its path:
+    //       patch_mp.ff               replaces the multiplayer's patch zone
+    //       mp_my_map.ff              a map of the mod's own, loaded with devmap mp_my_map
+    //       zone/english/common.ff    replaces a zone of the disc
+    //
+    // World at War's mods are fastfiles: the title has no script compiler of its own, and
+    // its scripts come compiled inside the fastfiles, so a mod's scripts travel in them. A
+    // folder not named in mods.txt is not read, and an earlier mod's file wins.
+    struct ModFolder
+    {
+        std::string name;
+        fs::path folder;
+        size_t files = 0;
+    };
+
+    const std::vector<ModFolder>& ModFolders()
+    {
+        static const std::vector<ModFolder> folders = [] {
+            std::vector<ModFolder> out;
+            const fs::path root = GameRoot() / "mods";
+            std::ifstream list(root / "mods.txt");
+            if (!list) return out;
+            std::string line;
+            while (std::getline(list, line))
+            {
+                const size_t first = line.find_first_not_of(" \t\r\n");
+                if (first == std::string::npos || line[first] == '#') continue;
+                const std::string name = line.substr(first, line.find_last_not_of(" \t\r\n") - first + 1);
+                if (name.find_first_of("/\\") != std::string::npos || name == "." || name == "..")
+                {
+                    LOGW("mods: \"%s\" in mods.txt is not a folder's name", name.c_str());
+                    continue;
+                }
+                const fs::path folder = root / name;
+                std::error_code ec;
+                if (!fs::is_directory(folder, ec))
+                {
+                    LOGW("mods: mods.txt names \"%s\", and there is no such folder in %s", name.c_str(), root.string().c_str());
+                    continue;
+                }
+                size_t count = 0, scripts = 0;
+                for (fs::recursive_directory_iterator it(folder, ec), end; !ec && it != end; it.increment(ec))
+                {
+                    if (!it->is_regular_file(ec)) continue;
+                    count++;
+                    const std::string file = it->path().filename().string();
+                    if (file.size() > 4 && (file.compare(file.size() - 4, 4, ".gsc") == 0 ||
+                                            file.compare(file.size() - 7, 7, ".gscbin") == 0))
+                        scripts++;
+                }
+                LOGI("mods: %s is on, %zu file(s)", name.c_str(), count);
+                if (scripts)
+                    LOGW("mods: %s has %zu script file(s): World at War runs only compiled scripts, and its scripts come inside "
+                         "fastfiles; a .gsc here is not compiled (this title has no script compiler)", name.c_str(), scripts);
+                out.push_back({ name, folder, count });
+            }
+            return out;
+        }();
+        return folders;
+    }
+#endif
 
     // One path component at a time.
     bool ResolveInsensitive(const fs::path& root, const std::string& relative, fs::path& out)
@@ -708,6 +776,35 @@ namespace
         // A mods directory laid over the read-only devices, and only when
         // MW2_MOD_DIR names one: nothing beside the game is picked up unasked.
         static const char* const modDir = env::Text("MW2_MOD_DIR");
+#if defined(WAW_TITLE)
+        // World at War's mods: the folders mods.txt names, laid over the read-only devices.
+        // A mod's file stands for the game's file of its path; an earlier mod's wins.
+        if (!writable && !relative.empty())
+        {
+            if (modDir)
+            {
+                const fs::path mods(modDir);
+                std::error_code ec;
+                if (fs::is_directory(mods, ec) && ResolveInsensitive(mods, relative, resolved))
+                {
+                    LOGI("mods: %s replaces the game's file (MW2_MOD_DIR)", relative.c_str());
+                    existed = true;
+                }
+            }
+            else
+            {
+                for (const ModFolder& mod : ModFolders())
+                {
+                    if (ResolveInsensitive(mod.folder, relative, resolved))
+                    {
+                        LOGI("mods: %s replaces the game's file %s", mod.name.c_str(), relative.c_str());
+                        existed = true;
+                        break;
+                    }
+                }
+            }
+        }
+#else
         if (modDir && !writable && !relative.empty())
         {
             const fs::path mods(modDir);
@@ -715,6 +812,7 @@ namespace
             if (fs::is_directory(mods, ec))
                 existed = ResolveInsensitive(mods, relative, resolved);
         }
+#endif
         if (!existed)
             existed = !relative.empty() && !root.empty() && ResolveInsensitive(root, relative, resolved);
         if (const InVolumeFile found = existed ? InVolumeFile{} : InVolume(at, relative))

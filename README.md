@@ -33,12 +33,17 @@
    - شاشة **إضافة محتوى DLC** جديدة: عمودان (الحالة والأزرار | بطاقات الحزم بأوسمة TU/MAP والاسم والنوع والحجم وملف العلامة)، ونصوص خاصة بـ WAW.
    - **مُتحقَّق على الهاتف:** `nazi_zombie_asylum` (Map Pack 1) و`nazi_zombie_sumpf` (Map Pack 2) و`nazi_zombie_factory` (Map Pack 3) مع تنفيذي الحملة المحدَّث، و`mp_subway`/`mp_drum` مع تنفيذي اللاعبين المحدَّث.
 5. **بناء بدون سائق Turnip المرفق** (`-PwithoutBundledDriver=true`) لأنه لشرائح Adreno فقط.
+6. **جاهز للمودات** (v0.1.17–v0.1.19):
+   - **إطفاء فحوص XEX لـ WAW:** يُقبل أي تنفيذي Xbox 360 (`XEX2`) معدَّلًا كان أو لا، بلا فحوص SHA-256 أو إصدار أو بيان ABI (في الـ Runtime والتطبيق معًا)؛ تنفيذي التحديث قد يكون رقعة اللاعب أيضًا. عند تغيّر التنفيذي في مجلد اللعبة يُعاد بناء الشجرة والمكتبات على الجهاز تلقائيًا من التنفيذي الجديد.
+   - **مجلد mods لـ WAW:** `<game>/mods/mods.txt` (اسم مجلد لكل سطر) و`<game>/mods/<name>/...`؛ ملفات التعديل (`.ff` خرائط/مناطق، `highmip/`، `sfx/`، `stream/`، إعدادات) تُقرأ مكان ملف اللعبة على القرص و`update:` و`mappack*:` قبل الأصل، والأول في القائمة يفوز. WAW لا يملك مترجم سكربتات (السكربتات داخل fastfiles).
+   - التفاصيل في `source/docs/mods.md` (قسم World at War)، ونص «التعديلات» في التطبيق بـ 14 لغة.
+   - **مُتحقَّق على الهاتف:** تنفيذي معدَّل (بايت في الترويسة) → إعادة بناء → شاشة العنوان 60 FPS؛ تعديل تجريبي بـ `dvar_defaults.cfg` → `mods: testmod replaces the game's file dvar_defaults.cfg` والقائمة الرئيسية تعمل.
 
 ## البناء
 
 ```bash
 cd source/android
-ANDROID_HOME=<sdk> JAVA_HOME=<jdk17> MW2_VERSION_CODE=116 MW2_VERSION_NAME="0.1.16" \
+ANDROID_HOME=<sdk> JAVA_HOME=<jdk17> MW2_VERSION_CODE=119 MW2_VERSION_NAME="0.1.19" \
   ./gradlew --no-daemon :app:assembleWawTu0Release -PwithoutBundledDriver=true
 ```
 

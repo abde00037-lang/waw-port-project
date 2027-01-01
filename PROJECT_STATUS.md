@@ -246,3 +246,40 @@
 - **نصوص:** 9 نصوص جديدة بـ 14 لغة (عنوان القائمة، نوعا الحزمة، الحالة الفارغة، و5 جمل حالة خاصة بـ WAW لا تذكر «Exo Zombies» ولا «اللاعبين فقط»)، ووسامان `translatable="false"`.
 - **الاختبار:** بُني APK v0.1.16 (116) وثُبّت على الهاتف؛ الشاشة تظهر بالعمودين والبطاقات الأربع (TU7 + MP1/2/3) والأوسمة والعلامات. اختبارات Kotlin: `LocaleResourcesTest` ناجح بعد إزالة الوسمين من الترجمات؛ 965 اختبارًا (الفشلان القديمان فقط: DeviceLostTest/PadButtonSwapTest).
 - **نُشر:** v0.1.16 في `abde00037-lang/waw-port-project` (مزامنة `source/` + التوثيق + اللقطات + Release بأصل `waw-recomp-v0.1.16.apk` وسطر `APK versionCode: 116`).
+
+
+## v0.1.17–v0.1.19 — WAW جاهز للمودات: إطفاء فحوص XEX + مجلد mods (2027-01-01 10:55)
+
+**الهدف (طلب المستخدم):** إطفاء أنظمة حماية XEX لـ WAW (فحوص البصمة/الإصدار/ABI) وتجهيز اللعبة للمودات بشكل كامل مثل MW3.
+
+### ما تغيّر (التغيير كله `#if defined(WAW_TITLE)` — بقية الألعاب كما هي)
+1. **`runtime/install/install.cpp`:**
+   - `IsUpdateImage`: لـ WAW لا تُفحص SHA-256 لصورة التنفيذي التي تصنعها رقعة التحديث (تُقبل كما هي).
+   - `LoadImageFile` (WAW + `MW2_UPDATE_MADE_EXECUTABLE`): تنفيذي مجلد اللعبة يُؤخذ كما هو إن كان من صنع تحديث (`xex::UpdateMade`)، وإلا تُطبَّق عليه رقعة `default.xexp`/`default_mp.xexp` من `dlc/` بلا فحص hash للقرص.
+   - فحص `kSha256` للتنفيذي المثبَّت أُطفئ لـ WAW؛ تثبيت القرص/المجلد يقبل أي XEX2.
+   - `ApplyTitleUpdate`: لا hash متوقَّع لصورة التحديث لـ WAW (الرقعة قد تكون رقعة اللاعب).
+2. **`runtime/install/xex.cpp`/`xex.h`:** `install::xex::UpdateMade(file)` — يفحص ترويسة `FileFormatInfo` (تشفير 0 وضغط 0 = ملف مخزَّن كما هو، وهو ما يصنعه تحديث).
+3. **`runtime/android/game_library.cpp`:** لـ WAW لا يُرفض الـ Runtime إذا اختلف بيان ABI للمكتبة (شجرة من تنفيذي معدَّل لها بصمة خاصة)؛ يُسجَّل البيان فقط.
+4. **`GameBuild.kt`:**
+   - `takes(statement)` و`isKept` و`take`: لـ WAW يُقبل أي ملف يبدأ بـ `XEX2` (بلا hash/إصدار)، ولا ملاحظة `.sha` مطلوبة.
+   - `wanted`/`executableChanged`/`gameFolderChanged`/`syncGameFolder`: إذا تغيّر تنفيذي مجلد اللعبة (حجم/وقت) أو تغيّر التنفيذي الذي بُني منه الكود (ملاحظة `.exe` بجانب المكتبة، و`.from` بجانب المنسوخ) تُعاد إعادة الترجمة والبناء تلقائيًا من التنفيذي الجديد.
+   - `makeFromUpdate`: بصمة `default.xexp` تشمل الآن hash تنفيذي القرص (تغيير القرص يعيد صناعة تنفيذي التحديث).
+   - `recompile`/`run`: لـ WAW يُقبل بيان `generated-code` مختلف (الشجرة من تنفيذي معدَّل) ويُكتب في `game_abi.cpp` بيان الشجرة الفعلي؛ الرسالة تُسجَّل في تقرير البناء: `build: <lib>: the tree is not the one the app was built with (generated-code differs); taken as it is (World at War, mods)`.
+5. **`runtime/kernel/files.cpp`:** مجلد mods لـ WAW: `<game>/mods/mods.txt` (اسم مجلد لكل سطر، `#` تعليق) و`<game>/mods/<name>/...` تُطابق مسار الملف المطلوب من أي جهاز قراءة فقط (d: القرص، update: التحديث، mappack1-3:) قبل ملف اللعبة؛ الأول في القائمة يفوز؛ لا يُقرأ مجلد غير مذكور. `MW2_MOD_DIR` يعمل أيضًا. سطور السجل: `mods: <name> is on, N file(s)` و`mods: <name> replaces the game's file <path>`. ملف `.gsc` في تعديل يُسجَّل تحذيرًا (WAW لا يملك مترجم سكربتات؛ السكربتات داخل fastfiles).
+6. **واجهة/نصوص:** `mods_detail_waw` جديد بـ 14 لغة و`MainActivity` يستعمله عندما `Title.isWaw` (يشرح: ملفات `.ff`/mods، لا مترجم سكربتات، mods.txt، الأول يفوز، DLC من شاشة DLC).
+7. **`docs/mods.md`:** قسم كامل لـ World at War (الجدول، المسارات، السجل، ما تم التحقق منه).
+
+### الاختبارات
+- **بناء Release v0.1.19 (code 119):** BUILD SUCCESSFUL في 12m25s؛ APK 10.5 MB، وlibwaw.so/libwawtu7.so يحويان كود مجلد mods (تحقق `strings`: `is on, %zu file(s)` و`replaces the game's file`).
+- **اختبارات Kotlin:** 967 اختبارًا، **2 فشل قديمان فقط** (DeviceLostTest، PadButtonSwapTest من تخطيط القائمة المخصص)؛ أُضيف اختباران لسلوك WAW (`worldAtWarTakesAnExecutableOfAnotherVersionOrNotTheDiscs`، `worldAtWarKeepsAModifiedExecutableWhateverItsNoteSays`) وحُرست اختبارات الرفض/الملاحظات القديمة بـ `assumeFalse(Title.isWaw)` (تسري على بقية الألعاب)؛ `LocaleResourcesTest` ناجح.
+- **على الهاتف (Infinix X6885، Android 16):**
+  - **v0.1.18 (code 118) — تنفيذي XEX معدَّل:** أُعدّل بايت واحد في حشوة ترويسة `default.xex` (`_mod_default.xex`، البايت 20760) ودُفع لمجلد اللعبة؛ التطبيق أخذ التنفيذي (بلا hash)، أعاد بناء الشجرة والمكتبات على الجهاز (`build: waw/wawtu7: the tree is not the one the app was built with (generated-code differs); taken as it is (World at War, mods)`، `recompile waw 34.9s`، `wawtu7 35.0s`، البناء 105.8s ثم 117.6s/130.7s)، ثم شُغّل اللعبة: `game library: built against ... generated-code 64bc61e8…`، `loaded 50593792 bytes at guest 82000000`، `function table: 22344 entries`، ووصلت إلى شاشة «Press START» بمعدل 60 FPS بلا أخطاء (لقطة: `screenshots/modified-xex-title-v0.1.18.png`).
+  - أُعيدت النسخة الأصلية لـ `default.xex` (hash `a2ab3112…`) وأُعيد البناء (`generated-code d95b7c0c…`) واللعبة تعمل عاديًا.
+  - **v0.1.19 (code 119) — مجلد mods:** `files/game/mods/testmod/dvar_defaults.cfg` + `mods.txt` يحوي `testmod`، ثم تشغيل الحملة: السجل `mods: testmod is on, 1 file(s)` (2.848s) ثم `mods: testmod replaces the game's file dvar_defaults.cfg` (89.954s) — واللعبة وصلت إلى القائمة الرئيسية (SOLO/COOPERATIVE CAMPAIGN/NAZI ZOMBIES/...) بلا أخطاء.
+  - **اختبار سلبي:** حُذف `mods.txt` وبقي مجلد `testmod` → لا سطر `mods:` إطلاقًا (لا يُقرأ مجلد غير مذكور).
+  - نُظّف الهاتف: حُذف `testmod` وأُبقيت `game/mods/` فارغة؛ التطبيق v0.1.19 مثبَّت.
+
+### المتبقي/المفتوح
+- لم يُختبر: استبدال fastfile كامل (`.ff`) بتعديل، أو خريطة مود خاصة، أو تنفيذي multiplayer معدَّل (`default_mp.xex` — نفس الكود لكن لم يُجرَّب على الجهاز).
+- `docs/mods.md` يذكر ما لم يُختبر صراحةً.
+- **الرفع إلى GitHub:** التغييرات محلية غير ملتزمة بعد (24 ملفًا في `waw-recomp`) وتنتظر موافقة المستخدم على commit/push ونشر v0.1.19.

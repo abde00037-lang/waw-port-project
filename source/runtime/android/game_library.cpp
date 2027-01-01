@@ -35,6 +35,7 @@ namespace
     game::Original* g_originals = nullptr;
     const PPCFuncMapping* g_mappings = nullptr;
 
+#if !defined(WAW_TITLE)
     // The first thing the two statements disagree about, by its name.
     std::string Difference(const char* expected, const char* found)
     {
@@ -52,6 +53,7 @@ namespace
         }
         return "statement";
     }
+#endif
 }
 
 game::Original::Original(const char* symbol) : symbol(symbol), next(g_originals)
@@ -86,6 +88,15 @@ std::string game::Load(const char* path)
     };
 
     const char* abi = static_cast<const char*>(dlsym(library, "mw2_game_abi"));
+#if defined(WAW_TITLE)
+    // World at War is ready for mods: a modified executable recompiles to a tree of its own,
+    // whose library states a code hash the app was not built with, and it is taken as it is.
+    // The statement is only logged, so a log still says what the library was built from.
+    if (abi) LOGI("game library: built against\n%s", abi);
+    else LOGW("game library: it does not say what it was built against; taken as it is (World at War, mods)");
+    (void)kExpectedGameAbi;
+    (void)kEarlierGameAbis;
+#else
     if (!abi) return refuse("it does not say what it was built against");
     bool known = std::strcmp(abi, kExpectedGameAbi) == 0;
     for (const char* const* earlier = kEarlierGameAbis; !known && *earlier; ++earlier)
@@ -96,6 +107,7 @@ std::string game::Load(const char* path)
         LOGE("game library: the library was built against\n%s", abi);
         return refuse("its " + Difference(kExpectedGameAbi, abi) + " is not the one this app was built for");
     }
+#endif
 
     const auto* mappings = static_cast<const PPCFuncMapping*>(dlsym(library, "PPCFuncMappings"));
     if (!mappings) return refuse("it has no function table");

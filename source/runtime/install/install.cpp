@@ -155,11 +155,6 @@ namespace
     constexpr const char* kUpdateImageSha256 = "edc4b04b2eb536718af3bf6e25704527e8971be8ac5252bd4881bc146c90d609";
 #elif defined(BO2_TITLE_TU18)
     constexpr const char* kUpdateImageSha256 = "a87f13b196f5170e48b925a9fa0ed707de488a143a625e04860e4d70ebf70813";
-#elif defined(WAW_TITLE_TU7) && defined(WAW_TITLE_MP)
-    // World at War's two executables as title update 7 makes them (the update's default_mp.xexp on the disc's).
-    constexpr const char* kUpdateImageSha256 = "9463e1e3b4f36e67044e3ec51c98ce2d64f67405f3167385384d194a9940d9e8";
-#elif defined(WAW_TITLE_TU7)
-    constexpr const char* kUpdateImageSha256 = "ce74b2f5970ed1ed1c0a0021e880436d38c8ebbb6f1a7a3d1d8ab3c360fe6371";
 #endif
 
 #if defined(AW_TITLE_TU17) || defined(BO3_TITLE) || defined(BO2_TITLE_TU18) || defined(WAW_TITLE_TU7)
@@ -210,12 +205,22 @@ namespace
 
     bool IsUpdateImage(const std::vector<uint8_t>& image, std::string& error)
     {
+#if defined(WAW_TITLE)
+        // World at War is ready for mods: the title update's patch may be the player's own, making
+        // another executable than the retail update's. The image it makes is taken as it is; the
+        // check of its SHA-256 against the retail update's is off.
+        (void)image;
+        (void)error;
+        (void)kUpdateName;
+        return true;
+#else
         install::crypto::Sha256 hash;
         hash.Update(image.data(), image.size());
         if (hash.FinalHex() == kUpdateImageSha256) return true;
         error = std::string("the title update in the dlc folder makes another executable than the one this build is for (") +
                 kUpdateName + "'s)";
         return false;
+#endif
     }
 
     // The game folder has the disc's executable and the dlc folder the
@@ -259,10 +264,30 @@ namespace
             file.assign(std::istreambuf_iterator<char>(in), {});
         }
         if (file.empty()) return Installed::No;
+#if defined(WAW_TITLE)
+        // World at War is ready for mods: the executable in the game folder is taken whatever it
+        // is (the disc's, a modified one, or one the player built), as long as it is an XEX. The
+        // check of its SHA-256 against the retail disc's is off.
+        (void)kSha256;
+#else
         install::crypto::Sha256 hash;
         hash.Update(file.data(), file.size());
         if (hash.FinalHex() != kSha256) return Installed::No;
+#endif
 #if defined(MW2_UPDATE_MADE_EXECUTABLE)
+#if defined(WAW_TITLE)
+        // World at War is ready for mods: an executable a title update already made is stored as
+        // it is and taken as it is; the disc's (or a modified one of those) gets the update's patch.
+        if (install::xex::UpdateMade(file))
+        {
+            if (!install::xex::Header(file, xexHeader, error) || !install::xex::Image(file, image, error))
+            {
+                error = Utf8(path) + ": " + error;
+                return Installed::Unreadable;
+            }
+            return Installed::Yes;
+        }
+#endif
         if (!ApplyTitleUpdate(file, xexHeader, image, g_gameFolder, error)) return Installed::Unreadable;
 #else
         if (!install::xex::Header(file, xexHeader, error) || !install::xex::Image(file, image, error))
@@ -343,6 +368,7 @@ namespace
     };
 #endif
 
+#if !defined(WAW_TITLE)
     std::string Sha256(const std::vector<uint8_t>& bytes)
     {
         install::crypto::Sha256 hash;
@@ -377,6 +403,7 @@ namespace
 #endif
         return text;
     }
+#endif
 
     bool IsGameFile(const std::string& name)
     {
@@ -701,10 +728,17 @@ namespace
             // A TU6 build installs from the disc's executables (the update is
             // applied afterwards by ApplyTu6); a TU0 build installs what it
             // was recompiled from.
+#if defined(WAW_TITLE)
+            // World at War is ready for mods: the executables on the disc (or in a folder) are
+            // installed as they are, modified or not; the hash and version checks are off.
+            (void)bytes;
+            (void)title;
+#else
 #ifdef MW2_VERSION_TU0
             if (Sha256(bytes) != title.sha256) { error = WrongDisc(title.xex, bytes); return false; }
 #else
             if (Sha256(bytes) != title.disc) { error = WrongDisc(title.xex, bytes); return false; }
+#endif
 #endif
         }
         // Played from the image, the game folder has the executables and the
@@ -960,10 +994,9 @@ namespace install
         const std::string name = Utf8(to.filename());
         const std::string patchName = name + "p";
 #if defined(WAW_TITLE)
-        // The images title update 7's two patches make of the disc's executables (kUpdateImageSha256's, above).
-        const char* expected = name == "default_mp.xex"
-            ? "9463e1e3b4f36e67044e3ec51c98ce2d64f67405f3167385384d194a9940d9e8"
-            : "ce74b2f5970ed1ed1c0a0021e880436d38c8ebbb6f1a7a3d1d8ab3c360fe6371";
+        // World at War is ready for mods: the patch may be the player's own, and the image it makes
+        // of the disc's executable is taken as it is (no SHA-256 is expected of it).
+        const char* expected = nullptr;
         const char* update = "title update 7";
 #elif defined(BO2_TITLE)
         // The images title update 18's two patches make of the disc's executables
@@ -1011,6 +1044,17 @@ namespace install
             return false;
         }
         std::string madeHash;
+#if defined(WAW_TITLE)
+        // World at War: any executable the patch makes is written out as it is.
+        (void)expected;
+        (void)update;
+        (void)madeHash;
+        if (!install::xex::Image(updated, image, why))
+        {
+            error = "The title update's patch did not make an executable (" + why + ").";
+            return false;
+        }
+#else
         if (!install::xex::Image(updated, image, why) || (madeHash = TuSha256(image)) != expected)
         {
             const std::string made = madeHash.empty() ? "an image that cannot be read (" + why + ")" : "an image of SHA-256 " + madeHash;
@@ -1019,6 +1063,7 @@ namespace install
             error = std::string("This title update makes another executable than the one this app is for (") + update + "'s).";
             return false;
         }
+#endif
         return TuWriteWhole(to, updated, error);
     }
 #endif
@@ -1075,7 +1120,23 @@ bool install::LoadImageFile(const fs::path& path, std::vector<uint8_t>& image, s
     if (file.size() >= 4 && std::memcmp(file.data(), "XEX2", 4) == 0)
     {
         std::string error;
-#if defined(MW2_UPDATE_MADE_EXECUTABLE)
+#if defined(WAW_TITLE) && defined(MW2_UPDATE_MADE_EXECUTABLE)
+        // World at War is ready for mods: the file in the game folder is the disc's executable,
+        // modified or not (the update's patch is applied to it), or one the update already made,
+        // which is taken as it is. The check of its SHA-256 is off.
+        if (!xex::UpdateMade(file))
+        {
+            if (ApplyTitleUpdate(file, xexHeader, image, fs::absolute(path).parent_path(), error)) return true;
+            LOGE("%s: %s", Utf8(path).c_str(), error.c_str());
+            return false;
+        }
+        if (!xex::Header(file, xexHeader, error) || !xex::Image(file, image, error))
+        {
+            LOGE("%s: %s", Utf8(path).c_str(), error.c_str());
+            return false;
+        }
+        return true;
+#elif defined(MW2_UPDATE_MADE_EXECUTABLE)
         // The disc's executable, in its game folder: the update is applied.
         // One that is the update's already is taken as it is.
         crypto::Sha256 hash;

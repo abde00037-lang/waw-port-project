@@ -169,6 +169,8 @@ class KitDiscsTest {
     @Test
     fun theBringUpsPackagingIsRefusedWithItsVersionAndTheOneSupported() {
         assumeTrue(!mw3IsChosenHere())
+        // World at War is ready for mods: its app takes any Xbox 360 executable, so the refusal below is the other games'.
+        assumeTrue(!Title.isWaw)
         val image = folder.newFile().also { it.writeBytes(xex(22)) }
         val title = GameBuild.fromDisc(kit("mw3")).single { it.executable == "default.xex" }
         val refused = try {

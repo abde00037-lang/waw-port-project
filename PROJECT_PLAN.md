@@ -117,3 +117,14 @@ T5.1 → T5.2
 | T7.5 | كتلة `WAW_TITLE_TU7` في `runtime/title.h` | T7.4 | ✅ كل الروابط مُربَطة ومُصرَّفة (تحتاج تحققًا على الجهاز) |
 | T7.6 | تفعيل `Dlc.offered` + `UpdateNeeds` + `KitTitle` + `LIBRARY_*_UPDATE` + install.cpp + `update:` | T7.5 | ✅ بُني APK v0.1.15 واختبارات Kotlin ناجحة |
 | T7.7 | اختبار الخرائط والزومبي الجديدة على الجهاز | T7.6 | ✅ `nazi_zombie_asylum` (wawtu7) و`mp_subway` (wawmptu7) تعملان بلا أخطاء سكربت |
+
+### المرحلة 8 — WAW جاهز للمودات (v0.1.17–v0.1.19)
+
+| ID | المهمة | يعتمد على | معيار القبول |
+|---|---|---|---|
+| T8.1 | إطفاء فحوص XEX لـ WAW في الـ Runtime (`install.cpp`, `xex.cpp`, `game_library.cpp`) | — | ✅ لا hash/إصدار/ABI يرفض تنفيذيًا معدَّلًا |
+| T8.2 | إطفاء فحوص XEX في التطبيق + إعادة البناء عند تغيّر التنفيذي (`GameBuild.kt`) | T8.1 | ✅ `wanted` يضم العنوان عند تغيّر التنفيذي؛ شجرة جديدة تُقبل |
+| T8.3 | اختبار تنفيذي XEX معدَّل على الجهاز | T8.2 | ✅ بايت معدَّل → إعادة بناء على الجهاز → شاشة العنوان 60 FPS |
+| T8.4 | مجلد mods لـ WAW (`files.cpp`) + نص «التعديلات» الخاص بـ WAW (14 لغة) + `docs/mods.md` | T8.1 | ✅ `mods: testmod replaces the game's file dvar_defaults.cfg`؛ اختبار سلبي بلا mods.txt |
+| T8.5 | اختبارات Kotlin محدَّثة (حراسة اختبارات الرفض + اختبارا WAW) | T8.2 | ✅ 967 اختبارًا، فشلان قديمان فقط |
+| T8.6 | رفع v0.1.19 إلى `waw-port-project` (source + Release + versionCode 119) | T8.4 | ⏳ ينتظر موافقة المستخدم |

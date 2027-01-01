@@ -9,6 +9,7 @@
     <string name="entry_tu6">获取 TU6 版本</string>
     <string name="entry_tu0">获取 TU0 版本</string>
     <string name="mods_detail_phone">适用于此安装游戏版本的额外地图、武器和模式：它们的 .ff、.pak 和 .bik 文件会被复制到游戏文件夹。脚本模组（Modern Warfare 3）放在游戏文件夹的 mods 文件夹里，每个模组一个文件夹，内含它的 .gsc 脚本；当那里的 mods.txt 列出该文件夹名称时就会运行，删除这一行即可关闭模组。控制台插件不受影响。</string>
+    <string name="mods_detail_waw">适用于此安装游戏版本的额外地图、武器和模式：它们的 .ff 文件放入游戏文件夹或你自己的模组文件夹。World at War 不在设备上编译脚本：模组是游戏文件夹内 mods 文件夹中的一个文件夹，把游戏的文件作为你自己的（地图、区域、配置）；当那里的 mods.txt 列出其文件夹名称时启用，删除该行即可关闭。若两个模组有同一文件，先列出的生效。地图包和游戏更新从 DLC 屏幕添加。</string>
     <string name="tu6_detail_phone">模组需要的游戏更新 6 是一个独立应用，可与本应用并存（MW2 战役 TU6 / MW2 多人游戏 TU6），在发布页面下载。TU6 只能与 TU6 联机，不能与这个光盘版（TU0）构建联机。TU6 应用从同一张光盘安装，然后自行下载更新。</string>
     <string name="tu0_detail_phone">光盘版构建是手机版和跨平台联机最初使用的版本，作为独立应用可与本应用并存，在发布页面下载。它只能与光盘版联机，不能与这个游戏更新版联机。</string>
     <string name="tu6_same_version">同版本规则：TU0 只能与 TU0 联机，TU6 只能与 TU6 联机。</string>

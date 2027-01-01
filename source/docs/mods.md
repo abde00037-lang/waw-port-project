@@ -1,10 +1,17 @@
-# Mods (Modern Warfare 3)
+# Mods (Modern Warfare 3 and World at War)
 
 A mods folder for both Modern Warfare 3 titles: game scripts (`.gsc`) and raw
 files of your own, laid over the ones in the fastfiles. The idea is CoD Xe's
 (a plugin for the console); the code is this port's (`runtime/mods.cpp`), and
 the script compiler is [gsc-tool](https://github.com/xensik/gsc-tool) by
 xensik (GPL-3.0, `runtime/mods_gsc.cpp`, [THIRD_PARTY.md](../THIRD_PARTY.md)).
+
+World at War has the same `mods` folder, with one difference: its executable
+has no script compiler at all and its scripts travel compiled inside
+fastfiles, so a World at War mod is files, not `.gsc` (see
+[World at War](#world-at-war) below). Its executable is also taken as it is,
+modified or not, so a patched XEX can be played (the hash and version checks
+of the other games are off for it).
 
 **Status: experimental.** See [What is verified](#what-is-verified-and-what-is-not).
 On Android the `hello` example was run in a multiplayer match on an AYN Thor.
@@ -26,6 +33,51 @@ On Android the `hello` example was run in a multiplayer match on an AYN Thor.
 - Scripts run on the host. In a match somebody else hosts, your mods do nothing.
 
 `mods-examples/hello/` is a complete small mod for the multiplayer.
+
+## World at War
+
+World at War has no script compiler on the device: its scripts are compiled
+inside its fastfiles, so a mod is a folder of the game's own files of your
+own (`runtime/kernel/files.cpp`, `ModFolders`). It uses the same layout as
+the Modern Warfare 3 mods above:
+
+    <game>/mods/mods.txt        the mods that are on, one folder name a line
+    <game>/mods/<name>/...      a file here stands for the game's file of its path
+
+| file | what it does |
+|---|---|
+| `default_mp.ff`, `patch_mp.ff`, `common_mp.ff`, `ui_mp.ff`, `code_post_gfx_mp.ff` | replaces that fastfile of the game (a zone the game loads) |
+| `mp_my_map.ff`, `mp_my_map_load.ff`, `mp_my_map_patch.ff` | a map of the mod's own, loaded with the console's `map`/`devmap` |
+| `highmip/...`, `sfx/...`, `stream/...` | replaces a raw file of the game (textures, sounds, streams) |
+| `dvar_defaults.cfg`, any other raw file | replaces that raw file the game reads |
+| a `.gsc` | not compiled here: the log says so and the game's own script is used |
+
+- A mod is on when `mods.txt` names its folder (lines starting with `#` are
+  comments); nothing is read from a folder `mods.txt` does not name. When two
+  mods hold the same file, the one listed first wins.
+- A mod's file is looked up before the game's own file on every read-only
+  device (the disc, the title update's `update:` drive and the map packs'
+  `mappack*:` drives), so a mod can replace a file of a map pack as well.
+- The log says what is on and what each mod replaces:
+  `mods: <name> is on, <n> file(s)` and `mods: <name> replaces the game's file <path>`.
+- `MW2_MOD_DIR=<folder>` names a mods folder elsewhere (as on the other
+  titles). `mods-examples/` has no World at War example: a World at War mod
+  is a fastfile, which is the game's own data and is not shipped here.
+- World at War's executable is taken whatever its bytes are, as long as it
+  is an Xbox 360 executable (`XEX2`), so a patched XEX in the game folder is
+  used and the game code is built again from it. The title update's patch
+  may be the player's own too.
+
+Verified on an Infinix X6885 (Android 16, Mali-G57 MC2): a test mod holding a
+`dvar_defaults.cfg` of its own in `<game>/mods/testmod/`, named in
+`mods.txt`, was read in place of the game's missing file (the log showed
+`mods: testmod is on, 1 file(s)` and `mods: testmod replaces the game's file
+dvar_defaults.cfg`), and the game went on to its main menu; without
+`mods.txt` nothing in the folder was read. A modified disc executable (one
+byte changed in its header) was taken, the game code was rebuilt from it on
+the device and the game reached its title screen. Not verified: a replaced
+fastfile or a map of a mod's own, and the title update's executable with a
+modified XEX.
 
 ## Writing a mod
 

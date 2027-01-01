@@ -188,3 +188,17 @@
 - **شاشة DLC (DlcActivity + activity_dlc.xml + item_dlc.xml):** تخطيط بعمودين للشاشة الأفقية، بطاقات بأوسمة TU/MAP، علامة الحزمة، حجم بـ `Formatter.formatShortFileSize`، جمل حالة WAW خاصة (`dlc_*_waw`)، `fitsSystemWindows` للعنوان، ونصوص جديدة بـ 14 لغة.
 - **درس اختبار:** `LocaleResourcesTest` يرفض وجود أي نص `translatable="false"` في ملفات الترجمات — الوسوم `TU`/`MAP` في `values/` فقط. تحقق سريع: `ET.parse` لكل ملفات strings ثم تشغيل `--tests LocaleResourcesTest` وحده (دقيقة) بدل الاختبار الكامل (5 دقائق).
 - **نشر:** مزامنة `source/` عبر `git archive HEAD | tar -x` في استنساخ `waw-port-project`، ثم commit/push بالتوكن وRelease عبر API (أصل APK + `APK versionCode: 116`).
+
+
+### D-015 — WAW جاهز للمودات: إطفاء فحوص XEX + مجلد mods (v0.1.19) — 2027-01-01
+- **القرار (طلب المستخدم):** إطفاء أنظمة حماية XEX لـ WAW (hash/إصدار/ABI) وجعل اللعبة جاهزة للمودات مثل MW3. كل التغييرات تحت `#if defined(WAW_TITLE)` / `Title.isWaw` فلا تتأثر بقية الألعاب.
+- **ما أُطفئ:** فحص SHA-256 لتنفيذي القرص/المجلد، فحص SHA-256 لصورة تحديث اللعبة (في `IsUpdateImage` و`ApplyTitleUpdate`)، فحص إصدار XEX، فحص بيان ABI في الـ Runtime (`game_library.cpp`) وفي التطبيق (`GameBuild.takes`/`isKept`/`take`/`recompile`/`run`). أُضيف `install::xex::UpdateMade` (FileFormatInfo: تشفير 0 وضغط 0) للتفريق بين تنفيذي القرص (تُطبَّق عليه الرقعة) وتنفيذي صنعه تحديث (يُؤخذ كما هو).
+- **إعادة البناء عند تغيّر التنفيذي:** ملاحظة `.from` بجانب المنسوخ (حجم+وقت ملف مجلد اللعبة) و`.exe` بجانب المكتبة؛ `wanted` يضم العنوان إذا تغيّر التنفيذي؛ `makeFromUpdate` بصمتها تشمل hash تنفيذي القرص.
+- **مجلد mods لـ WAW (`runtime/kernel/files.cpp`):** لأن WAW لا يملك مترجم سكربتات (السكربتات داخل fastfiles)، المود = ملفات: `<game>/mods/mods.txt` + `<game>/mods/<name>/...` تُطابق مسار الملف على أجهزة القراءة فقط قبل ملف اللعبة. لا يُقرأ مجلد غير مذكور؛ الأول في القائمة يفوز.
+- **دروس:**
+  1. اختبارات Kotlin `DiscRefusalTest`/`KitDiscsTest` تفترض رفض التنفيذي المعدَّل — في نكهة wawTu0 تفشل بعد الإطفاء؛ الحل: `assumeFalse(Title.isWaw)` للاختبارات القديمة + اختباران جديدان لسلوك WAW.
+  2. `runtime/kernel/files.cpp` عُدّل بعد بناء v0.1.18 (06:25) فلم يحوِه APK المثبَّت (06:37) — لذلك v0.1.19 أُعيد بناؤه وتحقّق من وجود النصوص في `libwaw.so` بـ `strings` قبل التثبيت.
+  3. اختبار النقر على الهاتف: لقطات الشاشة 1600×720 لكن العرض المصغَّر 1080 — إحداثيات `input tap` تُضرب في 1600/1080. وللوصول إلى «التعديلات» في «خيارات إضافية» يُسحب داخل القائمة ثم يُنقر.
+  4. `adb pull` على Git Bash يحتاج `MSYS_NO_PATHCONV=1` ومسار Windows للهدف.
+- **مُتحقَّق:** بناء v0.1.19 (119)؛ 967 اختبار Kotlin (فشلان قديمان فقط)؛ على الجهاز: تنفيذي معدَّل (بايت في الترويسة) → إعادة بناء تلقائية للشجرة والمكتبات → شاشة العنوان 60 FPS؛ مجلد mods: `mods: testmod is on, 1 file(s)` + `mods: testmod replaces the game's file dvar_defaults.cfg` والقائمة الرئيسية تعمل؛ بلا mods.txt لا شيء يُقرأ.
+- **مفتوح:** استبدال fastfile كامل/خريطة مود/تنفيذي MP معدَّل لم تُجرَّب؛ النشر على GitHub ينتظر الموافقة.
