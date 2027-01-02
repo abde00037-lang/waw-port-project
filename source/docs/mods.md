@@ -154,6 +154,15 @@ How the kills are found:
   lock.
 - The best level ever reached is kept in the state file (`best=`) and
   survives the game; a new map starts the level at 0 but keeps the best.
+- The mods screen keeps every mod the player tapped on in `mods.txt` (a mod
+  can stand beside another: the runtime reads every line, and an earlier
+  mod's file wins). `kernel::ModsNamed(name)` (kernel.cpp) is the check any
+  feature mod uses -- the zombie-levels gate among them.
+- The mods' `autoexec.cfg` lines run when the game starts **and again
+  after a map has loaded** (`kernel::QueueModAutoexecLater`, called from the
+  title's command hook at a map's `map`/`devmap`, 12 s and 26 s out): a
+  map's own config files reset a setting made before it, and `r_fullbright`
+  is cheat-locked until `devmap` has opened it.
 - A new zombies map (`map`/`devmap nazi_zombie...` seen on the title's
   command queue, `runtime/waw_zombies.cpp`) starts the search again and
   the level at 0. A campaign map stops it.
@@ -172,6 +181,32 @@ took the lock (`locked on 82ABCCBC (score 430, kills 2)`), a kill gave
 `level 3 (score +100, kills +1, headshots +1)` -- two for one -- and the
 green level showed at the top of the game screen with the best level
 under it.
+
+## Lite graphics (a side mod)
+
+`mods-examples/lite-graphics/` is a side mod that takes the picture's
+extra pixel work out: no specular highlight, no glow or bloom, no blur,
+no film post and no motion blur, and the runtime leaves the shadow maps
+out entirely. The map's own lighting stays as it is. On a phone's GPU
+those are the heaviest pixel passes there is, so the frame rate goes up.
+
+- It is turned on beside the other mods: the screen keeps every mod the
+  player tapped on in `mods.txt`, and the runtime reads them all.
+- Its `autoexec.cfg` holds the game's own switches, which run when the game
+  starts and again after the map has loaded (above): `r_fullbright 0` (the
+  map's own lighting stays; a fullbright picture would wash it out),
+  `r_specularColorScale 0`, `r_specularMap 0`, `r_glow 0`,
+  `r_blur_allowed 0`, `r_filmEnable 0`, `r_motionblur_enable 0` (all dvar
+  names read from the campaign TU7 executable's own dvar strings).
+- The shadow maps are the runtime's own switch: `renderer.cpp` starts
+  without one when `mods.txt` names `lite-graphics`
+  (`kernel::ModsNamed("lite-graphics")` beside `MW2_NO_SHADOW`), which
+  drops the shadow pass and the 512 MB of shadow memory with it.
+- To go back to the full picture, tap the mod's row again and start the
+  map again.
+
+Not verified yet on the device: the frame-rate gain and the look of the
+picture (the mod landed in v0.1.24 and the device run is to come).
 
 Not verified or limited: a game already in play when the mod is turned on
 (the score is no longer 500, so the search does not find it -- restart the

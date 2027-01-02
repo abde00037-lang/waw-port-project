@@ -83,22 +83,11 @@ namespace zombie_levels
             return (kernel::GameRoot() / ".zombie-levels").string();
         }
 
-        // Whether mods.txt names this mod (the same file the runtime's file
-        // layer reads at start; docs/mods.md).
+        // Whether mods.txt names this mod anywhere (a mod can stand beside
+        // another; kernel.cpp reads the same file the file layer reads).
         bool Enabled()
         {
-            std::ifstream file(kernel::GameRoot() / "mods" / "mods.txt");
-            std::string line;
-            while (std::getline(file, line))
-            {
-                const size_t first = line.find_first_not_of(" \t\r\n");
-                if (first == std::string::npos || line[first] == '#') continue;
-                const size_t last = line.find_last_not_of(" \t\r\n");
-                // One mod is on at a time on the phone (ModsActivity): a mod
-                // named before this one is the one the game reads.
-                return line.substr(first, last - first + 1) == kModName;
-            }
-            return false;
+            return kernel::ModsNamed(kModName);
         }
 
         // Guest memory is PowerPC's big-endian; this host reads it little-endian

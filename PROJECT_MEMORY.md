@@ -245,3 +245,10 @@
 - **دوران القفل:** عنوان يتغير >80% من 12 استطلاعًا أو يرى 3+ أحداث قتل في النقاط بلا killsMove → قائمة سوداء → `TryRotate()` يقفل المرشح المؤهل التالي (changes ≥ 2 + InClientArray). متحقَّق: التدوير من AE4F02C4 إلى 82ABCCBC تم تلقائيًا والعدّ صار دقيقًا.
 - **best:** يُقرأ من ملف الحالة عند كل خريطة جديدة ويُكتب في كل تحديث؛ حذف الملف يصفّره.
 - مؤقت ms يعطي +500/استطلاع بالضبط (500 ms) — بصمة تفرّق المؤقتات عن النقاط فورًا.
+
+### D-022 — المود الجانبي lite-graphics (v0.1.24) — 2027-01-01 23:40
+- **أسماء dvars من اللعبة نفسها:** استخراج سلاسل `r_*` من `waw/tu7/default.pe` (253 dvar) — `r_fullbright` موجود، بينما `r_glowAllowed`/`r_sm_enable` ليسا من هذه النسخة (الصواب: `r_glow`، `r_blur_allowed`، `r_filmEnable`، `r_motionblur_enable`، `r_specularColorScale`).
+- **autoexec بعد الخريطة:** r_fullbright مقفول cheat حتى devmap، وإعدادات الخريطة تُصفّر ما قبلها → `kernel::QueueModAutoexecLater(12/26 ث)` من خطاف map/devmap. تعريف `ModState/ModsNamed/ModAutoexec` في kernel.h وتنفيذها في kernel.cpp (قراءة واحدة لـ mods.txt + autoexec لكل مود).
+- **الظلال:** `renderer.cpp:606` كان `static const bool noShadow = env::Flag("MW2_NO_SHADOW")` — أُضيف `|| kernel::ModsNamed("lite-graphics")` (يسقط مسار الظل و512 MB).
+- **تعدد المودات:** الشاشة تكتب mods.txt عدة أسطر (نقرة = تفعيل/إطفاء)؛ الـ Runtime يقرأها كلها أصلاً؛ بوابة zombie-levels صارت `ModsNamed` (أي سطر).
+- **التثبيت على الهاتف معلق (انفصل adb).**

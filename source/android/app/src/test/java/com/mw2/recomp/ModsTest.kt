@@ -77,22 +77,34 @@ class ModsTest {
     @Test
     fun theModsTxtLineIsTheOneModOn() {
         mod("my_mod", "patch_mp.ff")
-        GameMods.setActive(root, "my_mod")
+        GameMods.setActive(root, listOf("my_mod"))
         assertEquals("my_mod", GameMods.active(root))
         assertEquals(listOf("my_mod"), File(root, "mods.txt").readLines().filter { it.isNotBlank() })
     }
 
     @Test
     fun puttingAnotherModOnReplacesTheOneBefore() {
-        GameMods.setActive(root, "first")
-        GameMods.setActive(root, "second")
+        GameMods.setActive(root, listOf("first"))
+        GameMods.setActive(root, listOf("second"))
         assertEquals("second", GameMods.active(root))
     }
 
     @Test
+    fun modsStandBesideEachOtherInModsTxt() {
+        mod("zombie-levels", "readme.txt")
+        mod("lite-graphics", "autoexec.cfg")
+        GameMods.setActive(root, listOf("zombie-levels", "lite-graphics"))
+        assertEquals(listOf("zombie-levels", "lite-graphics"), GameMods.activeAll(root))
+        // Tapping an active row again turns it off beside the others.
+        GameMods.setActive(root, listOf("zombie-levels", "lite-graphics") - "lite-graphics")
+        assertEquals(listOf("zombie-levels"), GameMods.activeAll(root))
+        assertEquals("zombie-levels\r\n", File(root, "mods.txt").readText())
+    }
+
+    @Test
     fun nothingOnIsNoModsTxtFile() {
-        GameMods.setActive(root, "my_mod")
-        GameMods.setActive(root, null)
+        GameMods.setActive(root, listOf("my_mod"))
+        GameMods.setActive(root, null as List<String>?)
         assertNull(GameMods.active(root))
         assertFalse(File(root, "mods.txt").isFile)
     }
@@ -100,7 +112,7 @@ class ModsTest {
     @Test
     fun aNameThatIsNoFolderNameIsNotWritten() {
         try {
-            GameMods.setActive(root, "a/b")
+            GameMods.setActive(root, listOf("a/b"))
             org.junit.Assert.fail("a path was written")
         } catch (_: IOException) {
         }

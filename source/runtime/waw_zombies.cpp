@@ -22,6 +22,7 @@
 
 #if defined(WAW_TITLE) && !defined(WAW_TITLE_MP)
 #include "waw_zombie_levels.h"
+#include "kernel/kernel.h"
 #endif
 
 #include <algorithm>
@@ -74,6 +75,11 @@ GUEST_HOOK(T_Cbuf_AddText)
             std::string level;
             while (*name && *name != ' ' && *name != '\n' && *name != ';') level.push_back(*name++);
             zombie_levels::MapStarted(level);
+            // The mods' autoexec settings run again once the map is up: the
+            // map's own config files reset a setting made before it, and
+            // r_fullbright is cheat-locked until devmap has opened it.
+            kernel::QueueModAutoexecLater(12.0);
+            kernel::QueueModAutoexecLater(26.0);
         }
 #endif
         static bool started = false;

@@ -54,7 +54,7 @@
 
 ```bash
 cd source/android
-ANDROID_HOME=<sdk> JAVA_HOME=<jdk17> MW2_VERSION_CODE=123 MW2_VERSION_NAME="0.1.23" \
+ANDROID_HOME=<sdk> JAVA_HOME=<jdk17> MW2_VERSION_CODE=124 MW2_VERSION_NAME="0.1.24" \
   ./gradlew --no-daemon :app:assembleWawTu0Release -PwithoutBundledDriver=true
 ```
 

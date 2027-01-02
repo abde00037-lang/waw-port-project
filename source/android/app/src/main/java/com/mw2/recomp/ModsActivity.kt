@@ -17,8 +17,8 @@ import java.util.Locale
 import kotlin.concurrent.thread
 
 /**
- * The mods screen (World at War): the mods in `game/mods` as rows, one on at
- * a time (GameMods), a mod installed in whole from the phone's storage (a
+ * The mods screen (World at War): the mods in `game/mods` as rows, any of
+ * them on beside the others (GameMods), a mod installed in whole from the phone's storage (a
  * folder or a zip archive), a mod's details and its removal on a long press.
  * The game reads what is on when it starts (runtime/kernel/files.cpp), so a
  * change made here is in the game at its next run — what the status card and
@@ -33,7 +33,7 @@ class ModsActivity : PadActivity() {
     private lateinit var installFolder: Button
 
     private var mods: List<GameMods.Mod> = emptyList()
-    private var active: String? = null
+    private var active: List<String> = emptyList()
     private var loading = false
 
     /** What refresh the screen is on: an older read's answer does not replace a newer one's. */
@@ -61,10 +61,11 @@ class ModsActivity : PadActivity() {
                     Formatter.formatShortFileSize(this@ModsActivity, mod.bytes),
                 )
             }
-            // The one mod mods.txt names is the row whose dot is filled. A
-            // name with no folder here (mods.txt of an older install) is said
-            // in the status card, and no row is filled for it.
-            val on = if (position == 0) active == null else active == mods[position - 1].name
+            // The mods mods.txt names are the rows whose dot is filled (a
+            // mod can stand beside another). A name with no folder here
+            // (mods.txt of an older install) is said in the status card, and
+            // no row is filled for it.
+            val on = if (position == 0) active.isEmpty() else mods[position - 1].name in active
             dot.setBackgroundResource(if (on) R.drawable.mod_dot_on else R.drawable.mod_dot_off)
             view.background = if (on) getDrawable(R.drawable.bg_card_selected) else getDrawable(R.drawable.bg_card)
             return view
@@ -135,7 +136,7 @@ class ModsActivity : PadActivity() {
             val root = GameMods.root(gameDirectory)
             root.mkdirs()
             val mods = GameMods.list(root)
-            val active = GameMods.active(root)
+            val active = GameMods.activeAll(root)
             runOnUiThread {
                 loading = false
                 if (mine != generation) return@runOnUiThread
@@ -148,9 +149,9 @@ class ModsActivity : PadActivity() {
                 val gameName = File(gameDirectory).name.ifEmpty { "game" }
                 folderChip.text = "$gameName\\mods"
                 val activeLine = when {
-                    active == null -> getString(R.string.mods_screen_none)
-                    mods.none { it.name == active } -> getString(R.string.mods_screen_missing, active)
-                    else -> getString(R.string.mods_screen_active, active)
+                    active.isEmpty() -> getString(R.string.mods_screen_none)
+                    mods.none { it.name in active } -> getString(R.string.mods_screen_missing, active.joinToString(", "))
+                    else -> getString(R.string.mods_screen_active, active.joinToString(", "))
                 }
                 status.text = activeLine + "\n" + getString(R.string.mods_screen_restart)
             }
@@ -162,10 +163,16 @@ class ModsActivity : PadActivity() {
             File(getExternalFilesDir(null) ?: filesDir, "game").absolutePath
         }
 
-    /** Writes [name] into mods.txt (the one mod on; null turns them off). */
+    /** Toggles [name] in mods.txt (a tap turns a mod on beside the others, or off); null turns them all off. */
     private fun select(name: String?) {
+        val current = GameMods.activeAll(GameMods.root(gameDirectory()))
+        val next = when {
+            name == null -> emptyList()
+            name in current -> current - name
+            else -> current + name
+        }
         try {
-            GameMods.setActive(GameMods.root(gameDirectory()), name)
+            GameMods.setActive(GameMods.root(gameDirectory()), next)
         } catch (error: IOException) {
             said(getString(R.string.install_failed, error.message ?: ""))
             return
@@ -240,7 +247,7 @@ class ModsActivity : PadActivity() {
                     .setPositiveButton(R.string.mods_screen_delete) { _, _ ->
                         try {
                             GameMods.remove(GameMods.root(gameDirectory()), mod.name)
-                            if (active == mod.name) GameMods.setActive(GameMods.root(gameDirectory()), null)
+                            if (mod.name in active) GameMods.setActive(GameMods.root(gameDirectory()), active - mod.name)
                             refresh()
                         } catch (error: IOException) {
                             said(getString(R.string.install_failed, error.message ?: ""))

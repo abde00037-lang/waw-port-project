@@ -9,8 +9,9 @@ import java.util.zip.ZipInputStream
  * World at War's mods (docs/mods.md, runtime/kernel/files.cpp): the folders
  * of `<game>/mods` that `mods.txt` names are laid over the game's read-only
  * devices when the game starts — a change is in the game at its next run,
- * not in the one playing. One mod is on at a time on the phone: the screen
- * keeps `mods.txt` to that one name.
+ * not in the one playing. The screen keeps `mods.txt` to the mods the player
+ * turned on — a mod can stand beside another (the runtime reads every line,
+ * and an earlier mod's file wins).
  *
  * A mod is a folder of the game's own files of the player's own — fastfiles,
  * textures, sounds, configs — and an `autoexec.cfg` of `set`/`seta` lines,
@@ -48,36 +49,42 @@ object GameMods {
     private fun filesOf(folder: File): Int = folder.walkTopDown().count { it.isFile }
     private fun bytesOf(folder: File): Long = folder.walkTopDown().filter { it.isFile }.sumOf { it.length() }
 
-    /** The one mod mods.txt names, or null for none (no file, an empty one, or one of comments alone). */
-    fun active(root: File): String? =
+    /** The one mod mods.txt names first, or null for none (no file, an empty one, or one of comments alone). */
+    fun active(root: File): String? = activeAll(root).firstOrNull()
+
+    /** The mods mods.txt names, in its order (a mod can stand beside another). */
+    fun activeAll(root: File): List<String> =
         try {
-            val file = File(root, MODS_TXT)
-            file.readLines().map { it.trim() }.firstOrNull { it.isNotEmpty() && !it.startsWith("#") }
+            File(root, MODS_TXT).readLines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }
         } catch (_: IOException) {
-            null
+            emptyList()
         }
 
     /**
-     * Puts [name] (the one mod on; null for none) into mods.txt, replacing
-     * what was there: a mod not listed is not read, so this is what turns a
-     * mod off. The file is staged whole and takes the old one's place only
-     * when whole (and the old one goes first: Windows' rename does not
-     * replace, rename(2) does, and Android's JDK is rename(2)).
+     * Puts [names] (the mods on) into mods.txt, one a line, replacing what
+     * was there; empty or null clears the file (a mod not listed is not
+     * read, so this is what turns mods off). The file is staged whole and
+     * takes the old one's place only when whole (and the old one goes first:
+     * Windows' rename does not replace, rename(2) does, and Android's JDK is
+     * rename(2)).
      */
-    fun setActive(root: File, name: String?) {
+    fun setActive(root: File, names: List<String>?) {
         root.mkdirs()
         val file = File(root, MODS_TXT)
-        if (name.isNullOrEmpty()) {
+        if (names.isNullOrEmpty()) {
             file.delete()
             return
         }
         // A name the runtime would not read as a folder's name (files.cpp
         // refuses one) is never written: the screen's mistake, not a mod.
-        if ('/' in name || '\\' in name || name == "." || name == ".." || name.startsWith(".")) {
-            throw IOException(name)
-        }
+        val lines = names.map { name ->
+            if ('/' in name || '\\' in name || name == "." || name == ".." || name.startsWith(".")) {
+                throw IOException(name)
+            }
+            name
+        }.distinct()
         val staged = File(root, MODS_TXT + ".part")
-        staged.writeText("$name\r\n")
+        staged.writeText(lines.joinToString("\r\n", postfix = "\r\n"))
         file.delete()
         if (!staged.renameTo(file)) {
             staged.delete()

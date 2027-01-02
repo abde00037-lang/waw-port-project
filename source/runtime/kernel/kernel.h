@@ -31,6 +31,21 @@ namespace kernel
     void Initialise(const std::filesystem::path& gameRoot,
                     const std::vector<uint8_t>& xexHeader = {});
     const std::filesystem::path& GameRoot();
+
+    // The mods the player has on: their names (mods.txt's own lines, comments
+    // out) and the autoexec lines they carry, read once.
+    struct ModState
+    {
+        std::vector<std::string> named;
+        std::vector<std::string> autoexec;
+    };
+    const ModState& ModStateOf();
+    // Whether mods.txt names [name] (any line: a mod can stand beside another).
+    bool ModsNamed(const std::string& name);
+    // The autoexec lines the mods queued at start (files.cpp); the map hook
+    // queues them again after a map has loaded -- a map's own config files
+    // reset an earlier setting, and r_fullbright is cheat-locked until devmap.
+    void QueueModAutoexecLater(double delay);
     // The title's SPA (xdbf.h): its executable's resource named by its title
     // ID, where it lies in the loaded image, found as the kernel starts. Null
     // for an executable without one, or a run with no XEX header (a flat-PE

@@ -410,3 +410,17 @@
 4. **عرض محسّن:** نبضة تكبير أكبر + اهتزاز هاتف واحد (35 ms) عند كل زيادة (مع إعداد `prefs.vibration`) + سطر أعلى مستوى بخط أصغر.
 5. **الاختبار:** Kotlin (ZombieLevelsTest 6 + LocaleResourcesTest + ModsTest) ناجحة؛ بناء v0.1.23 ناجح؛ على الهاتف: `level 1 (score +70, kills +1, headshots +0)` ثم `level 3 (score +100, kills +1, headshots +1)` — **هيدشوت = مستويان** — والدوران مُتحقَّق فعليًا.
 6. ملف `.zombie-levels` القديم (best=37 من الجلسة الخاطئة) حُذف — يتصفّر عند الخريطة القادمة.
+
+### النشر (2027-01-01 23:25) — v0.1.23
+- **كوميت محلي** `e15938a0` في `waw-recomp` (21 ملفًا)؛ **`waw-port-project`:** كوميت `408eaec` مدفوع إلى main (source/ + docs + README بنود المود + `zombie-levels.zip`).
+- **Release `v0.1.23`** (id 506921343): «Zombie Levels mod (a kill one, a headshot two)» + أصل `waw-recomp-v0.1.23.apk` (10,618,552 بايت، SHA-256 `0e6f5e96…` مطابق عن بُعد) + `APK versionCode: 123`.
+- **تحقق:** releases/latest = v0.1.23؛ raw `waw_zombie_levels.cpp`/`ZombieLevels.kt`/`docs/mods.md` تحوي المود؛ حُذف الاستنساخ المؤقت. الهاتف عليه code 123 (لن يعرض تحديثًا لأنه نفس الإصدار).
+
+### v0.1.24 (code 124) — المود الجانبي lite-graphics + تعدد المودات — 2027-01-01 23:40 (طُلب من المستخدم)
+1. **مود `lite-graphics`** (`mods-examples/lite-graphics/` + `downloads/lite-graphics.zip`): **`r_fullbright 0`** (إضاءة الخريطة تبقى كما هي — بقرار المستخدم؛ fullbright كان سيغسل الصورة)، `r_specularColorScale 0`، `r_specularMap 0`، `r_glow 0`، `r_blur_allowed 0`، `r_filmEnable 0`، `r_motionblur_enable 0` — الأسماء مستخرجة من سلاسل dvars في تنفيذي TU7 نفسه.
+2. **إعادة إرسال autoexec بعد الخريطة** (`kernel::QueueModAutoexecLater`، من خطاف الأوامر عند map/devmap، +12 ث و+26 ث): إعدادات الخريطة تُصفّر ما قبله، وr_fullbright مقفول cheat حتى devmap.
+3. **الظلال:** `renderer.cpp` يبدأ بلا ظلال عندما يسمّي mods.txt‏ `lite-graphics` (`kernel::ModsNamed` بجانب `MW2_NO_SHADOW`) — يسقط مسار الظل و512 MB ذاكرته.
+4. **تعدد المودات في الشاشة:** نقرة تفعّل/تطفئ مودًا بجانب الآخرين (mods.txt عدة أسطر — الـ Runtime يقرأها كلها أصلاً)؛ `GameMods.setActive(List)` + `activeAll`؛ بوابة zombie-levels عبر `kernel::ModsNamed` (أي سطر لا السطر الأول).
+5. **الاختبار (2027-01-02 بعد مراجعة كاملة وتنظيف):** 993 اختبار Kotlin — فشلان قديمان موثّقان فقط (DeviceLostTest، PadButtonSwapTest) وبقية الاختبارات ناجحة تشمل ModsTest (+اختبار التعدد) وZombieLevelsTest وLocaleResourcesTest؛ بناء v0.1.24 release أعيد بنجاح بعد التنظيف.
+   - **تنظيف قبل النشر:** تصحيح قسم lite-graphics في `docs/mods.md` (كان يقول `r_fullbright 1` وصورة مغسولة — المود الفعلي يبقي الإضاءة: `r_fullbright 0`)، وإزالة تضمينين مكررين (`<string>` و`<vector>`) أضافهما الفرق في `runtime/kernel/kernel.h`.
+6. **التثبيت على الهاتف متوقف: الهاتف انفصل عن adb** — APK جاهز في `app/build/outputs/apk/wawTu0/release/`.

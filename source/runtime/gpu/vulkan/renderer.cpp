@@ -46,6 +46,7 @@ void vk::renderer::StoodForPipelines(uint64_t& microseconds, uint64_t& times) { 
 #include "sharpen.h"
 #include "../memory_watch.h"
 #include "../../guest_memory.h"
+#include "../../kernel/kernel.h"
 #include "../../crash.h"
 #include "../../env.h"
 #include "../../log.h"
@@ -602,8 +603,9 @@ bool vk::renderer::Initialise()
     // Read through env::, not diag::, because the shadow is 512 MB of resident
     // memory and a release build cannot see a diagnostics switch (diag::Flag is
     // a constant false there): on the device whose memory is shortest the
-    // switch would have done nothing at all.
-    static const bool noShadow = env::Flag("MW2_NO_SHADOW");
+    // switch would have done nothing at all. The lite-graphics mod (mods.txt)
+    // turns the shadow off with it.
+    static const bool noShadow = env::Flag("MW2_NO_SHADOW") || kernel::ModsNamed("lite-graphics");
     const uint32_t shadowBytes = guest::kPhysicalEnd - guest::kPhysicalBase;
     uint32_t wanted = uint32_t(env::Number("MW2_ARENA_MB", kArenaWanted >> 20)) << 20;
     bool withShadow = !noShadow;

@@ -6,6 +6,8 @@
 #include "../guest.h"
 #include "../diagnostics.h"
 #include "../log.h"
+#include "../console.h"
+#include <fstream>
 #include <map>
 #include <mutex>
 #include <set>
@@ -336,6 +338,58 @@ void kernel::Initialise(const std::filesystem::path& gameRoot, const std::vector
 }
 
 const std::filesystem::path& kernel::GameRoot() { return g_gameRoot; }
+
+// The mods the player has on (kernel.h): their names and the autoexec lines
+// they carry, read once -- the same rules the file layer's ModFolders keeps
+// (set/seta only, 64 lines, 190 characters a line).
+const kernel::ModState& kernel::ModStateOf()
+{
+    static const ModState state = [] {
+        ModState out;
+        const std::filesystem::path root = g_gameRoot / "mods";
+        std::ifstream list(root / "mods.txt");
+        std::string line;
+        while (std::getline(list, line))
+        {
+            const size_t first = line.find_first_not_of(" \t\r\n");
+            if (first == std::string::npos || line[first] == '#') continue;
+            const std::string name = line.substr(first, line.find_last_not_of(" \t\r\n") - first + 1);
+            if (name.find_first_of("/\\") != std::string::npos || name == "." || name == ".." || name.empty()) continue;
+            out.named.push_back(name);
+            std::ifstream autoexec(root / name / "autoexec.cfg");
+            unsigned queued = 0;
+            while (autoexec && queued < 64)
+            {
+                std::string command;
+                std::getline(autoexec, command);
+                const size_t cfirst = command.find_first_not_of(" \t\r\n");
+                if (cfirst == std::string::npos || command[cfirst] == '#') continue;
+                command = command.substr(cfirst, command.find_last_not_of(" \t\r\n") - cfirst + 1);
+                if (command.rfind("set ", 0) != 0 && command.rfind("seta ", 0) != 0) continue;
+                if (command.size() > 190) continue;
+                out.autoexec.push_back(command);
+                queued++;
+            }
+        }
+        return out;
+    }();
+    return state;
+}
+
+bool kernel::ModsNamed(const std::string& name)
+{
+    const std::vector<std::string>& named = ModStateOf().named;
+    return std::find(named.begin(), named.end(), name) != named.end();
+}
+
+void kernel::QueueModAutoexecLater(double delay)
+{
+    const std::vector<std::string>& lines = ModStateOf().autoexec;
+    if (lines.empty()) return;
+    for (size_t i = 0; i < lines.size(); ++i)
+        console::RunLater(delay + double(i) * 0.1, lines[i].c_str());
+    LOGI("mods: %zu autoexec line(s) queued again %.1f s out (after the map)", lines.size(), delay);
+}
 
 const uint8_t* kernel::Spa(uint32_t& size)
 {
